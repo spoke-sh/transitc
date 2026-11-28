@@ -37,7 +37,7 @@ test "DATE source literals domains and symbolic operands bind exact date SQL" {
     defer same.deinit();
     try std.testing.expectEqual(1, same.steps.len);
 }
-test "DATE refuses invalid dates implicit timestamps foreign domains and program values" {
+test "DATE refuses invalid dates implicit timestamps foreign domains" {
     const cases = .{
         .{ "Day(DATE '2024-02-29')", "Day(DATE '2023-02-29')", error.InvalidSourceOperand },
         .{ "Day(DATE '2024-02-29')", "Day(TIMESTAMP '2024-02-29T00:00:00Z')", error.SourceTypeMismatch },
@@ -49,8 +49,8 @@ test "DATE refuses invalid dates implicit timestamps foreign domains and program
         defer std.testing.allocator.free(text);
         try std.testing.expectError(case[2], compile(std.testing.allocator, text));
     }
-    try std.testing.expectError(error.ProgramTypeMismatch, compile(std.testing.allocator, "CREATE TARGET default AS BEGIN CREATE PUBLIC QUEUE work (day DATE NOT NULL); CREATE PUBLIC DATAFLOW route FROM QUEUE work AS request AS BEGIN REQUIRE TRUE ELSE 'No'; END; END;"));
-    try std.testing.expectError(error.ProgramTypeMismatch, compile(std.testing.allocator, "CREATE FUNCTION Identity(day DATE) RETURNS DATE AS BEGIN RETURN day; END; CREATE TARGET default AS BEGIN CREATE PUBLIC TABLE days (d DATE); END;"));
+    (try compile(std.testing.allocator, "CREATE TARGET default AS BEGIN CREATE PUBLIC QUEUE work (day DATE NOT NULL); CREATE PUBLIC DATAFLOW route FROM QUEUE work AS request AS BEGIN REQUIRE TRUE ELSE 'No'; END; END;")).deinit();
+    (try compile(std.testing.allocator, "CREATE FUNCTION Identity(day DATE) RETURNS DATE AS BEGIN RETURN day; END; CREATE TARGET default AS BEGIN CREATE PUBLIC TABLE days (d DATE); END;")).deinit();
 }
 fn allocations(allocator: std.mem.Allocator) !void {
     const product = try compile(allocator, dates);
@@ -118,7 +118,7 @@ test "NUMERIC source preserves exact coefficients and nominal descriptor through
         try std.testing.expect(std.mem.indexOf(u8, result.steps[1].sql, case[2]) != null);
     }
 }
-test "NUMERIC rejects overflow rounding descriptor conversion foreign domains arithmetic and program values" {
+test "NUMERIC rejects overflow rounding descriptor conversion foreign domains and implicit arithmetic" {
     const cases = .{
         .{ "Amount(NUMERIC(38,9) '9007199254740993.123456789')", "OtherAmount(NUMERIC(38,9) '9007199254740993.123456789')", error.SourceTypeMismatch },
         .{ "Amount(NUMERIC(38,9) '9007199254740993.123456789')", "Amount(NUMERIC(38,8) '1')", error.SourceTypeMismatch },
@@ -135,7 +135,7 @@ test "NUMERIC rejects overflow rounding descriptor conversion foreign domains ar
         defer std.testing.allocator.free(text);
         try std.testing.expectError(case[2], compile(std.testing.allocator, text));
     }
-    try std.testing.expectError(error.ProgramTypeMismatch, compile(std.testing.allocator, "CREATE FUNCTION Identity(n NUMERIC(5,2)) RETURNS NUMERIC(5,2) AS BEGIN RETURN n; END; CREATE TARGET default AS BEGIN CREATE PUBLIC TABLE t (id BIGINT PRIMARY KEY); END;"));
+    (try compile(std.testing.allocator, "CREATE FUNCTION Identity(n NUMERIC(5,2)) RETURNS NUMERIC(5,2) AS BEGIN RETURN n; END; CREATE TARGET default AS BEGIN CREATE PUBLIC TABLE t (id BIGINT PRIMARY KEY); END;")).deinit();
     try std.testing.expectError(error.ModuleInterfaceMismatch, compile(std.testing.allocator, "CREATE INTERFACE I(n NUMERIC(5,2)); CREATE MODULE Put(n NUMERIC(6,2)) AS BEGIN END; CREATE MODULE UseIt(m MODULE I) AS BEGIN END; CREATE TARGET default AS BEGIN USE UseIt(Put); END;"));
 }
 fn numericAllocations(allocator: std.mem.Allocator) !void {
