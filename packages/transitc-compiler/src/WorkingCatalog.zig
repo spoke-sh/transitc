@@ -73,6 +73,7 @@ pub fn check(self: *Self, sql: []const u8, location: *f.Sql.Location) ![32]u8 {
             try self.programs.append(self.output, .{ .schema_name = checked.schema_name, .name = checked.name, .digest = checked.digest });
             return checked.digest;
         }
+        if (header.word("VIEW")) return self.createView(sql, false);
         if (header.word("STREAM") or header.word("QUEUE")) return self.createLog(sql, location);
         const header_target = try f.TableDdl.targetDiagnostic(self.scratch, sql, location);
         const target_schema = header_target.schema_name orelse "public";
@@ -157,22 +158,63 @@ pub fn check(self: *Self, sql: []const u8, location: *f.Sql.Location) ![32]u8 {
     }
     if (parser.word("SELECT")) {
         const target = try f.TableSelect.targetReferenceDiagnostic(self.scratch, sql, location);
-        const entry = try self.findQualified(target.qualifier, target.name);
+        const entry = try self.findReadableQualified(target.qualifier, target.name);
         var fields: [f.TableSchema.max_columns]f.Types.Field = undefined;
         var semantics: [f.TableSchema.max_columns]f.TableSchema.Semantics = undefined;
         for (entry.schema.columns, semantics[0..entry.schema.columns.len]) |column, *item| item.* = column.semantics;
         var diagnostic: f.Sql.Binding = .{};
-        var prepared = f.LogicalPrepared.initSemantics(self.scratch, sql, entry.name, try entry.schema.rowType(&fields), try entry.schema.fingerprint(), &diagnostic, .transit, semantics[0..entry.schema.columns.len]) catch |err| {
+        var prepared = f.LogicalPrepared.initSemantics(self.scratch, sql, entry.name, try entry.schema.rowType(&fields), (entry.view_digest orelse try entry.schema.fingerprint()), &diagnostic, .transit, semantics[0..entry.schema.columns.len]) catch |err| {
             if (diagnostic.location) |at| location.* = at;
             return err;
         };
         defer prepared.deinit();
         if (prepared.parameterTypes().len != 0) return error.UnboundBuildParameter;
-        var bound = try prepared.bind(self.scratch, entry.name, try entry.schema.rowType(&fields), try entry.schema.fingerprint(), &.{}, &diagnostic);
+        var bound = try prepared.bind(self.scratch, entry.name, try entry.schema.rowType(&fields), (entry.view_digest orelse try entry.schema.fingerprint()), &.{}, &diagnostic);
         defer bound.deinit();
         return bound.plan.fingerprint();
     }
     return error.UnsupportedBuildStatement;
+}
+pub fn findReadableQualified(self: Self, schema: ?[]const u8, name: []const u8) !*const Entry {
+    const entry = try self.findResourceQualified(schema, name);
+    if (entry.kind != .table and entry.kind != .view) return error.SourceTypeMismatch;
+    return entry;
+}
+pub fn createView(self: *Self, sql: []const u8, symbolic: bool) ![32]u8 {
+    const declaration = (try f.ViewDdl.parse(self.scratch, sql)).?.create;
+    const schema_name = declaration.target.schema orelse "public";
+    try self.requireSchema(schema_name);
+    try self.unused(schema_name, declaration.target.name);
+    const base = try self.findQualified(declaration.source.schema, declaration.source.name);
+    if (self.context) |context| try @import("TypedOperands.zig").checkResourceAccess(self.owner, self.bindings, base, context);
+    const basis = try base.schema.fingerprint();
+    var plan_digest: [32]u8 = undefined;
+    const shape = if (symbolic) blk: {
+        std.crypto.hash.sha2.Sha256.hash(sql, &plan_digest, .{});
+        break :blk try declaration.describe(self.scratch, base.schema, basis);
+    } else blk: {
+        const bound = try declaration.bind(self.scratch, base.schema, basis);
+        plan_digest = try bound.plan.fingerprint();
+        break :blk bound.shape();
+    };
+    const schema = try shape.schema(self.entries.items.len + 1);
+    const copied = try schema.clone(self.output);
+    const domains = try self.output.alloc(?@import("Graph.zig").Ref, schema.columns.len);
+    const nested = try self.output.alloc([]const types.FieldDomain, schema.columns.len);
+    for (shape.ordinals, domains, nested) |ordinal, *domain, *paths| {
+        domain.* = base.domains[ordinal];
+        paths.* = if (ordinal < base.nested_domains.len) base.nested_domains[ordinal] else &.{};
+    }
+    var hash = std.crypto.hash.sha2.Sha256.init(.{});
+    const Graph = @import("Graph.zig");
+    for ([_][]const u8{ "transit.source.view.v1", schema_name, declaration.target.name, base.schema_name, base.name }) |part| Graph.hashPart(&hash, part);
+    hash.update(&plan_digest);
+    hash.update(&try schema.fingerprint());
+    const digest = hash.finalResult();
+    const entry = try self.output.create(Entry);
+    entry.* = .{ .schema_name = try self.output.dupe(u8, schema_name), .name = try self.output.dupe(u8, declaration.target.name), .schema = copied.schema, .domains = domains, .nested_domains = nested, .owner = self.owner, .encapsulated = self.encapsulate, .kind = .view, .view_digest = digest };
+    try self.entries.append(self.output, entry);
+    return digest;
 }
 pub fn find(self: Self, name: []const u8) !*const Entry {
     return self.findQualified(null, name);
@@ -237,7 +279,7 @@ pub fn querySchema(self: *Self, sql: []const u8) !f.Types.Type {
         return (try prepared.template.outputSchema(self.output)).type;
     }
     const target = try f.TableSelect.targetReferenceDiagnostic(self.scratch, sql, null);
-    const entry = try self.findQualified(target.qualifier, target.name);
+    const entry = try self.findReadableQualified(target.qualifier, target.name);
     var fields: [f.TableSchema.max_columns]f.Types.Field = undefined;
     var semantics: [f.TableSchema.max_columns]f.TableSchema.Semantics = undefined;
     for (entry.schema.columns, semantics[0..entry.schema.columns.len]) |column, *item| item.* = column.semantics;

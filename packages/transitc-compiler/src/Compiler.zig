@@ -633,7 +633,7 @@ fn sameParameterKind(self: *Self, left_file: usize, left: s.Kind, right_file: us
                 try self.sameParameterKind(left_file, lf.kind, right_file, rf.kind, depth + 1);
             }
         },
-        inline .table, .stream, .queue => |columns, tag| {
+        inline .table, .view, .stream, .queue => |columns, tag| {
             const other = @field(right, @tagName(tag));
             if (columns.len != other.len) return error.ModuleInterfaceMismatch;
             for (columns, other) |l, r| {
@@ -663,7 +663,7 @@ fn argumentDepth(self: *Self, file: usize, kind: s.Kind, value: Value, depth: us
                 if (value != .variant or !std.meta.eql(value.variant.definition, ref)) return error.SourceTypeMismatch;
             } else return error.InvalidParameterType;
         },
-        inline .table, .stream, .queue => |columns, tag| {
+        inline .table, .view, .stream, .queue => |columns, tag| {
             if (value == .reference_table) return error.ReferenceOnlyTableAccess;
             if (std.meta.activeTag(value) != @field(std.meta.Tag(Value), @tagName(tag))) return error.SourceTypeMismatch;
             try types.signature(self.graph, file, columns, @field(value, @tagName(tag)), &self.context);
@@ -1202,7 +1202,7 @@ fn bodyInline(self: *Self, file: usize, statements: []const s.Statement, scope: 
                 };
                 try exports.append(self.a, .{ .name = exported.alias, .value = .{ .table = table } });
             },
-            .log_export => |exported| {
+            .resource_export => |exported| {
                 const exports = self.exports orelse return error.ExportOutsideModule;
                 if (exports.items.len == 64) return error.SourceExportLimit;
                 for (exports.items) |prior| if (std.mem.eql(u8, prior.name, exported.alias)) return error.DuplicateSourceName;
@@ -1221,7 +1221,7 @@ fn bodyInline(self: *Self, file: usize, statements: []const s.Statement, scope: 
                         };
                         if (found_binding) |val| {
                             break :blk switch (val) {
-                                .stream, .queue => |res| res,
+                                .stream, .queue, .view => |res| res,
                                 .reference_table => return error.ReferenceOnlyTableAccess,
                                 else => return error.SourceTypeMismatch,
                             };
@@ -1243,7 +1243,7 @@ fn bodyInline(self: *Self, file: usize, statements: []const s.Statement, scope: 
                     }
                     const value = try self.reference(file, exported.source, bindings);
                     break :blk switch (value) {
-                        .stream, .queue => |resource| resource,
+                        .stream, .queue, .view => |resource| resource,
                         .reference_table => return error.ReferenceOnlyTableAccess,
                         else => return error.SourceTypeMismatch,
                     };
@@ -1257,11 +1257,10 @@ fn bodyInline(self: *Self, file: usize, statements: []const s.Statement, scope: 
                     .function => .function,
                     .guard => .guard,
                     .procedure => .procedure,
-                    .view, .dataflow, .profile => {
+                    .dataflow, .profile => {
                         if (self.report) |r| {
                             r.setSpan(file, statement.span.start, statement.span.end);
                             r.setHeadline("'EXPORT {s}' is not yet supported in this compiler profile", .{switch (exported.kind) {
-                                .view => "VIEW",
                                 .dataflow => "DATAFLOW",
                                 .profile => "PROFILE",
                                 else => unreachable,
@@ -1671,7 +1670,8 @@ fn emitStatement(self: *Self, file: usize, span: s.Span, template: s.Template.Sy
     // DDL creates the proposed shape; other statements check source annotations
     // before the ordinary binder can erase nominal identity into scalar values.
     var digest: [32]u8 = undefined;
-    if (is_create and template.kind != .program) digest = try self.catalog.check(raw, at);
+    const early_declaration = is_create and template.kind != .program and template.kind != .create_view;
+    if (early_declaration) digest = try self.catalog.check(raw, at);
     const resource_checked = if (log_statement) try @import("ResourceOperands.zig").check(template, bindings) else null;
     const checked = if (template.kind == .program) blk: {
         var analysis = try @import("ProgramCheck.zig").analyze(&check_catalog, raw, at);
@@ -1685,6 +1685,7 @@ fn emitStatement(self: *Self, file: usize, span: s.Span, template: s.Template.Sy
     if (!log_statement) try Catalog.verifyTypeOperands(scratch, raw, type_sites.items, at);
     self.checked_statements += 1;
     if (self.symbolic) {
+        if (template.kind == .create_view) _ = try self.catalog.createView(raw, true);
         if (template.kind == .program) {
             _ = try check_catalog.check(raw, at);
             self.catalog.programs = check_catalog.programs;
@@ -1695,7 +1696,7 @@ fn emitStatement(self: *Self, file: usize, span: s.Span, template: s.Template.Sy
         origins.clearRetainingCapacity();
         break :blk try expand(self.graph.sources[file].text, tokens, bindings, self.activeSchemas(), scratch, f.Sql.max_statement_bytes, true, null, self.a, null, origins);
     };
-    if (!is_create or template.kind == .program) digest = try self.catalog.check(canonical, at);
+    if (!early_declaration) digest = try self.catalog.check(canonical, at);
     if (canonical.len + 2 > self.limits.output_bytes - self.output_bytes) return error.BuildOutputLimit;
     self.output_bytes += canonical.len + 2;
     var binding_hash = std.crypto.hash.sha2.Sha256.init(.{});
@@ -1851,7 +1852,7 @@ pub const BoundedBuffer = struct {
 };
 fn isResourcePosition(text: []const u8, tokens: []const s.Token, i: usize) bool {
     if (i == 3 and tokenIs(text, tokens[0], "CREATE") and tokenIs(text, tokens[1], "PUBLIC") and
-        (tokenIs(text, tokens[2], "TABLE") or tokenIs(text, tokens[2], "STREAM") or tokenIs(text, tokens[2], "QUEUE")))
+        (tokenIs(text, tokens[2], "TABLE") or tokenIs(text, tokens[2], "VIEW") or tokenIs(text, tokens[2], "STREAM") or tokenIs(text, tokens[2], "QUEUE")))
         return true;
     if (i == 1 and tokenIs(text, tokens[0], "UPDATE")) return true;
     if (i >= 1 and (tokenIs(text, tokens[i - 1], "REFERENCES") or tokenIs(text, tokens[i - 1], "INTO") or
@@ -1899,7 +1900,7 @@ fn expand(text: []const u8, tokens: []const s.Token, bindings: []const Binding, 
             var rewritten = false;
             for (bindings) |b| if (std.ascii.eqlIgnoreCase(raw, b.name)) {
                 switch (b.value) {
-                    .table, .stream, .queue => |tbl| if (!std.mem.eql(u8, tbl.schema_name, "public")) {
+                    .table, .view, .stream, .queue => |tbl| if (!std.mem.eql(u8, tbl.schema_name, "public")) {
                         try writeValue(&writer, b.value);
                         rewritten = true;
                         break;
@@ -1994,7 +1995,7 @@ pub fn writeValue(writer: *BoundedBuffer, value: Value) !void {
         .nominal => |v| switch (v.value) {
             inline else => |payload, tag| try writeValue(writer, @unionInit(Value, @tagName(tag), payload)),
         },
-        .table, .stream, .queue => |table| {
+        .table, .view, .stream, .queue => |table| {
             if (!std.mem.eql(u8, table.schema_name, "public")) {
                 try quoted(writer, table.schema_name, '"');
                 try writer.writeByte('.');

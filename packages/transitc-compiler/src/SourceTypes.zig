@@ -53,7 +53,7 @@ pub const Primitive = union(enum) { integer: i64, text: []const u8, boolean: boo
 pub const FieldDomain = struct { name: []const u8, domain: ?Graph.Ref = null, fields: []const FieldDomain = &.{} };
 pub const SchemaBinding = struct { logical: []const u8, concrete: []const u8 };
 pub const ReferenceTable = struct { table: *const Table, columns: []const []const u8 };
-pub const ResourceKind = enum { table, stream, queue };
+pub const ResourceKind = enum { table, stream, queue, view };
 pub const Table = struct {
     schema_name: []const u8 = "public",
     name: []const u8,
@@ -63,6 +63,7 @@ pub const Table = struct {
     owner: usize,
     encapsulated: bool = false,
     kind: ResourceKind = .table,
+    view_digest: ?[32]u8 = null,
     log: ?f.LogDdl.Configured = null,
     /// Preserve the frozen default-policy identity while distinguishing the
     /// admitted Queue lease overrides using bound (millisecond) values.
@@ -82,6 +83,7 @@ pub const Table = struct {
     pub fn value(self: *const Table) Value {
         return switch (self.kind) {
             .table => .{ .table = self },
+            .view => .{ .view = self },
             .stream => .{ .stream = self },
             .queue => .{ .queue = self },
         };
@@ -123,6 +125,7 @@ pub const Value = union(enum) {
     variant: Variant,
     row: []const Export,
     table: *const Table,
+    view: *const Table,
     reference_table: ReferenceTable,
     stream: *const Table,
     queue: *const Table,
@@ -301,10 +304,11 @@ pub fn hashValue(value: Value, graph: Graph, into: *std.crypto.hash.sha2.Sha256,
             Graph.hashPart(into, item.name);
             try hashValue(item.value, graph, into, depth + 1);
         },
-        .table, .stream, .queue => |table| {
+        .table, .view, .stream, .queue => |table| {
             Graph.hashPart(into, table.schema_name);
             Graph.hashPart(into, table.name);
             into.update(&try table.schema.fingerprint());
+            if (table.view_digest) |digest| into.update(&digest);
             table.hashLogPolicy(into);
             for (table.schema.columns, table.domains) |column, ref| {
                 Graph.hashPart(into, column.name);
@@ -354,7 +358,7 @@ fn sameValue(left: Value, right: Value, depth: usize) bool {
         .type => |v| Scalar.eql(v, right.type),
         .module => |v| std.meta.eql(v, right.module),
         .helper => |v| v.kind == right.helper.kind and std.meta.eql(v.contract, right.helper.contract) and std.meta.eql(v.ref, right.helper.ref) and v.owner == right.helper.owner and sameSchemas(v.schemas, right.helper.schemas),
-        inline .table, .stream, .queue => |v, tag| v == @field(right, @tagName(tag)),
+        inline .table, .view, .stream, .queue => |v, tag| v == @field(right, @tagName(tag)),
         .reference_table => |v| blk: {
             if (v.table != right.reference_table.table or v.columns.len != right.reference_table.columns.len) break :blk false;
             for (v.columns, right.reference_table.columns) |l, r| if (!std.mem.eql(u8, l, r)) break :blk false;

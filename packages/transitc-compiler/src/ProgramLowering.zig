@@ -92,6 +92,7 @@ pub fn validateAll(compiler: *Compiler) !void {
         for (def.parameters) |param| {
             compiler.context = .{ .name = param.name };
             switch (param.kind) {
+                .view => return error.InvalidParameterType,
                 .integer, .text, .boolean, .uuid, .timestamptz, .date, .numeric, .json, .interval, .binary => {},
                 .named => |name| {
                     const ref = try graph.resolve(file_idx, name);
@@ -277,7 +278,7 @@ fn buildSyntheticTable(scratch: std.mem.Allocator, graph: Graph, file: usize, ob
     };
     try schema.validate();
     const log_cfg: ?f.LogDdl.Configured = switch (kind) {
-        .table => null,
+        .table, .view => null,
         .stream => .{ .configuration = f.LogDdl.defaults(.stream), .limits = f.LogDdl.default_limits },
         .queue => .{ .configuration = f.LogDdl.defaults(.queue), .limits = f.LogDdl.default_limits },
     };

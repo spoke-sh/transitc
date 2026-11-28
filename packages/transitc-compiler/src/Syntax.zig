@@ -27,6 +27,7 @@ pub const Kind = union(enum) {
     query: QueryResult,
     named: Name,
     table: []const Column,
+    view: []const Column,
     stream: []const Column,
     queue: []const Column,
 };
@@ -86,7 +87,7 @@ pub const Assertion = struct {
     },
 };
 pub const Workflow = struct { name: *Expr, completed: u64, refused: u64, observations: u64 };
-pub const ExportKind = enum { function, guard, procedure, view, dataflow, profile };
+pub const ExportKind = enum { function, guard, procedure, dataflow, profile };
 pub const Statement = struct {
     span: Span,
     value: union(enum) {
@@ -95,7 +96,7 @@ pub const Statement = struct {
         declare_from: []const u8,
         bind_schema: struct { name: []const u8, target: *Expr },
         table_export: struct { source: Name, operand: bool, alias: []const u8 },
-        log_export: struct { kind: enum { stream, queue }, source: Name, operand: bool, alias: []const u8 },
+        resource_export: struct { kind: enum { stream, queue, view }, source: Name, operand: bool, alias: []const u8 },
         symbol_export: struct { kind: ExportKind, source: Name, alias: []const u8 },
         reference_export: struct { source: Name, columns: []const []const u8, alias: []const u8 },
         match: struct { value: *Expr, arms: []const Arm },
@@ -434,7 +435,7 @@ fn parseCreateDefinition(self: *Self, start: u32) !Definition {
         try self.require("TARGET");
         break :blk .test_target;
     } else {
-        const private_resource = !public and (self.is("TABLE") or self.is("STREAM") or self.is("QUEUE") or self.is("DATAFLOW"));
+        const private_resource = !public and (self.is("TABLE") or self.is("STREAM") or self.is("QUEUE") or self.is("VIEW") or self.is("DATAFLOW"));
         self.failExpected("declaration ('MODULE', 'TARGET', 'TEST TARGET', 'MIGRATION TARGET', 'DOMAIN', 'VARIANT', 'INTERFACE', 'FUNCTION', 'GUARD' or 'PROCEDURE')");
         if (private_resource) {
             if (self.report) |r| r.addNote(null, null, "resource declarations require 'CREATE PUBLIC ...' until runtime-private module enforcement lands", .{});
@@ -832,7 +833,7 @@ fn parseParameters(self: *Self, require_non_empty: bool) anyerror![]const Parame
             }
             return error.DuplicateSourceName;
         };
-        const kind: Kind = if (try self.queryResult()) |signature| .{ .query = signature } else if (self.take("BIGINT")) .integer else if (self.take("TEXT")) .text else if (self.take("BOOLEAN")) .boolean else if (self.take("UUID")) .uuid else if (self.take("TIMESTAMPTZ")) .timestamptz else if (self.take("DATE")) .date else if (self.take("JSON")) .json else if (self.take("INTERVAL")) .interval else if (self.numericSignature()) .{ .numeric = try self.numericType() } else if (self.take("BINARY")) .binary else if (self.take("IDENTIFIER")) .identifier else if (self.take("TYPE")) .type else if (self.take("SCHEMA_BINDING")) .schema_binding else if (self.callableKind()) |callable| .{ .callable = .{ .kind = callable, .signature = try self.parseName() } } else if (self.take("MODULE")) (if (self.takeKeywordBeforeName("OF")) .{ .module_of = try self.parseName() } else .{ .module = try self.parseName() }) else if (self.takeSignature("ROW")) .{ .row = try self.parseParameters(true) } else if (self.take("TABLE")) .{ .table = try self.tableSignature() } else if (self.takeSignature("STREAM")) .{ .stream = try self.tableSignature() } else if (self.takeSignature("QUEUE")) .{ .queue = try self.tableSignature() } else .{ .named = try self.parseName() };
+        const kind: Kind = if (try self.queryResult()) |signature| .{ .query = signature } else if (self.take("BIGINT")) .integer else if (self.take("TEXT")) .text else if (self.take("BOOLEAN")) .boolean else if (self.take("UUID")) .uuid else if (self.take("TIMESTAMPTZ")) .timestamptz else if (self.take("DATE")) .date else if (self.take("JSON")) .json else if (self.take("INTERVAL")) .interval else if (self.numericSignature()) .{ .numeric = try self.numericType() } else if (self.take("BINARY")) .binary else if (self.take("IDENTIFIER")) .identifier else if (self.take("TYPE")) .type else if (self.take("SCHEMA_BINDING")) .schema_binding else if (self.callableKind()) |callable| .{ .callable = .{ .kind = callable, .signature = try self.parseName() } } else if (self.take("MODULE")) (if (self.takeKeywordBeforeName("OF")) .{ .module_of = try self.parseName() } else .{ .module = try self.parseName() }) else if (self.takeSignature("ROW")) .{ .row = try self.parseParameters(true) } else if (self.take("TABLE")) .{ .table = try self.tableSignature() } else if (self.takeSignature("VIEW")) .{ .view = try self.tableSignature() } else if (self.takeSignature("STREAM")) .{ .stream = try self.tableSignature() } else if (self.takeSignature("QUEUE")) .{ .queue = try self.tableSignature() } else .{ .named = try self.parseName() };
         try result.append(self.a, .{ .name = parameter_name, .kind = kind });
         if (self.take(")")) break;
         try self.require(",");
@@ -922,8 +923,8 @@ fn parseStatement(self: *Self) anyerror!Statement {
             try self.require(";");
             break :blk .{ .reference_export = .{ .source = source, .columns = try cols.toOwnedSlice(self.a), .alias = alias } };
         }
-        if (self.take("TABLE") or self.is("STREAM") or self.is("QUEUE")) {
-            const kind: enum { table, stream, queue } = if (self.take("STREAM")) .stream else if (self.take("QUEUE")) .queue else .table;
+        if (self.take("TABLE") or self.is("STREAM") or self.is("QUEUE") or self.is("VIEW")) {
+            const kind: enum { table, stream, queue, view } = if (self.take("VIEW")) .view else if (self.take("STREAM")) .stream else if (self.take("QUEUE")) .queue else .table;
             const operand = self.take("$");
             const source = try self.parseTwoPartName();
             const alias = if (self.take("AS")) try self.identifier() else if (!operand) source.member else {
@@ -931,9 +932,14 @@ fn parseStatement(self: *Self) anyerror!Statement {
                 return error.InvalidSourceSyntax;
             };
             try self.require(";");
-            break :blk if (kind == .table) .{ .table_export = .{ .source = source, .operand = operand, .alias = alias } } else .{ .log_export = .{ .kind = if (kind == .stream) .stream else .queue, .source = source, .operand = operand, .alias = alias } };
+            break :blk if (kind == .table) .{ .table_export = .{ .source = source, .operand = operand, .alias = alias } } else .{ .resource_export = .{ .kind = switch (kind) {
+                .view => .view,
+                .stream => .stream,
+                .queue => .queue,
+                .table => unreachable,
+            }, .source = source, .operand = operand, .alias = alias } };
         }
-        const sym_kind: ExportKind = if (self.take("FUNCTION")) .function else if (self.take("GUARD")) .guard else if (self.take("PROCEDURE")) .procedure else if (self.take("VIEW")) .view else if (self.take("DATAFLOW")) .dataflow else if (self.take("PROFILE")) .profile else {
+        const sym_kind: ExportKind = if (self.take("FUNCTION")) .function else if (self.take("GUARD")) .guard else if (self.take("PROCEDURE")) .procedure else if (self.take("DATAFLOW")) .dataflow else if (self.take("PROFILE")) .profile else {
             self.failExpected("'TABLE', 'STREAM', 'QUEUE', 'FUNCTION', 'GUARD', 'PROCEDURE', 'VIEW', 'DATAFLOW', 'PROFILE' or 'REFERENCE' after 'EXPORT'");
             return error.InvalidSourceSyntax;
         };
