@@ -9,8 +9,8 @@ import tempfile
 
 from integration.scalar_surfaces import build
 from runner import capture
+from runner.paths import ROOT, database_parent
 
-ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'tests/fixtures/application-complete-composition'
 STEPS = [
     ("1, STRUCT('machine', STRUCT(7), NULL), FALSE", 'machine'),
@@ -77,7 +77,7 @@ def main():
     from interfaces.cli.migrate_lifecycle import disable_sql_credential
     results = []
     for statements, prefixes in [(sql, ['alpha', 'beta']), (independent, ['oracle'])]:
-        fixture = Fixture(runtime, parent=os.environ.get('TMPDIR', '/var/tmp'))
+        fixture = Fixture(runtime, parent=database_parent(os.environ.get('TMPDIR', '/var/tmp')))
         fixture.use_private_runtime()
         passed = False
         try:

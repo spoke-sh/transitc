@@ -8,8 +8,8 @@ import sys
 import tempfile
 
 from runner import capture
+from runner.paths import ROOT, database_parent
 
-ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'tests/fixtures/application-bounded-many'
 CASES = ((0, 0, ()), (2, 0, ((2, None),)),
          (1, 0, ((1, 'same'), (3, 'same'))),
@@ -45,7 +45,7 @@ def journey(compiler, runtime, destination):
     from interfaces.installation.server import Fixture
     from interfaces.installation.server_managed_tables import await_head, program_control
     from interfaces.cli.table_console import records
-    fixture = Fixture(runtime, parent='/var/tmp')
+    fixture = Fixture(runtime, parent=database_parent())
     fixture.use_private_runtime()
     passed = False
     expected = []

@@ -8,9 +8,9 @@ import sys
 import tempfile
 
 from runner import capture
+from runner.paths import ROOT, database_parent
 from integration.scalar_surfaces import build
 
-ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'tests/fixtures/application-refinements'
 
 
@@ -49,7 +49,7 @@ def main():
     from interfaces.installation.server import Fixture
     from interfaces.installation.server_managed_tables import await_head, program_control
     from interfaces.cli.table_console import records
-    fixture = Fixture(runtime, parent='/var/tmp')
+    fixture = Fixture(runtime, parent=database_parent())
     fixture.use_private_runtime()
     passed = False
     expected = [{'id': '1', 'amount': '5'}]

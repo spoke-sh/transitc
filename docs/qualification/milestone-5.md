@@ -110,7 +110,10 @@ inventory identifies the model and executable evidence for each claim.
 Use the compiler and native source revisions for the profile being exercised.
 `TRANSIT_TEST_RUNTIME` selects an immutable native executable.
 `TRANSIT_TEST_SOURCE` selects its matching upstream fixture library.
-The combined installation honors `TMPDIR` and defaults to `/var/tmp`.
+`TRANSITC_TEST_DATABASE_ROOT` selects the existing parent directory for the
+installed composition databases. Each installation creates a fresh private
+directory there. By default these tests use `/var/tmp`; the combined application
+uses `TMPDIR` when supplied. The composition report records an explicit selection.
 
 ```sh
 nix develop --command just test::cell-states test::composition 3
