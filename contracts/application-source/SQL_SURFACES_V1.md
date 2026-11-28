@@ -74,3 +74,10 @@ JSON null versus SQL NULL, missing fields and invalid numeric conversion. Missin
 members and JSON null both project to SQL NULL. Original JSON transport retains
 the distinction; the projection deliberately does not. Checked program holes retain the original JSON document. Runtime qualification results, including any deadlines,
 are recorded separately from compiler admission in the milestone qualification.
+
+The [ordered program case report](../../docs/qualification/results/ordered-scalar-programs.json)
+records both executions at the package and host pin. The success case passes a
+Gregorian date, a coefficient above JavaScript's exact integer range, a JSON
+document containing that integer, and a mixed-sign interval through imported
+helpers. The refusal case stages an append and then requests an inexact rescale.
+Its empty-stream assertion passed after rollback.
