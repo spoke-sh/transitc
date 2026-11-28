@@ -1,0 +1,91 @@
+{
+  "provenance": {
+    "revision": "8bc7ad29f6bf992aaec33e3ba850637128b201ba",
+    "dirty": false,
+    "toolchain": {
+      "flake_lock_sha256": "1e6e16cca67c57809d17475af0fc07e2a8174c59887d75e70e898a956711d4d3",
+      "python_version": "3.13.15 (main, Aug  5 2026, 12:25:43) [GCC 15.3.0]",
+      "executables": {
+        "python": "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3.13",
+        "nix": "/nix/store/g1bq7lardr5fpbx6g36crbs9amf7pda5-nix-3.8.5/bin/nix",
+        "zig": "/nix/store/j680yxrjdkr14imvrjb2b8lcara50rm3-transit-zig",
+        "just": "/nix/store/lccvn99vpz9xz6c9faamsqas3kb2r78h-just-1.51.0/bin/just"
+      }
+    }
+  },
+  "complete": false,
+  "cases": [
+    {
+      "instance": "alpha",
+      "request": 1,
+      "completed": 1,
+      "refused": 0
+    },
+    {
+      "instance": "alpha",
+      "request": 2,
+      "completed": 1,
+      "refused": 1
+    },
+    {
+      "instance": "alpha",
+      "request": 3,
+      "completed": 1,
+      "refused": 2
+    },
+    {
+      "instance": "alpha",
+      "request": 4,
+      "completed": 1,
+      "refused": 3
+    },
+    {
+      "instance": "alpha",
+      "request": 5,
+      "completed": 1,
+      "refused": 4
+    },
+    {
+      "instance": "alpha",
+      "request": 6,
+      "completed": 2,
+      "refused": 4
+    },
+    {
+      "instance": "beta",
+      "request": 1,
+      "completed": 1,
+      "refused": 0
+    },
+    {
+      "instance": "beta",
+      "request": 2,
+      "completed": 1,
+      "refused": 1
+    },
+    {
+      "instance": "beta",
+      "request": 3,
+      "completed": 1,
+      "refused": 2
+    },
+    {
+      "instance": "beta",
+      "request": 4,
+      "completed": 1,
+      "refused": 3
+    },
+    {
+      "instance": "beta",
+      "request": 5,
+      "completed": 1,
+      "refused": 4
+    }
+  ],
+  "sha256": {
+    "compiler": "dc7171a4ee45c65a58a0a6621dbd21ef74422b4fc5db8941689da2b52c242d33",
+    "runtime": "d44dd9accdfc635c176c1857f5d1f371b4d020a00059cac373953f0b75803659",
+    "generated_sql": "1c5131f0094ee281b71df387cb88475cb726b154fcc707eb79c9aeebe3ee00da",
+    "independent_sql": "479ea79813f76e2a56aad84e6f59f3be87271db4e97254a8cc3d8618fdf6e60a"
+  }
+}

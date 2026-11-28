@@ -29,6 +29,11 @@ installation. The first used the default Queue lease, the second an explicit
 hashes. [Default lease](results/milestone-5/journey-failed-default.json) ·
 [Explicit lease](results/milestone-5/journey-failed-120s.json)
 
+A third run completed all six requests on `alpha` and five on `beta`.
+The native observation deadline expired with SQL `Conflict` while waiting
+for the sixth `beta` outcome. The oracle and restart stages were unrun.
+[Partial request report](results/milestone-5/journey-observation-conflict.json)
+
 The case, suite and cleanup deadlines remain 30, 300 and 5 seconds. Earlier
 merged qualification and its recorded local failures remain in the
 [bounded-result report](bounded-many.md).

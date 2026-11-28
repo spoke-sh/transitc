@@ -75,52 +75,63 @@ def main():
     from interfaces.installation.server import Fixture
     from interfaces.installation.server_managed_tables import await_head, program_control
     from interfaces.cli.migrate_lifecycle import disable_sql_credential
-    fixture = Fixture(runtime, parent=os.environ.get('TMPDIR', '/var/tmp'))
-    fixture.use_private_runtime()
-    passed = False
-    try:
-        fixture.start()
-        fixture.ready()
-        fixture.console(sql)
-        fixture.console(independent)
-        prefixes = ['alpha', 'beta', 'oracle']
-        results = []
-        for prefix in prefixes:
-            tags = []
-            for index, (request, tag) in enumerate(STEPS, 1):
-                fixture.console(f'ENQUEUE INTO {prefix}_jobs VALUES ({request});')
-                head = await_head(fixture, prefix + '_route', lambda h: h['completed'] + h['refused'] >= index)['observation']['head']
-                if tag:
-                    tags.append(tag)
-                report['current'] = dict(instance=prefix, request=index, completed=head['completed'], refused=head['refused'])
-                capture.write_json(dest / 'evidence.json', report)
-                assert (head['completed'], head['refused']) == (len(tags), index - len(tags)), report['current']
-                result = observe(fixture, prefix, tags)
-                report['cases'].append(report.pop('current'))
-                capture.write_json(dest / 'evidence.json', report)
-            results.append(result)
-            program_control(fixture, f'SUSPEND DATAFLOW {prefix}_route')
-            await_head(fixture, prefix + '_route', lambda h: h['pending'] is None)
-        assert results[0] == results[1] == results[2]
-        fixture.stop(kill=True)
-        fixture.start()
-        fixture.ready()
-        for prefix in prefixes:
-            assert observe(fixture, prefix, ['machine', 'site']) == results[0]
-        disable_sql_credential(fixture.root, fixture.config['ports'], installation=fixture.installation)
-        fixture.console('SELECT id FROM alpha_visible;', expected=1)
-        fixture.console("ENQUEUE INTO beta_jobs VALUES (3, STRUCT('site', NULL, STRUCT(9)), FALSE);", expected=1)
-        capture.write_json(dest / 'rows.json', results[0])
-        report.update(complete=True, restart=True, revoked=True, source_removed=True)
-        capture.write_json(dest / 'evidence.json', report)
-        print(f'PASS complete composition, source instances and independent SQL. Evidence {dest}')
-        passed = True
-    finally:
-        fixture.cleanup()
-        if passed:
-            shutil.rmtree(fixture.root)
-        else:
-            print(f'Failed complete composition installation retained at {fixture.root}', file=sys.stderr)
+    results = []
+    for statements, prefixes in [(sql, ['alpha', 'beta']), (independent, ['oracle'])]:
+        fixture = Fixture(runtime, parent=os.environ.get('TMPDIR', '/var/tmp'))
+        fixture.use_private_runtime()
+        passed = False
+        try:
+            fixture.start()
+            fixture.ready()
+            fixture.console(statements)
+            for prefix in prefixes[1:]:
+                program_control(fixture, f'SUSPEND DATAFLOW {prefix}_route')
+                observe(fixture, prefix, [])
+            for prefix_index, prefix in enumerate(prefixes):
+                if prefix_index:
+                    program_control(fixture, f'RESUME DATAFLOW {prefix}_route')
+                tags = []
+                for index, (request, tag) in enumerate(STEPS, 1):
+                    report['current'] = dict(instance=prefix, request=index, stage='enqueue')
+                    capture.write_json(dest / 'evidence.json', report)
+                    fixture.console(f'ENQUEUE INTO {prefix}_jobs VALUES ({request});')
+                    report['current']['stage'] = 'observe'
+                    capture.write_json(dest / 'evidence.json', report)
+                    snapshot = await_head(fixture, prefix + '_route',
+                                          lambda h: h['completed'] + h['refused'] >= index,
+                                          poll_seconds=2)
+                    head = snapshot['observation']['head']
+                    if tag:
+                        tags.append(tag)
+                    report['current'].update(completed=head['completed'], refused=head['refused'])
+                    capture.write_json(dest / 'evidence.json', report)
+                    assert (head['completed'], head['refused']) == (len(tags), index - len(tags)), report['current']
+                    result = observe(fixture, prefix, tags)
+                    report['cases'].append(report.pop('current'))
+                    capture.write_json(dest / 'evidence.json', report)
+                results.append(result)
+                program_control(fixture, f'SUSPEND DATAFLOW {prefix}_route')
+                await_head(fixture, prefix + '_route', lambda h: h['pending'] is None)
+            fixture.stop(kill=True)
+            fixture.start()
+            fixture.ready()
+            for prefix in prefixes:
+                assert observe(fixture, prefix, ['machine', 'site']) == results[0]
+            disable_sql_credential(fixture.root, fixture.config['ports'], installation=fixture.installation)
+            fixture.console(f'SELECT id FROM {prefixes[0]}_visible;', expected=1)
+            fixture.console(f"ENQUEUE INTO {prefixes[-1]}_jobs VALUES (3, STRUCT('site', NULL, STRUCT(9)), FALSE);", expected=1)
+            passed = True
+        finally:
+            fixture.cleanup()
+            if passed:
+                shutil.rmtree(fixture.root)
+            else:
+                print(f'Failed complete composition installation retained at {fixture.root}', file=sys.stderr)
+    assert results[0] == results[1] == results[2]
+    capture.write_json(dest / 'rows.json', results[0])
+    report.update(complete=True, restart=True, revoked=True, source_removed=True)
+    capture.write_json(dest / 'evidence.json', report)
+    print(f'PASS complete composition, source instances and independent SQL. Evidence {dest}')
 
 
 if __name__ == '__main__':
