@@ -1,0 +1,6 @@
+CREATE MODULE Readings() AS BEGIN
+  CREATE PUBLIC TABLE reading_source(id BIGINT PRIMARY KEY, day DATE, amount NUMERIC(23,3), doc JSON, span INTERVAL);
+  INSERT INTO reading_source VALUES (1, NULL, NULL, NULL, NULL), (7, DATE '2000-02-29', 9007199254740993.125, JSON '{"n":9007199254740993}', INTERVAL(-2,3,-4));
+  CREATE PUBLIC VIEW reading_view AS SELECT id AS reading_id, day, amount, doc, span FROM reading_source WHERE id > 1;
+END;
+CREATE TARGET default AS BEGIN USE Readings(); END;
