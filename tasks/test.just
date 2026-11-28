@@ -54,7 +54,11 @@ integration: _build
     python3 -B tests/integration/upstream_transit.py
     python3 -B tests/integration/parity.py
     python3 -B tests/integration/execute_sql.py
-    @just test::composition
+    @just test::cell-states test::composition
+
+# Compare complete cell payloads and extraction outcomes on a test-only native source.
+cell-states: _build
+    python3 -B tests/runner/launch.py tests/integration/cell_states.py zig-out/bin/transitc
 
 # Run independent installed phases and every isolated suite, retaining failures.
 composition runs="1": _build

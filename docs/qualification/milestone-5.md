@@ -33,6 +33,18 @@ The case, suite and cleanup deadlines remain 30, 300 and 5 seconds. Earlier
 merged qualification and its recorded local failures remain in the
 [bounded-result report](bounded-many.md).
 
+## Five-state application execution
+
+The native program fixture supplies a nested optional field at the logical
+read boundary and restores the saved environment before the application
+inspects it. Independent SQL and compiler-generated SQL each exercised
+value, NULL, missing, type error and conflict in three modes. They compared
+the exact alternatives, including counter, replica and recorded type. The
+state-only path commits all five. Strict extraction commits the integer value.
+Nullable extraction also commits SQL NULL. The other conversions refuse before
+the pending append can commit. Stored Table and Stream rollback is exercised
+by the separate installed cases above.
+
 ## Reproduction
 
 Use the compiler and native source revisions for the profile being exercised.
@@ -41,7 +53,7 @@ Use the compiler and native source revisions for the profile being exercised.
 The combined installation honors `TMPDIR` and defaults to `/var/tmp`.
 
 ```sh
-nix develop --command just test::composition 3
+nix develop --command just test::cell-states test::composition 3
 nix develop --command just test::grammar test::types test::documentation
 ```
 
