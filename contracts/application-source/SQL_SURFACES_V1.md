@@ -2,7 +2,7 @@
 
 The surface evidence below was established with Transit
 `f31673bbd0fa599c9d2bd98c2ceb47d328c19ae6`. The shared frontend and compiled-case
-host now pin `e3da47496c0494d2c115120bcc99981a31b5e34e`; the
+host now pin `338c1208cf43e260b1b10a76124b1913767b357e`; the
 [bounded-result record](../../docs/qualification/bounded-many.md) tracks
 qualification of that refreshed pair separately. A logical type appearing in the
 frontend does not admit it everywhere in the source language. The frozen old
@@ -22,10 +22,9 @@ compiler comparison remains at `e7434306334e3692c6f3e123cba0d278fa412196`.
 “Pending” does not change existing parser admission or claim execution support.
 Every newly advertised surface needs an independent SQL comparison.
 
-The NUMERIC/JSON/INTERVAL fixture qualifies direct Table projection. Adding
-ORDER BY to the combined projection routes it through a native relational
-profile that refuses `UnsupportedRelationalType`; this is retained negative
-evidence. JSON equality and interval arithmetic/ordering are not qualified by a literal round
+The NUMERIC/JSON/INTERVAL fixture qualifies direct Table projection. A bounded relational projection can retain the same cells while filtering
+or ordering on an independently comparable key. Ordering on JSON or INTERVAL
+refuses `UnsupportedRelationalType`. JSON equality and interval arithmetic/ordering are not qualified by a literal round
 trip. The separate numeric-operators fixture qualifies DECIMAL_ADD with REJECT
 and DECIMAL_RESCALE with HALF_EVEN, explicit result descriptors, NULL, Inexact and
 Overflow. Other decimal operators remain outside that executed evidence.
