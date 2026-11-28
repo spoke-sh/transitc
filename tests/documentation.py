@@ -88,6 +88,16 @@ def main():
         assert 'ProgramTypeMismatch' in json.dumps(rejected), rejected
         helpers.write_text(working)
         run(build, scalars)
+        views = root / 'views'
+        shutil.copytree(ROOT / 'tests/fixtures/application-ordinary-views', views)
+        entry = views / 'build.transit'
+        working = entry.read_text()
+        run(build, views)
+        entry.write_text(working.replace('chosen VIEW(', 'chosen TABLE('))
+        rejected = json.loads(run(build, views, status=1).stdout)
+        assert 'SourceTypeMismatch' in json.dumps(rejected), rejected
+        entry.write_text(working)
+        run(build, views)
         dependency = root / 'dependency'
         dependency.mkdir()
         run(['sh', str(ROOT / 'examples/dependencies.sh')], dependency)

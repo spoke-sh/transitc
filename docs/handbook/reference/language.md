@@ -47,3 +47,5 @@ Use [helper input and result checks](../guides/refinements.md) for bounded
 
 [Reusable behavior](../guides/reusable-behavior.md) explains exact callable module
 arguments and explicit resource-operation contracts.
+
+Standalone queries can read an explicitly exported view with an exact projected schema. [Declare and use a view](../guides/ordinary-views.md).

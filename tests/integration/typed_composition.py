@@ -28,9 +28,10 @@ def native_probes(runtime, destination):
         fixture.start()
         fixture.ready()
         fixture.console('CREATE QUEUE variant_probe (id BIGINT NOT NULL, target UNION(machine BIGINT NOT NULL, site BIGINT NOT NULL) NOT NULL);')
+        fixture.console('CREATE TABLE view_probe_input (id BIGINT PRIMARY KEY);')
         for name, sql, code in [
             ('union-program', "CREATE DATAFLOW variant_probe_route FROM QUEUE variant_probe AS request AS BEGIN REQUIRE TRUE ELSE 'No'; END;", 'ProgramTypeMismatch'),
-            ('view-ddl', 'CREATE VIEW view_probe AS SELECT * FROM items;', 'UnsupportedStatement'),
+            ('view-wildcard', 'CREATE VIEW view_probe AS SELECT * FROM view_probe_input;', 'UnsupportedCatalogView'),
         ]:
             result = fixture.console(sql, expected=1)
             assert f'Cause: {code}.' in result.stderr, result

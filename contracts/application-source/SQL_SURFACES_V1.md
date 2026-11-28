@@ -2,7 +2,7 @@
 
 The surface evidence below was established with Transit
 `f31673bbd0fa599c9d2bd98c2ceb47d328c19ae6`. The shared frontend and compiled-case
-host now pin `338c1208cf43e260b1b10a76124b1913767b357e`; the
+host now pin `f46c863d17af6949fed574f7fb402c6f58085b3f`; the
 [bounded-result record](../../docs/qualification/bounded-many.md) tracks
 qualification of that refreshed pair separately. A logical type appearing in the
 frontend does not admit it everywhere in the source language. The frozen old
@@ -17,7 +17,7 @@ compiler comparison remains at `e7434306334e3692c6f3e123cba0d278fa412196`.
 | INTERVAL | Exact signed month/day/nanosecond components, parameters and domains | Qualified native Table literal/projection fixture | Three signed components, literals, arguments and results | Exact scalar and SQL NULL fixture | Creation/add-column descriptor tests; conversion changes refuse |
 | Runtime variant record | Explicit `MATCH operand AS Variant`; closed scalar/domain payload profile | Ordinary STRUCT with required tag and nullable arm records | Qualified decoder and ordered IF lowering | Exact effects and refusals in dispatch fixture | No log/program replacement policy |
 | Native UNION | Compile-time source variants are separate | Queue DDL probe accepts descriptor | Consuming program refuses `ProgramTypeMismatch` | No native program-value admission | Not qualified |
-| Views | Not admitted | `CREATE VIEW` probe refuses `UnsupportedStatement` | Upstream dependency | Not available | Not available |
+| Views | Explicit `EXPORT VIEW` and read-only `VIEW(...)` parameters | Single-Table `CREATE VIEW`, named projections and optional filters | Standalone reads only | Exact projected rows | Table migration synthesis refuses view definitions |
 
 “Pending” does not change existing parser admission or claim execution support.
 Every newly advertised surface needs an independent SQL comparison.
@@ -38,8 +38,19 @@ ordering traits. SQL intervals must preserve months, days and sub-day components
 Queue declarations additionally admit the two explicit lease duration settings
 specified by the [runtime variant contract](DYNAMIC_VARIANTS_V1.md#queue-lease-configuration).
 Partitioning, destinations and broader policy/evolution remain outside this
-increment. Ordinary views require upstream DDL, binding, execution, identity and
-authorization before any dependent compiler surface can be admitted.
+increment.
+
+## Ordinary views
+
+`CREATE PUBLIC VIEW target AS SELECT base_column AS output_name FROM base_table`
+accepts direct columns from one Table and an optional predicate. The frontend
+retains source column descriptors, nullability, collation and nominal field
+identities. An instance can export a read-only view using `EXPORT VIEW` and
+pass it to a module with an exact `VIEW(...)` parameter. Name, source identity,
+predicate and projection contribute to specialization. Standalone reads resolve
+the bound definition under current authority. Table writers, foreign keys and
+atomic reads require their declared Table bindings. Table migration synthesis
+refuses a view declaration with `UnsupportedMigrationDefinition`.
 
 ## NUMERIC source values
 
