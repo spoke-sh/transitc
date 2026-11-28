@@ -90,5 +90,9 @@
   "application-complete-composition": [
     "dispatch and inspect committed view",
     "late refusal clears table and stream"
+  ],
+  "application-scalar-rows": [
+    "stored scalar cells retain every descriptor",
+    "active variant writes exact scalar fields"
   ]
 }
