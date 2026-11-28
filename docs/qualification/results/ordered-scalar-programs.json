@@ -1,0 +1,152 @@
+{
+  "format": "transit_test_v1",
+  "definition": "dd6352c075f480dabbc2d1349cc79c9a5c85687ecafd33055d6a2d56f28251d0",
+  "compiler_revision": "development",
+  "compiler_digest": "5f642e426a2a6d7e1b60829fff06c57fca748861313c1211b6bb8b4e0b56409d",
+  "runtime": {
+    "revision": "717f1279c135281c2bf1c3461bd22d5e1d4a7142",
+    "executable_digest": [
+      59,
+      120,
+      72,
+      20,
+      114,
+      149,
+      54,
+      126,
+      183,
+      64,
+      57,
+      189,
+      54,
+      233,
+      161,
+      206,
+      194,
+      72,
+      176,
+      90,
+      148,
+      73,
+      207,
+      106,
+      246,
+      38,
+      225,
+      122,
+      137,
+      177,
+      180,
+      15
+    ]
+  },
+  "target": "tests",
+  "input_digest": "726b4f9d79f3d7e9a9b9a4f71a1e59f3fdaa9e540f45f0fc173962f202d098f5",
+  "sql_digest": "f3f28b9164829754d64b44f0c19c7bcb509adc85dc56976d45808fa24870d714",
+  "complete": true,
+  "ok": true,
+  "compiler_peak_bytes": 6783668,
+  "cases": [
+    {
+      "name": "exact scalar values through imported helpers",
+      "identity": "1163fb734c650409b5b65ce7abde163b136be3d823b2ed633f9f1bf67d340f6f",
+      "sql_digest": "4d3773ea8a608b1f6e1674106411aed4b4521af451ac521454e006e2e4302ccb",
+      "location": {
+        "source": "root/build.transit",
+        "source_encoding": "utf8",
+        "source_truncated": false,
+        "statement": null,
+        "offset": "1059",
+        "length": "457",
+        "line": "26",
+        "byte_column": "3"
+      },
+      "status": "passed",
+      "error_code": null,
+      "observation": {
+        "actions": 8,
+        "rows": 1,
+        "bytes": 70,
+        "operation": 197,
+        "failure": null,
+        "resources": {
+          "memory_peak_bytes": 68649478,
+          "storage_reserved_bytes": 6728996
+        }
+      },
+      "action_location": {
+        "source": "root/build.transit",
+        "source_encoding": "utf8",
+        "source_truncated": false,
+        "statement": null,
+        "offset": "1372",
+        "length": "137",
+        "line": "29",
+        "byte_column": "5"
+      }
+    },
+    {
+      "name": "inexact rescaling rolls back the append",
+      "identity": "ad6a6c69af0b428f1ddf524946f5b98b5cbecdfd2dd5f27d870b0a2ecb1890ed",
+      "sql_digest": "648e55c1077e548914ec3fc1476c664086ec4d81514ae2f65047746e897bc111",
+      "location": {
+        "source": "root/build.transit",
+        "source_encoding": "utf8",
+        "source_truncated": false,
+        "statement": null,
+        "offset": "1519",
+        "length": "323",
+        "line": "31",
+        "byte_column": "3"
+      },
+      "status": "passed",
+      "error_code": null,
+      "observation": {
+        "actions": 8,
+        "rows": 0,
+        "bytes": 0,
+        "operation": 166,
+        "failure": null,
+        "resources": {
+          "memory_peak_bytes": 83827640,
+          "storage_reserved_bytes": 5927190
+        }
+      },
+      "action_location": {
+        "source": "root/build.transit",
+        "source_encoding": "utf8",
+        "source_truncated": false,
+        "statement": null,
+        "offset": "1790",
+        "length": "45",
+        "line": "34",
+        "byte_column": "5"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "package": "root",
+      "path": "build.transit",
+      "digest": "07f02c4266cb2e770a758642cdc001be4526115545649898e0b45aac6ce33208"
+    },
+    {
+      "package": "root",
+      "path": "helpers.transit",
+      "digest": "17788e64dc3e4f8174435770b553290178fb74288c28312f0a3c91210b53c9ee"
+    }
+  ],
+  "dependencies": [],
+  "limits": {
+    "cases": 128,
+    "actions": 1024,
+    "rows": 10000,
+    "result_bytes": 16777216,
+    "report_bytes": 1048576,
+    "case_ms": 30000,
+    "suite_ms": 300000,
+    "cleanup_ms": 5000,
+    "host_bytes": 268435456,
+    "storage_bytes": 268435456
+  }
+}
