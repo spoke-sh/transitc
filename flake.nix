@@ -8,7 +8,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     transit = {
-      url = "github:spoke-sh/transit/fb256f9619cb96281268981bca219aca0d3d2c65";
+      url = "github:spoke-sh/transit/8d0623fb4bf1a8a831f4f90ba7c3d9dfc02f446d";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.zig-overlay.follows = "zig-overlay";
     };
