@@ -15,10 +15,16 @@ import tempfile
 
 REPO = Path(__file__).resolve().parents[2]
 from interfaces.cli.table_console import records
+from integration.paths import database_parent
 from interfaces.installation.server import Fixture
 from interfaces.sql_sessions.local import Client
 from interfaces.cli.migrate_lifecycle import disable_sql_credential
 from interfaces.installation.server_managed_tables import await_head, observation
+
+
+def installation():
+    runtime = Path(os.environ['TRANSIT_TEST_RUNTIME']).resolve()
+    return Fixture(runtime, parent=database_parent())
 
 
 def offline(interrupt_publish=False):
@@ -685,7 +691,7 @@ def resume_modular_programs(fixture, token, identity):
 
 
 def execute_modular_programs(cli, sql):
-    fixture = Fixture(Path(os.environ['TRANSIT_TEST_RUNTIME']).resolve())
+    fixture = installation()
     fixture.use_private_runtime()
     passed = False
     try:
@@ -782,7 +788,7 @@ def resume_typed_queue(fixture, token, identity):
     return outcomes
 
 def execute_program(cli, sql, typed_sql, queue_sql):
-    fixture = Fixture(Path(os.environ['TRANSIT_TEST_RUNTIME']).resolve())
+    fixture = installation()
     fixture.use_private_runtime()
     passed = False
     try:
@@ -888,7 +894,7 @@ def execute_program(cli, sql, typed_sql, queue_sql):
 def execute_typed_queue(cli, sql):
     # Keep the existing untyped schedule's authority/resource inventory intact.
     # This installation still exercises both explicitly named typed pipelines.
-    fixture = Fixture(Path(os.environ['TRANSIT_TEST_RUNTIME']).resolve())
+    fixture = installation()
     fixture.use_private_runtime()
     passed = False
     try:
@@ -982,7 +988,7 @@ def migration_journey(cli, temporary):
     copied = cli_build(cli, relocated, '--out', relocated / 'reviewed')
     assert (Path(copied['directory']) / 'desired.sql').read_bytes() == (second_dir / 'desired.sql').read_bytes()
 
-    fixture = Fixture(Path(os.environ['TRANSIT_TEST_RUNTIME']).resolve())
+    fixture = installation()
     fixture.use_private_runtime()
     passed = False
     try:
@@ -1038,7 +1044,7 @@ def migration_journey(cli, temporary):
         else:
             print(f'Private failed generated migration execution: {fixture.root}', file=sys.stderr)
 
-    fresh = Fixture(Path(os.environ['TRANSIT_TEST_RUNTIME']).resolve())
+    fresh = installation()
     fresh.use_private_runtime()
     passed = False
     try:
@@ -1210,7 +1216,7 @@ def workspace_composition_journey(cli, temporary):
 
     # Execute generated diamond SQL against a real local installation without source files.
     shutil.rmtree(root)
-    fixture = Fixture(Path(os.environ['TRANSIT_TEST_RUNTIME']).resolve())
+    fixture = installation()
     fixture.use_private_runtime()
     passed = False
     try:
@@ -1523,7 +1529,7 @@ def multi_schema_platform_journey(cli, temporary):
     app_lines = (Path(built_sql['directory']) / 'application.sql').read_text().splitlines()
     assert len(app_lines) == 18, app_lines
 
-    fixture = Fixture(Path(os.environ['TRANSIT_TEST_RUNTIME']).resolve())
+    fixture = installation()
     fixture.use_private_runtime()
     passed = False
     try:
