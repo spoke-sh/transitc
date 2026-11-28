@@ -84,12 +84,13 @@ def main():
             fixture.start()
             fixture.ready()
             fixture.console(statements)
-            for prefix in prefixes[1:]:
-                program_control(fixture, f'SUSPEND DATAFLOW {prefix}_route')
+            for prefix in prefixes:
                 observe(fixture, prefix, [])
-            for prefix_index, prefix in enumerate(prefixes):
-                if prefix_index:
-                    program_control(fixture, f'RESUME DATAFLOW {prefix}_route')
+            for prefix in prefixes:
+                program_control(fixture, f'ACTIVATE DATAFLOW {prefix}_route')
+                baseline = await_head(fixture, prefix + '_route', lambda h: h['control']['state'] == 'active')
+                original = baseline['observation']['head']
+                assert (original['completed'], original['refused']) == (0, 0), original
                 tags = []
                 for index, (request, tag) in enumerate(STEPS, 1):
                     report['current'] = dict(instance=prefix, request=index, stage='enqueue')

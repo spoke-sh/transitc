@@ -34,6 +34,13 @@ The native observation deadline expired with SQL `Conflict` while waiting
 for the sixth `beta` outcome. The oracle and restart stages were unrun.
 [Partial request report](results/milestone-5/journey-observation-conflict.json)
 
+The separate-installation run with a suspended second instance completed six
+requests on `alpha`; the first valid `beta` request was reported refused after
+resuming its worker. The report records that observation without attributing
+a cause. The revised fixture explicitly activates each declared worker when
+its requests begin. Both revised isolated cases passed on the same host.
+[Resume run](results/milestone-5/journey-resume-refusal.json)
+
 The case, suite and cleanup deadlines remain 30, 300 and 5 seconds. Earlier
 merged qualification and its recorded local failures remain in the
 [bounded-result report](bounded-many.md).

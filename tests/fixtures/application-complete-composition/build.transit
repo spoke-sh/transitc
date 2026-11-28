@@ -38,7 +38,6 @@ CREATE MODULE Journey(jobs IDENTIFIER, route IDENTIFIER, machines IDENTIFIER, si
     END;
   END;
   AUTHORIZE DATAFLOW $route AS ROLE CURRENT_ROLE;
-  ACTIVATE DATAFLOW $route;
 END;
 CREATE MODULE First() AS BEGIN
   USE Journey(NAME 'alpha_jobs', NAME 'alpha_route', NAME 'alpha_machines', NAME 'alpha_sites', NAME 'alpha_notes', NAME 'alpha_audit', NAME 'alpha_events', NAME 'alpha_visible', TYPE queries.MachineId, TYPE queries.SiteId, queries.MachineId(7), queries.SiteId(9));
@@ -52,12 +51,14 @@ CREATE TARGET default AS BEGIN
 END;
 CREATE TEST TARGET tests AS BEGIN
   TEST 'dispatch and inspect committed view' USING MODULES (First()) AS BEGIN
+    ACTIVATE DATAFLOW alpha_route;
     ENQUEUE INTO alpha_jobs VALUES (1, STRUCT('machine', STRUCT(7), NULL), FALSE);
     ASSERT WORKFLOW NAME 'alpha_route' COMPLETED 1 REFUSED 0 WITHIN 1000 OBSERVATIONS;
     ASSERT ROWS (SELECT id, tag FROM alpha_visible) EQUAL ((1, 'machine'));
     ASSERT ROWS (CONSUME id, state FROM alpha_events) EQUAL ((1, 'value'), (2, 'null'));
   END;
   TEST 'late refusal clears table and stream' USING MODULES (Second()) AS BEGIN
+    ACTIVATE DATAFLOW beta_route;
     ENQUEUE INTO beta_jobs VALUES (2, STRUCT('site', NULL, STRUCT(9)), TRUE);
     ASSERT WORKFLOW NAME 'beta_route' COMPLETED 0 REFUSED 1 WITHIN 1000 OBSERVATIONS;
     ASSERT ROWS (SELECT id, tag FROM beta_visible) EQUAL ();

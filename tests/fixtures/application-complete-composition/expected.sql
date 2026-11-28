@@ -38,4 +38,3 @@ CREATE DATAFLOW oracle_route FROM QUEUE oracle_jobs AS command AS BEGIN
   END;
 END;
 AUTHORIZE DATAFLOW oracle_route AS ROLE CURRENT_ROLE;
-ACTIVATE DATAFLOW oracle_route;
