@@ -131,11 +131,32 @@ retains the selected directory, original diagnostics and every case outcome.
 [Execution index](results/milestone-5/installed-socket-path/evidence.json) ·
 [Original reports](results/milestone-5/installed-socket-path/reports.tar.gz)
 
+The corrected `just test::integration` run passed all 12 installed phases
+and all 60 isolated cases on the final native pin. It began at compiler
+checkout `98fff7c0c01125ce4a641d9ecac9daaf25119a65` using the development
+binary identified in the index. The installations used short private paths
+under `/dev/shm`. The comparison with the frozen compiler passed all 12 parity
+cases and 24 negative controls. Each named instance and the independent SQL
+installation completed six requests. They produced equal results after restart
+and denied access after revocation. The resulting SQL and row payloads are byte-identical
+to the earlier retained journey. The build and test CLI suites, handbook
+examples and 13 documentation task mappings passed separately on the same
+native pin. [Phase index](results/milestone-5/installed-schedule/evidence.json) ·
+[Raw reports](results/milestone-5/installed-schedule/reports.tar.gz) ·
+[Combined application](results/milestone-5/installed-schedule/journey.json) ·
+[Compared SQL and rows](results/milestone-5/installed-journey/)
+
 The native captured-cell candidate's disk-backed storage check passed the
 local catalog tests and failed in the Queue retention observer with
 `HttpConnectionClosing`. The native owner recorded `WalRecoveryRequired`.
 The focused Queue recovery check subsequently passed on the same revision.
 [Native commands and recovery report](results/milestone-5/native-storage/queue-recovery.json)
+
+In a second clean checkout, that revision passed the complete direct Table
+service and Queue suite. The scalar-program revision also passed those checks.
+Both clean storage runs completed their first 17 tasks, then the Station
+transaction caller exceeded its 180-second limit. The persistent installations
+used `/var/tmp` in both runs. [Task outcomes](results/milestone-5/native-storage/station-transactions.json)
 
 ### Native console timing
 
@@ -171,6 +192,6 @@ nix develop --command just test::cell-states test::composition 3
 nix develop --command just test::grammar test::types test::documentation
 ```
 
-The three-pass inventory is complete on the binary pair above. The full installed
-schedule, public dependency checks and cross-platform qualification remain open
-before updating the roadmap status.
+The three isolated passes and the full installed schedule are complete on the
+recorded binary pairs. The final public dependency checks, native gates,
+four-platform archive qualification and merges remain open.

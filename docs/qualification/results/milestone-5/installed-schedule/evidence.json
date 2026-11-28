@@ -1,0 +1,1025 @@
+{
+  "provenance": {
+    "revision": "98fff7c0c01125ce4a641d9ecac9daaf25119a65",
+    "dirty": false,
+    "toolchain": {
+      "flake_lock_sha256": "65e98bc6030ae6ca55b495f9f027ecc462d6a9e6becff87b65e08ce77dcddf07",
+      "python_version": "3.13.15 (main, Aug  5 2026, 12:25:43) [GCC 15.3.0]",
+      "executables": {
+        "python": "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3.13",
+        "nix": "/nix/store/g1bq7lardr5fpbx6g36crbs9amf7pda5-nix-3.8.5/bin/nix",
+        "zig": "/nix/store/j680yxrjdkr14imvrjb2b8lcara50rm3-transit-zig",
+        "just": "/nix/store/lccvn99vpz9xz6c9faamsqas3kb2r78h-just-1.51.0/bin/just"
+      }
+    }
+  },
+  "complete": true,
+  "ok": true,
+  "compiler_sha256": "7fee7ffd865131cfa818dfc2f4b81b7fbfe04f9e275d21a7ee83457b937ded76",
+  "runtime_sha256": "c122c03e73097892db00be082714209a69b8bc5ccd83612286463642ec46ccc2",
+  "expected_phases": [
+    "installed-typed_composition-native",
+    "installed-typed_composition-dynamic",
+    "installed-cardinality-one",
+    "installed-cardinality-optional",
+    "installed-refinements",
+    "installed-callables",
+    "installed-scalar_surfaces",
+    "installed-sql_scalars",
+    "installed-json_helpers",
+    "installed-bounded_many",
+    "installed-ordinary_views",
+    "installed-complete_composition",
+    "isolated-1-application-typed-queue",
+    "isolated-1-application-variant-encoding",
+    "isolated-1-application-dynamic-dispatch",
+    "isolated-1-application-cardinality",
+    "isolated-1-application-refinements",
+    "isolated-1-application-callables",
+    "isolated-1-application-date",
+    "isolated-1-application-sql-scalars",
+    "isolated-1-application-numeric-operators",
+    "isolated-1-application-json-helpers",
+    "isolated-1-application-whole-row",
+    "isolated-1-application-bounded-many",
+    "isolated-1-application-query-returns",
+    "isolated-1-application-captured-cells",
+    "isolated-1-application-scalar-programs",
+    "isolated-1-application-ordinary-views",
+    "isolated-1-application-complete-composition",
+    "isolated-1-application-scalar-rows"
+  ],
+  "phases": [
+    {
+      "name": "installed-typed_composition-native",
+      "complete": true,
+      "ok": true,
+      "command": [
+        "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3",
+        "-B",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/runner/launch.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/integration/typed_composition.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/zig-out/bin/transitc",
+        "native"
+      ],
+      "log": "installed-typed_composition-native.log",
+      "completed": true,
+      "exit_code": 0,
+      "pid": 4043869,
+      "diagnostics": {
+        "bytes": 245,
+        "retained_bytes": 245,
+        "omitted_bytes": 0,
+        "artifact": {
+          "path": "installed-typed_composition-native.log",
+          "bytes": 245,
+          "sha256": "ff4d1afa5fe9bc80ed98975c3b640c02fe4ca5949b223c506e855ced6657836e"
+        }
+      },
+      "elapsed_seconds": 30.716
+    },
+    {
+      "name": "installed-typed_composition-dynamic",
+      "complete": true,
+      "ok": true,
+      "command": [
+        "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3",
+        "-B",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/runner/launch.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/integration/typed_composition.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/zig-out/bin/transitc",
+        "dynamic"
+      ],
+      "log": "installed-typed_composition-dynamic.log",
+      "completed": true,
+      "exit_code": 0,
+      "pid": 4046416,
+      "diagnostics": {
+        "bytes": 245,
+        "retained_bytes": 245,
+        "omitted_bytes": 0,
+        "artifact": {
+          "path": "installed-typed_composition-dynamic.log",
+          "bytes": 245,
+          "sha256": "883a732122c2b6861af11b54da9671ebf96e25536be123f831775c84697813dc"
+        }
+      },
+      "elapsed_seconds": 225.328
+    },
+    {
+      "name": "installed-cardinality-one",
+      "complete": true,
+      "ok": true,
+      "command": [
+        "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3",
+        "-B",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/runner/launch.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/integration/cardinality.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/zig-out/bin/transitc",
+        "one"
+      ],
+      "log": "installed-cardinality-one.log",
+      "completed": true,
+      "exit_code": 0,
+      "pid": 4070156,
+      "diagnostics": {
+        "bytes": 232,
+        "retained_bytes": 232,
+        "omitted_bytes": 0,
+        "artifact": {
+          "path": "installed-cardinality-one.log",
+          "bytes": 232,
+          "sha256": "9658c223c42712b18862ebc7136572c7cf5dd9ce426f9da7551bbfdad6007562"
+        }
+      },
+      "elapsed_seconds": 74.66
+    },
+    {
+      "name": "installed-cardinality-optional",
+      "complete": true,
+      "ok": true,
+      "command": [
+        "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3",
+        "-B",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/runner/launch.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/integration/cardinality.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/zig-out/bin/transitc",
+        "optional"
+      ],
+      "log": "installed-cardinality-optional.log",
+      "completed": true,
+      "exit_code": 0,
+      "pid": 4076077,
+      "diagnostics": {
+        "bytes": 312,
+        "retained_bytes": 312,
+        "omitted_bytes": 0,
+        "artifact": {
+          "path": "installed-cardinality-optional.log",
+          "bytes": 312,
+          "sha256": "7989c84304e6e0d28cfcf0e3a5ba86904ce9534eba92090af52d0f794926bf2a"
+        }
+      },
+      "elapsed_seconds": 96.398
+    },
+    {
+      "name": "installed-refinements",
+      "complete": true,
+      "ok": true,
+      "command": [
+        "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3",
+        "-B",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/runner/launch.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/integration/refinements.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/zig-out/bin/transitc"
+      ],
+      "log": "installed-refinements.log",
+      "completed": true,
+      "exit_code": 0,
+      "pid": 4089251,
+      "diagnostics": {
+        "bytes": 225,
+        "retained_bytes": 225,
+        "omitted_bytes": 0,
+        "artifact": {
+          "path": "installed-refinements.log",
+          "bytes": 225,
+          "sha256": "a572d57208c53112e9d505c79713f16738581935f44741351504324cd31d4ac7"
+        }
+      },
+      "elapsed_seconds": 121.62
+    },
+    {
+      "name": "installed-callables",
+      "complete": true,
+      "ok": true,
+      "command": [
+        "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3",
+        "-B",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/runner/launch.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/integration/callables.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/zig-out/bin/transitc"
+      ],
+      "log": "installed-callables.log",
+      "completed": true,
+      "exit_code": 0,
+      "pid": 4130367,
+      "diagnostics": {
+        "bytes": 315,
+        "retained_bytes": 315,
+        "omitted_bytes": 0,
+        "artifact": {
+          "path": "installed-callables.log",
+          "bytes": 315,
+          "sha256": "e5d11b2941846499cdcd4d92d5395e6c401310b1976244e4573000a6cc88b45d"
+        }
+      },
+      "elapsed_seconds": 177.571
+    },
+    {
+      "name": "installed-scalar_surfaces",
+      "complete": true,
+      "ok": true,
+      "command": [
+        "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3",
+        "-B",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/runner/launch.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/integration/scalar_surfaces.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/zig-out/bin/transitc"
+      ],
+      "log": "installed-scalar_surfaces.log",
+      "completed": true,
+      "exit_code": 0,
+      "pid": 4171182,
+      "diagnostics": {
+        "bytes": 251,
+        "retained_bytes": 251,
+        "omitted_bytes": 0,
+        "artifact": {
+          "path": "installed-scalar_surfaces.log",
+          "bytes": 251,
+          "sha256": "f5b6f5c36eefe8afba4b0f7829a9e6bd670b3f4562c202a90e5f643b5bcb8b6b"
+        }
+      },
+      "elapsed_seconds": 18.675
+    },
+    {
+      "name": "installed-sql_scalars",
+      "complete": true,
+      "ok": true,
+      "command": [
+        "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3",
+        "-B",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/runner/launch.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/integration/sql_scalars.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/zig-out/bin/transitc"
+      ],
+      "log": "installed-sql_scalars.log",
+      "completed": true,
+      "exit_code": 0,
+      "pid": 4173534,
+      "diagnostics": {
+        "bytes": 221,
+        "retained_bytes": 221,
+        "omitted_bytes": 0,
+        "artifact": {
+          "path": "installed-sql_scalars.log",
+          "bytes": 221,
+          "sha256": "9582f2047de158b9f340925232df9600db8b2277c2d5e8d67978d622f4f64231"
+        }
+      },
+      "elapsed_seconds": 51.354
+    },
+    {
+      "name": "installed-json_helpers",
+      "complete": true,
+      "ok": true,
+      "command": [
+        "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3",
+        "-B",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/runner/launch.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/integration/json_helpers.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/zig-out/bin/transitc"
+      ],
+      "log": "installed-json_helpers.log",
+      "completed": true,
+      "exit_code": 0,
+      "pid": 4179061,
+      "diagnostics": {
+        "bytes": 381,
+        "retained_bytes": 381,
+        "omitted_bytes": 0,
+        "artifact": {
+          "path": "installed-json_helpers.log",
+          "bytes": 381,
+          "sha256": "3a31d0fe9d1cbe9d6aaccadffc24b946764e008bc84456cfe9f8d2bff7d1144b"
+        }
+      },
+      "elapsed_seconds": 126.069
+    },
+    {
+      "name": "installed-bounded_many",
+      "complete": true,
+      "ok": true,
+      "command": [
+        "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3",
+        "-B",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/runner/launch.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/integration/bounded_many.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/zig-out/bin/transitc"
+      ],
+      "log": "installed-bounded_many.log",
+      "completed": true,
+      "exit_code": 0,
+      "pid": 4632,
+      "diagnostics": {
+        "bytes": 401,
+        "retained_bytes": 401,
+        "omitted_bytes": 0,
+        "artifact": {
+          "path": "installed-bounded_many.log",
+          "bytes": 401,
+          "sha256": "b035d12b1c4bb4df46293aca5732db779fbd2cab6e7c743d37d7ba40c718972e"
+        }
+      },
+      "elapsed_seconds": 1617.49
+    },
+    {
+      "name": "installed-ordinary_views",
+      "complete": true,
+      "ok": true,
+      "command": [
+        "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3",
+        "-B",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/runner/launch.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/integration/ordinary_views.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/zig-out/bin/transitc"
+      ],
+      "log": "installed-ordinary_views.log",
+      "completed": true,
+      "exit_code": 0,
+      "pid": 270351,
+      "diagnostics": {
+        "bytes": 202,
+        "retained_bytes": 202,
+        "omitted_bytes": 0,
+        "artifact": {
+          "path": "installed-ordinary_views.log",
+          "bytes": 202,
+          "sha256": "698dd2b3a883d53e27ebfdace9af19dce696c8ab5a1f46b836242426d765a7ce"
+        }
+      },
+      "elapsed_seconds": 50.504
+    },
+    {
+      "name": "installed-complete_composition",
+      "complete": true,
+      "ok": true,
+      "command": [
+        "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3",
+        "-B",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/runner/launch.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/integration/complete_composition.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/zig-out/bin/transitc"
+      ],
+      "log": "installed-complete_composition.log",
+      "completed": true,
+      "exit_code": 0,
+      "pid": 277599,
+      "diagnostics": {
+        "bytes": 189,
+        "retained_bytes": 189,
+        "omitted_bytes": 0,
+        "artifact": {
+          "path": "installed-complete_composition.log",
+          "bytes": 189,
+          "sha256": "34e50c6a5c433dd04b52266f09b361ebee6137a57fa4fd9a35f94cfeec8f5f5b"
+        }
+      },
+      "elapsed_seconds": 547.328
+    },
+    {
+      "name": "isolated-1-application-typed-queue",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-typed-queue.json",
+        "bytes": 5046,
+        "sha256": "867fa3cf3fc8a41299733407e362ecf1dc69e97043f1509311d26635aee695e2"
+      },
+      "stderr": {
+        "path": "isolated-1-application-typed-queue.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "typed lookup success",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "absent lookup refusal",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "multiple-row lookup refusal",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "post-insert atomic refusal",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "independent named pipeline",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 29.702
+    },
+    {
+      "name": "isolated-1-application-variant-encoding",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-variant-encoding.json",
+        "bytes": 6116,
+        "sha256": "e4aa3e04ff1ace87e74dbb0f3d47407e134ed5e498a00a319d07f9c50f37ff81"
+      },
+      "stderr": {
+        "path": "isolated-1-application-variant-encoding.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "machine dispatch",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "site dispatch",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "invalid tag",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "missing active payload",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "populated inactive payload",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "missing selected resource",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "rollback after write",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 38.412
+    },
+    {
+      "name": "isolated-1-application-dynamic-dispatch",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-dynamic-dispatch.json",
+        "bytes": 6357,
+        "sha256": "5ed0c6f7b1421d682023597448b42fb60f1c366cda3cb8211ac73912ab3722ee"
+      },
+      "stderr": {
+        "path": "isolated-1-application-dynamic-dispatch.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "machine dispatch",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "site dispatch",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "invalid tag",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "missing active payload",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "populated inactive payload",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "missing selected resource",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "rollback after write",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 49.554
+    },
+    {
+      "name": "isolated-1-application-cardinality",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-cardinality.json",
+        "bytes": 6813,
+        "sha256": "82ef631be0946bd2bf31241a146a8fb45c55eb7f4c0e355989563c63858c0698"
+      },
+      "stderr": {
+        "path": "isolated-1-application-cardinality.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "one present NULL",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "one absent",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "one multiple",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "one rollback",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "optional present NULL",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "optional absent",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "optional multiple",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "optional rollback",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 39.579
+    },
+    {
+      "name": "isolated-1-application-refinements",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-refinements.json",
+        "bytes": 4632,
+        "sha256": "5c0feae1d67cdb7c4c6474c8430bf7943e8ecd83171fe8151a84823f86c68896"
+      },
+      "stderr": {
+        "path": "isolated-1-application-refinements.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "bounds accepted",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "missing amount",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "lower bound",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "upper bound",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "postcondition rollback",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 20.165
+    },
+    {
+      "name": "isolated-1-application-callables",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-callables.json",
+        "bytes": 2717,
+        "sha256": "035ec33988f93e1d8a261c3f14986f55f98a736e965b08c045105e6f85b07984"
+      },
+      "stderr": {
+        "path": "isolated-1-application-callables.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "imported callable",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "returning callable rollback",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 11.996
+    },
+    {
+      "name": "isolated-1-application-date",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-date.json",
+        "bytes": 1765,
+        "sha256": "45a766c766426d67d38a4cb0e63445a47ec07adb4ac3338e04e7ec4f673a46c4"
+      },
+      "stderr": {
+        "path": "isolated-1-application-date.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "date values retain exact days and NULL",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 5.226
+    },
+    {
+      "name": "isolated-1-application-sql-scalars",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-sql-scalars.json",
+        "bytes": 1770,
+        "sha256": "35e07dd08bcde432c37ec4a337e7b1e347b336c0369202ab7ad0d6d4cc509121"
+      },
+      "stderr": {
+        "path": "isolated-1-application-sql-scalars.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "exact decimal JSON and interval components",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 5.328
+    },
+    {
+      "name": "isolated-1-application-numeric-operators",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-numeric-operators.json",
+        "bytes": 1743,
+        "sha256": "16c925c6892a2d76e7540813e9b81da7f24d206767e72c6495be884fabe335ce"
+      },
+      "stderr": {
+        "path": "isolated-1-application-numeric-operators.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "exact operations",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 5.228
+    },
+    {
+      "name": "isolated-1-application-json-helpers",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-json-helpers.json",
+        "bytes": 2478,
+        "sha256": "c16b7e208649bd5701eb2b7fd692b7252a4d4c28d0ce93c6667b7c1a0bb15d51"
+      },
+      "stderr": {
+        "path": "isolated-1-application-json-helpers.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "exact JSON extraction",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "JSON null is a value",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 11.843
+    },
+    {
+      "name": "isolated-1-application-whole-row",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-whole-row.json",
+        "bytes": 3329,
+        "sha256": "e9d854871b8b34b91e9f83db13e10b83b7e4546ea5c5940ec97e5b51c0ba1a2d"
+      },
+      "stderr": {
+        "path": "isolated-1-application-whole-row.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "whole input accepted",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "whole input guard refusal",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "other specialization",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 18.764
+    },
+    {
+      "name": "isolated-1-application-bounded-many",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-bounded-many.json",
+        "bytes": 6256,
+        "sha256": "8743c51a72516d7ba6e6ea4b2979c93372915135424d0b772cb42cb31ae37be0"
+      },
+      "stderr": {
+        "path": "isolated-1-application-bounded-many.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "empty collection",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "one nullable row",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "ordered duplicate payloads",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "exact bound",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "over bound",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "late refusal rolls back earlier rows",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "first error follows key order",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 54.682
+    },
+    {
+      "name": "isolated-1-application-query-returns",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-query-returns.json",
+        "bytes": 2633,
+        "sha256": "366e3d6d432488c06977e6925d6f7f30a697ac870631d5d2db879fb16064a7d6"
+      },
+      "stderr": {
+        "path": "isolated-1-application-query-returns.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "ordered returned rows and present NULL",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "absent returned row rolls back appends",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 16.158
+    },
+    {
+      "name": "isolated-1-application-captured-cells",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-captured-cells.json",
+        "bytes": 2624,
+        "sha256": "4de89478a9be70dfc3b59c1a710f7f487ca60e12829c0297cfa89ee141774453"
+      },
+      "stderr": {
+        "path": "isolated-1-application-captured-cells.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "captured NULL and present text",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "strict conversion rolls back earlier rows",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 14.615
+    },
+    {
+      "name": "isolated-1-application-scalar-programs",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-scalar-programs.json",
+        "bytes": 2639,
+        "sha256": "1e6b0d6cce8df284f00d5b6c956fbb2bdd57fbb54a96170ba8418e0399a9b9c3"
+      },
+      "stderr": {
+        "path": "isolated-1-application-scalar-programs.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "exact scalar values through imported helpers",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "inexact rescaling rolls back the append",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 12.297
+    },
+    {
+      "name": "isolated-1-application-ordinary-views",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-ordinary-views.json",
+        "bytes": 1885,
+        "sha256": "a37beb5df5752cd81db03669fdf1afb1756436c24a0053195b5709ddc1253990"
+      },
+      "stderr": {
+        "path": "isolated-1-application-ordinary-views.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "view filter and renamed nominal column",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 5.477
+    },
+    {
+      "name": "isolated-1-application-complete-composition",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-complete-composition.json",
+        "bytes": 2630,
+        "sha256": "0f507173eaf8a67f43a0b9175fcd958516f3f04405d1327a19064c5818bedc43"
+      },
+      "stderr": {
+        "path": "isolated-1-application-complete-composition.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "dispatch and inspect committed view",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "late refusal clears table and stream",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 26.387
+    },
+    {
+      "name": "isolated-1-application-scalar-rows",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-scalar-rows.json",
+        "bytes": 2524,
+        "sha256": "5d9b62aa558e8353dd6b3e146401753643f77ae091a063be90e7a5887d6342fc"
+      },
+      "stderr": {
+        "path": "isolated-1-application-scalar-rows.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "stored scalar cells retain every descriptor",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "active variant writes exact scalar fields",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 15.048
+    }
+  ],
+  "installed_database_root": "/dev/shm"
+}

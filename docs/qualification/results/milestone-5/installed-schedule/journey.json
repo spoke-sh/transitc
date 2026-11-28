@@ -1,0 +1,154 @@
+{
+  "provenance": {
+    "revision": "c971dacfa8f991bf1cceadab8f03abc0f0e66048",
+    "dirty": false,
+    "toolchain": {
+      "flake_lock_sha256": "65e98bc6030ae6ca55b495f9f027ecc462d6a9e6becff87b65e08ce77dcddf07",
+      "python_version": "3.13.15 (main, Aug  5 2026, 12:25:43) [GCC 15.3.0]",
+      "executables": {
+        "python": "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3.13",
+        "nix": "/nix/store/g1bq7lardr5fpbx6g36crbs9amf7pda5-nix-3.8.5/bin/nix",
+        "zig": "/nix/store/j680yxrjdkr14imvrjb2b8lcara50rm3-transit-zig",
+        "just": "/nix/store/lccvn99vpz9xz6c9faamsqas3kb2r78h-just-1.51.0/bin/just"
+      }
+    }
+  },
+  "complete": true,
+  "cases": [
+    {
+      "instance": "alpha",
+      "request": 1,
+      "stage": "observe",
+      "completed": 1,
+      "refused": 0
+    },
+    {
+      "instance": "alpha",
+      "request": 2,
+      "stage": "observe",
+      "completed": 1,
+      "refused": 1
+    },
+    {
+      "instance": "alpha",
+      "request": 3,
+      "stage": "observe",
+      "completed": 1,
+      "refused": 2
+    },
+    {
+      "instance": "alpha",
+      "request": 4,
+      "stage": "observe",
+      "completed": 1,
+      "refused": 3
+    },
+    {
+      "instance": "alpha",
+      "request": 5,
+      "stage": "observe",
+      "completed": 1,
+      "refused": 4
+    },
+    {
+      "instance": "alpha",
+      "request": 6,
+      "stage": "observe",
+      "completed": 2,
+      "refused": 4
+    },
+    {
+      "instance": "beta",
+      "request": 1,
+      "stage": "observe",
+      "completed": 1,
+      "refused": 0
+    },
+    {
+      "instance": "beta",
+      "request": 2,
+      "stage": "observe",
+      "completed": 1,
+      "refused": 1
+    },
+    {
+      "instance": "beta",
+      "request": 3,
+      "stage": "observe",
+      "completed": 1,
+      "refused": 2
+    },
+    {
+      "instance": "beta",
+      "request": 4,
+      "stage": "observe",
+      "completed": 1,
+      "refused": 3
+    },
+    {
+      "instance": "beta",
+      "request": 5,
+      "stage": "observe",
+      "completed": 1,
+      "refused": 4
+    },
+    {
+      "instance": "beta",
+      "request": 6,
+      "stage": "observe",
+      "completed": 2,
+      "refused": 4
+    },
+    {
+      "instance": "oracle",
+      "request": 1,
+      "stage": "observe",
+      "completed": 1,
+      "refused": 0
+    },
+    {
+      "instance": "oracle",
+      "request": 2,
+      "stage": "observe",
+      "completed": 1,
+      "refused": 1
+    },
+    {
+      "instance": "oracle",
+      "request": 3,
+      "stage": "observe",
+      "completed": 1,
+      "refused": 2
+    },
+    {
+      "instance": "oracle",
+      "request": 4,
+      "stage": "observe",
+      "completed": 1,
+      "refused": 3
+    },
+    {
+      "instance": "oracle",
+      "request": 5,
+      "stage": "observe",
+      "completed": 1,
+      "refused": 4
+    },
+    {
+      "instance": "oracle",
+      "request": 6,
+      "stage": "observe",
+      "completed": 2,
+      "refused": 4
+    }
+  ],
+  "sha256": {
+    "compiler": "7fee7ffd865131cfa818dfc2f4b81b7fbfe04f9e275d21a7ee83457b937ded76",
+    "runtime": "c122c03e73097892db00be082714209a69b8bc5ccd83612286463642ec46ccc2",
+    "generated_sql": "f65adca7ed4b0872f01b826e6e56f91656c6f742330617aecde98befe35d55e5",
+    "independent_sql": "d0724bc9cb5b063855caf545a27ca7cb5e613032bbb92a727a7197ce9ba7d170"
+  },
+  "restart": true,
+  "revoked": true,
+  "source_removed": true
+}
