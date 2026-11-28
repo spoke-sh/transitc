@@ -61,6 +61,26 @@ The runner recorded all 51 phases and checked the executable digests in every
 report. The installed schedule was a separate run. Later fixture changes
 require their own candidate run. [Inventory, digests and per-case reports](results/milestone-5/58-case-candidate/)
 
+### Complete 60-case inventory
+
+Compiler `be8c0e2766299df5d592327c87aa4dbba4078795` and Transit
+`552748f9bdf9377d008a918b3343a48f3322e93f` passed all 60 cases
+in each of three fresh-database passes. The 54 suite reports contain 180
+passing outcomes. The two added cases exercise DATE, NUMERIC, JSON and
+INTERVAL through stored fields and runtime variant payloads. This local
+x86_64-linux run used CPU affinity 16–23, an executable-specific install
+prefix and a private tmpfs. The case, suite and cleanup limits remained
+30, 300 and 5 seconds. The archive contains the full reports and standard
+error streams, verified against the index. [Inventory](results/milestone-5/60-case-candidate/inventory.json) ·
+[Execution index](results/milestone-5/60-case-candidate/evidence.json) ·
+[Raw reports](results/milestone-5/60-case-candidate/reports.tar.gz)
+
+The scalar view profile prepared a read with a BIGINT parameter against a
+view projecting DATE, NUMERIC, JSON and INTERVAL. One binding selected a
+filtered row and returned an empty batch. The other returned the exact wire
+values from the underlying Table. Generated and independently authored
+definitions agreed before and after restart. [SQL and results](results/milestone-5/prepared-scalar-views/)
+
 ## Five-state application execution
 
 The native program fixture supplies a nested optional field at the logical
@@ -97,6 +117,6 @@ nix develop --command just test::cell-states test::composition 3
 nix develop --command just test::grammar test::types test::documentation
 ```
 
-The final three-pass inventory, installed schedule, exact shared distributions,
-toolchain gates and root/prefixed handbook checks must be recorded on the
-qualified candidate before updating the roadmap status.
+The three-pass inventory is complete on the binary pair above. The full installed
+schedule, public dependency checks and cross-platform qualification remain open
+before updating the roadmap status.

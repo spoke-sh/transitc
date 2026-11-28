@@ -1,0 +1,98 @@
+{
+  "application-typed-queue": [
+    "typed lookup success",
+    "absent lookup refusal",
+    "multiple-row lookup refusal",
+    "post-insert atomic refusal",
+    "independent named pipeline"
+  ],
+  "application-variant-encoding": [
+    "machine dispatch",
+    "site dispatch",
+    "invalid tag",
+    "missing active payload",
+    "populated inactive payload",
+    "missing selected resource",
+    "rollback after write"
+  ],
+  "application-dynamic-dispatch": [
+    "machine dispatch",
+    "site dispatch",
+    "invalid tag",
+    "missing active payload",
+    "populated inactive payload",
+    "missing selected resource",
+    "rollback after write"
+  ],
+  "application-cardinality": [
+    "one present NULL",
+    "one absent",
+    "one multiple",
+    "one rollback",
+    "optional present NULL",
+    "optional absent",
+    "optional multiple",
+    "optional rollback"
+  ],
+  "application-refinements": [
+    "bounds accepted",
+    "missing amount",
+    "lower bound",
+    "upper bound",
+    "postcondition rollback"
+  ],
+  "application-callables": [
+    "imported callable",
+    "returning callable rollback"
+  ],
+  "application-date": [
+    "date values retain exact days and NULL"
+  ],
+  "application-sql-scalars": [
+    "exact decimal JSON and interval components"
+  ],
+  "application-numeric-operators": [
+    "exact operations"
+  ],
+  "application-json-helpers": [
+    "exact JSON extraction",
+    "JSON null is a value"
+  ],
+  "application-whole-row": [
+    "whole input accepted",
+    "whole input guard refusal",
+    "other specialization"
+  ],
+  "application-bounded-many": [
+    "empty collection",
+    "one nullable row",
+    "ordered duplicate payloads",
+    "exact bound",
+    "over bound",
+    "late refusal rolls back earlier rows",
+    "first error follows key order"
+  ],
+  "application-query-returns": [
+    "ordered returned rows and present NULL",
+    "absent returned row rolls back appends"
+  ],
+  "application-captured-cells": [
+    "captured NULL and present text",
+    "strict conversion rolls back earlier rows"
+  ],
+  "application-scalar-programs": [
+    "exact scalar values through imported helpers",
+    "inexact rescaling rolls back the append"
+  ],
+  "application-ordinary-views": [
+    "view filter and renamed nominal column"
+  ],
+  "application-complete-composition": [
+    "dispatch and inspect committed view",
+    "late refusal clears table and stream"
+  ],
+  "application-scalar-rows": [
+    "stored scalar cells retain every descriptor",
+    "active variant writes exact scalar fields"
+  ]
+}
