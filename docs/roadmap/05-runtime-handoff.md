@@ -14,6 +14,14 @@ update without qualification. The [completion plan](05-completion-plan.md),
 based on inspection of both merged repositories on 2026-11-27, sequences the remaining
 native and compiler work and defines its acceptance gates.
 
+## Implementation candidate
+
+Native and compiler candidates now cover the Table cell capture, typed
+parameter, scalar program, relational projection and view DDL work requested
+below. The [candidate record](../qualification/milestone-5.md) identifies
+which ordinary SQL, source and installed paths were exercised. The following
+table preserves the observations that originally motivated the handoff.
+
 | Gate | Observed boundary | Required upstream work and acceptance |
 | --- | --- | --- |
 | Native union programs | UNION Queue DDL succeeds; even a no-op consumer fails `ProgramTypeMismatch`. | Define program union values, tag/payload access, validation, codec and evolution. Execute both arms, reject malformed inputs, retain cell states, and qualify restart/authority. transitc currently uses the separately specified closed STRUCT encoding. |

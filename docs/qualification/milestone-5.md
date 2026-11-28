@@ -45,6 +45,15 @@ The case, suite and cleanup deadlines remain 30, 300 and 5 seconds. Earlier
 merged qualification and its recorded local failures remain in the
 [bounded-result report](bounded-many.md).
 
+## Three-pass candidate
+
+The inventory at compiler checkout `06ae7ad` contained 17 isolated suites
+with 58 cases. All 174 cases passed on the same immutable compiler and host,
+in three fresh-database passes, using CPU affinity 16–23 and a private tmpfs.
+The runner recorded all 51 phases and checked the executable digests in every
+report. The installed schedule was a separate run. Later fixture changes
+require their own candidate run. [Inventory, digests and per-case reports](results/milestone-5/58-case-candidate/)
+
 ## Five-state application execution
 
 The native program fixture supplies a nested optional field at the logical
@@ -55,7 +64,7 @@ the exact alternatives, including counter, replica and recorded type. The
 state-only path commits all five. Strict extraction commits the integer value.
 Nullable extraction also commits SQL NULL. The other conversions refuse before
 the pending append can commit. Stored Table and Stream rollback is exercised
-by the separate installed cases above.
+by the separate installed cases above. [Execution and SQL digests](results/milestone-5/five-state-source.json)
 
 ## Reproduction
 

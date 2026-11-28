@@ -73,8 +73,11 @@ state-carrying values and conversions, query-result callable contracts, four
 scalar program increments, prepared/relational scalar transport, ordinary views
 and integrated qualification. It specifies the bounded completion profile,
 native/compiler ownership, review order and evidence required to close each unit.
-Implementation is in progress. The installed cell results are recorded in
-[captured cells](../qualification/captured-cells.md).
+The implementation candidate includes captured cells, query-result callables,
+ordered scalar programs, typed Table parameter binding, bounded scalar
+projection and ordinary views. The [candidate qualification](../qualification/milestone-5.md)
+records executed cases, native owners and outstanding gates. The earlier
+acceptance table above describes the merged baseline.
 
 The [bounded many-row results slice](05-bounded-many-results.md) is merged in
 [Transit #480](https://github.com/spoke-sh/transit/pull/480) and
