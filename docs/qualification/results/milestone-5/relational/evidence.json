@@ -1,0 +1,33 @@
+{
+  "provenance": {
+    "revision": "a96bb42f770f14b90227f9d0f4866ca3b3c415b2",
+    "dirty": false,
+    "toolchain": {
+      "flake_lock_sha256": "c49b1d637a168e79cc6add6082c1cf99c8c8184ea9a4226fc08903c21d204e36",
+      "python_version": "3.13.15 (main, Aug  5 2026, 12:25:43) [GCC 15.3.0]",
+      "executables": {
+        "python": "/nix/store/sc8j4gs7giafyr1g7njyy0sxb8f26wdj-python3-3.13.15-env/bin/python3.13",
+        "nix": "/nix/store/g1bq7lardr5fpbx6g36crbs9amf7pda5-nix-3.8.5/bin/nix",
+        "zig": "/nix/store/j680yxrjdkr14imvrjb2b8lcara50rm3-transit-zig",
+        "just": "/nix/store/lccvn99vpz9xz6c9faamsqas3kb2r78h-just-1.51.0/bin/just"
+      }
+    }
+  },
+  "complete": true,
+  "numeric_expressions": {
+    "independent_sql": true,
+    "explicit_rounding": true,
+    "null": true,
+    "inexact": true,
+    "overflow": true
+  },
+  "values": {
+    "source_removed": true,
+    "independent_sql": true,
+    "restart": true,
+    "rows": 3,
+    "refused_before_publication": 7,
+    "numeric_guide_failure_and_correction": true,
+    "lossless_guide_failure_and_correction": true
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "schema": {
+    "definition": "transit.fuze.types.v1.2026-11-08.capability-handles",
+    "type": {
+      "structure": [
+        {
+          "name": "id",
+          "type": {
+            "int64": {}
+          },
+          "nullable": false,
+          "optional": false,
+          "max_characters": null
+        },
+        {
+          "name": "amount",
+          "type": {
+            "decimal": {
+              "precision": 38,
+              "scale": 9
+            }
+          },
+          "nullable": true,
+          "optional": false,
+          "max_characters": null
+        },
+        {
+          "name": "payload",
+          "type": {
+            "json": {}
+          },
+          "nullable": true,
+          "optional": false,
+          "max_characters": null
+        },
+        {
+          "name": "span",
+          "type": {
+            "interval": {}
+          },
+          "nullable": true,
+          "optional": false,
+          "max_characters": null
+        }
+      ]
+    }
+  },
+  "rows": [
+    [
+      {
+        "value": {
+          "atom": {
+            "signed": "3"
+          }
+        }
+      },
+      {
+        "null": {}
+      },
+      {
+        "null": {}
+      },
+      {
+        "null": {}
+      }
+    ],
+    [
+      {
+        "value": {
+          "atom": {
+            "signed": "2"
+          }
+        }
+      },
+      {
+        "value": {
+          "atom": {
+            "decimal": "-99999999999999999999999999999999999999"
+          }
+        }
+      },
+      {
+        "value": {
+          "json": "null"
+        }
+      },
+      {
+        "value": {
+          "atom": {
+            "interval": {
+              "months": "-2147483648",
+              "days": "2147483647",
+              "nanos": "-9223372036854775808"
+            }
+          }
+        }
+      }
+    ],
+    [
+      {
+        "value": {
+          "atom": {
+            "signed": "1"
+          }
+        }
+      },
+      {
+        "value": {
+          "atom": {
+            "decimal": "9007199254740993123456789"
+          }
+        }
+      },
+      {
+        "value": {
+          "json": "{\"fraction\":1.25,\"large\":9007199254740993,\"value\":null}"
+        }
+      },
+      {
+        "value": {
+          "atom": {
+            "interval": {
+              "months": "1",
+              "days": "-2",
+              "nanos": "3"
+            }
+          }
+        }
+      }
+    ]
+  ],
+  "complete": {
+    "rows": "3",
+    "observation": {
+      "data": {
+        "independent_table_snapshots": [
+          {
+            "domain": {
+              "table_partition": {
+                "branch": "1",
+                "object": "7804127071384136",
+                "partition": "4"
+              }
+            },
+            "resource": "6",
+            "revision": "2",
+            "commitment": [
+              251,
+              77,
+              176,
+              87,
+              200,
+              191,
+              123,
+              94,
+              108,
+              19,
+              133,
+              148,
+              142,
+              182,
+              50,
+              130,
+              230,
+              203,
+              67,
+              136,
+              74,
+              44,
+              99,
+              93,
+              120,
+              74,
+              70,
+              59,
+              87,
+              214,
+              142,
+              133
+            ],
+            "schema": [
+              237,
+              206,
+              57,
+              146,
+              59,
+              74,
+              13,
+              98,
+              194,
+              101,
+              47,
+              203,
+              181,
+              178,
+              98,
+              204,
+              196,
+              112,
+              203,
+              5,
+              67,
+              185,
+              49,
+              227,
+              90,
+              158,
+              172,
+              109,
+              71,
+              68,
+              135,
+              7
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

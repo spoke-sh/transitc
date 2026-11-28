@@ -1,0 +1,92 @@
+[
+  {
+    "schema": {
+      "definition": "transit.fuze.types.v1.2026-11-08.capability-handles",
+      "type": {
+        "structure": [
+          {
+            "name": "item",
+            "type": {
+              "int64": {}
+            },
+            "nullable": false,
+            "optional": false,
+            "max_characters": null
+          },
+          {
+            "name": "note",
+            "type": {
+              "utf8": {}
+            },
+            "nullable": true,
+            "optional": false,
+            "max_characters": null
+          }
+        ]
+      }
+    },
+    "rows": [
+      [
+        {
+          "value": {
+            "atom": {
+              "signed": "2"
+            }
+          }
+        },
+        {
+          "value": {
+            "atom": {
+              "utf8": "visible"
+            }
+          }
+        }
+      ]
+    ]
+  },
+  {
+    "schema": {
+      "definition": "transit.fuze.types.v1.2026-11-08.capability-handles",
+      "type": {
+        "structure": [
+          {
+            "name": "item",
+            "type": {
+              "int64": {}
+            },
+            "nullable": false,
+            "optional": false,
+            "max_characters": null
+          },
+          {
+            "name": "note",
+            "type": {
+              "utf8": {}
+            },
+            "nullable": true,
+            "optional": false,
+            "max_characters": null
+          }
+        ]
+      }
+    },
+    "rows": [
+      [
+        {
+          "value": {
+            "atom": {
+              "signed": "4"
+            }
+          }
+        },
+        {
+          "value": {
+            "atom": {
+              "utf8": "visible"
+            }
+          }
+        }
+      ]
+    ]
+  }
+]

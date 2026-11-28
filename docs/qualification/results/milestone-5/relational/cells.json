@@ -1,0 +1,308 @@
+{
+  "schema": {
+    "definition": "transit.fuze.types.v1.2026-11-08.capability-handles",
+    "type": {
+      "structure": [
+        {
+          "name": "id",
+          "type": {
+            "int64": {}
+          },
+          "nullable": false,
+          "optional": false,
+          "max_characters": null
+        },
+        {
+          "name": "amount",
+          "type": {
+            "decimal": {
+              "precision": 38,
+              "scale": 9
+            }
+          },
+          "nullable": true,
+          "optional": false,
+          "max_characters": null
+        },
+        {
+          "name": "payload",
+          "type": {
+            "json": {}
+          },
+          "nullable": true,
+          "optional": false,
+          "max_characters": null
+        },
+        {
+          "name": "span",
+          "type": {
+            "interval": {}
+          },
+          "nullable": true,
+          "optional": false,
+          "max_characters": null
+        }
+      ]
+    }
+  },
+  "rows": [
+    [
+      {
+        "value": {
+          "atom": {
+            "signed": "1"
+          }
+        }
+      },
+      {
+        "value": {
+          "atom": {
+            "decimal": "9007199254740993123456789"
+          }
+        }
+      },
+      {
+        "value": {
+          "json": "{\"large\":9007199254740993,\"fraction\":1.25,\"value\":null}"
+        }
+      },
+      {
+        "value": {
+          "atom": {
+            "interval": {
+              "months": "1",
+              "days": "-2",
+              "nanos": "3"
+            }
+          }
+        }
+      }
+    ],
+    [
+      {
+        "value": {
+          "atom": {
+            "signed": "2"
+          }
+        }
+      },
+      {
+        "value": {
+          "atom": {
+            "decimal": "-99999999999999999999999999999999999999"
+          }
+        }
+      },
+      {
+        "value": {
+          "json": "null"
+        }
+      },
+      {
+        "value": {
+          "atom": {
+            "interval": {
+              "months": "-2147483648",
+              "days": "2147483647",
+              "nanos": "-9223372036854775808"
+            }
+          }
+        }
+      }
+    ],
+    [
+      {
+        "value": {
+          "atom": {
+            "signed": "3"
+          }
+        }
+      },
+      {
+        "null": {}
+      },
+      {
+        "null": {}
+      },
+      {
+        "null": {}
+      }
+    ]
+  ],
+  "complete": {
+    "rows": "3",
+    "observation": {
+      "data": {
+        "table": {
+          "object": {
+            "scope": {
+              "realm": "73",
+              "resource": "6",
+              "catalog": "1"
+            },
+            "branch": "1",
+            "object": "938378619743103"
+          },
+          "interpretation": {
+            "object": {
+              "scope": {
+                "realm": "73",
+                "resource": "6",
+                "catalog": "1"
+              },
+              "branch": "1",
+              "object": "938378619743103"
+            },
+            "revision": "1",
+            "digest": [
+              143,
+              176,
+              119,
+              124,
+              23,
+              208,
+              32,
+              170,
+              101,
+              16,
+              172,
+              218,
+              159,
+              213,
+              48,
+              89,
+              141,
+              30,
+              29,
+              86,
+              6,
+              244,
+              93,
+              245,
+              163,
+              28,
+              132,
+              47,
+              122,
+              217,
+              57,
+              62
+            ]
+          },
+          "accepted": {
+            "partition": "3",
+            "next_lsn": "2"
+          },
+          "changed_lsn": "2",
+          "pin": {
+            "bytes": "3232",
+            "sha256": [
+              202,
+              117,
+              244,
+              14,
+              161,
+              85,
+              209,
+              106,
+              2,
+              141,
+              54,
+              214,
+              170,
+              79,
+              211,
+              71,
+              234,
+              165,
+              18,
+              241,
+              129,
+              23,
+              208,
+              247,
+              147,
+              155,
+              84,
+              225,
+              7,
+              191,
+              198,
+              211
+            ]
+          },
+          "commitment": [
+            199,
+            101,
+            241,
+            81,
+            148,
+            214,
+            131,
+            64,
+            136,
+            62,
+            95,
+            126,
+            210,
+            245,
+            165,
+            209,
+            139,
+            152,
+            75,
+            41,
+            183,
+            174,
+            66,
+            107,
+            109,
+            206,
+            232,
+            229,
+            140,
+            53,
+            227,
+            190
+          ],
+          "schema": [
+            45,
+            36,
+            172,
+            202,
+            179,
+            253,
+            43,
+            29,
+            249,
+            217,
+            103,
+            97,
+            160,
+            172,
+            7,
+            199,
+            160,
+            213,
+            145,
+            229,
+            64,
+            79,
+            37,
+            62,
+            58,
+            227,
+            119,
+            108,
+            14,
+            94,
+            191,
+            137
+          ],
+          "projection": null,
+          "view": null
+        }
+      }
+    }
+  }
+}
