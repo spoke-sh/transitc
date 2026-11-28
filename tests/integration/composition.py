@@ -17,7 +17,7 @@ INSTALLED = (
     ('typed_composition', 'native'), ('typed_composition', 'dynamic'),
     ('cardinality', 'one'), ('cardinality', 'optional'),
     ('refinements',), ('callables',), ('scalar_surfaces',),
-    ('sql_scalars',), ('json_helpers',), ('bounded_many',), ('ordinary_views',),
+    ('sql_scalars',), ('json_helpers',), ('bounded_many',), ('ordinary_views',), ('complete_composition',),
 )
 OUTER_CASE_SECONDS = 330
 
