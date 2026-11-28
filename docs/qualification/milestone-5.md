@@ -117,6 +117,13 @@ build, unit tests and public embedding consumer passed with this archive served
 over loopback. The 58-fixture formatter check, 13 documentation task mappings
 and all 88 browser checks under each of the root and prefixed base URLs passed.
 
+The first full installed schedule passed four of its twelve installations and
+all 60 isolated cases. Its eight failures cover the catalog diagnostic, four
+fixture-root errors, a failed JSON-helper observation, a bounded Queue count
+and the combined application's socket path. Each phase retains its original
+diagnostics and exit status. [Execution index](results/milestone-5/installed-original/evidence.json) ·
+[Original reports](results/milestone-5/installed-original/reports.tar.gz)
+
 One installed schedule selected a long Unix socket path under a nested
 temporary directory. All 12 installations refused startup with `NameTooLong`.
 The separate isolated phase of that schedule passed all 60 cases. The report
@@ -129,6 +136,23 @@ local catalog tests and failed in the Queue retention observer with
 `HttpConnectionClosing`. The native owner recorded `WalRecoveryRequired`.
 The focused Queue recovery check subsequently passed on the same revision.
 [Native commands and recovery report](results/milestone-5/native-storage/queue-recovery.json)
+
+### Native console timing
+
+On this x86_64-linux machine the captured-cell revision
+`0d9604ace49f4117c2781a2172893da2fdf4389b` missed 48 time budgets in the
+five-sample console gate. Four were startup budgets, nine were statement-class
+budgets and 35 were individual statement budgets. All measured resource budgets
+passed. [Candidate report](results/milestone-5/native-console/candidate-local/report.json)
+
+The fresh-readiness limit was 6.661 seconds. The candidate took 20.713 seconds
+locally. Unchanged Transit `49dd4fe3eb96ccb0abfe6eb3a92a6f24e969fea5` took
+35.916 seconds on the same machine and 1.340 seconds in its passing GitHub job.
+Both local revisions exceeded the startup limit. The hosted job qualifies only
+the unchanged revision. [Candidate startup](results/milestone-5/native-console/candidate-local/startup.jsonl) ·
+[Local main startup](results/milestone-5/native-console/main-local/startup.jsonl) ·
+[Hosted main report](results/milestone-5/native-console/main-hosted/report.json) ·
+[Hosted job](https://github.com/spoke-sh/transit/actions/runs/46179201527/job/141084827577)
 
 ## Reproduction
 
