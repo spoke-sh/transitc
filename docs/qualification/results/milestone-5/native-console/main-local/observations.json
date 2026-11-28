@@ -1,0 +1,33 @@
+{
+  "revision": "49dd4fe3eb96ccb0abfe6eb3a92a6f24e969fea5",
+  "console_error": "SqlOutcomeUnknown",
+  "failed_statement_run_index": 4,
+  "log_sha256": "b47ab0eda4d05f82252be948b344de7b586131dbcbf5777a07eb179c58733cc3",
+  "samples": [
+    {
+      "path": "statements-0.jsonl",
+      "bytes": 2291461,
+      "sha256": "d9f18a1dad44cfecd1595c72650fc594b8adbcc394a6434efde8c71bd233a6b2"
+    },
+    {
+      "path": "statements-1.jsonl",
+      "bytes": 2293097,
+      "sha256": "e83f0b9e801723c4d297a50dc3ffab6acd493e5d905df1c04a63dd84576e13e4"
+    },
+    {
+      "path": "statements-2.jsonl",
+      "bytes": 2292504,
+      "sha256": "3cd8ed7be4d59cd70490526a89906fc09a85a45eead73cca1d90efc33b125446"
+    },
+    {
+      "path": "statements-3.jsonl",
+      "bytes": 2292206,
+      "sha256": "4a3d91a141995d13531a353750ac05807bdeedbf8808d9ee77e934afd5ab4752"
+    },
+    {
+      "path": "statements-4.jsonl",
+      "bytes": 3175,
+      "sha256": "96bfe8bd2ac2b92cb8ca99f4ee395f1a9e00c2ab0872564081b56dd964ccd117"
+    }
+  ]
+}

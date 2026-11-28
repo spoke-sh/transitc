@@ -4,6 +4,23 @@ Milestone 5 is **In Progress**. This record tracks execution against the
 [completion plan](../roadmap/05-completion-plan.md). Reports below identify
 individual development candidates. Merge qualification is open.
 
+## Review and native integration
+
+| Area | Transit | Compiler |
+| --- | --- | --- |
+| ONE, OPTIONAL and MANY callable contracts | Existing native collections | [#8](https://github.com/spoke-sh/transitc/pull/8) |
+| Explicit cell capture and extraction | [#483](https://github.com/spoke-sh/transit/pull/483) | [#9](https://github.com/spoke-sh/transitc/pull/9) |
+| Exact ordered scalar programs | [#484](https://github.com/spoke-sh/transit/pull/484) | [#10](https://github.com/spoke-sh/transitc/pull/10) |
+| Typed Table parameters | [#485](https://github.com/spoke-sh/transit/pull/485) | [#11](https://github.com/spoke-sh/transitc/pull/11) |
+| Bounded relational queries | [#486](https://github.com/spoke-sh/transit/pull/486) | [#12](https://github.com/spoke-sh/transitc/pull/12) |
+| Ordinary SQL views | [#487](https://github.com/spoke-sh/transit/pull/487) | [#13](https://github.com/spoke-sh/transitc/pull/13) |
+| Five-state execution and integrated qualification | [#488](https://github.com/spoke-sh/transit/pull/488) | [#14](https://github.com/spoke-sh/transitc/pull/14) |
+
+All six native changes merged. The final native merge commit
+`acb10e6f247fbe7416fb48a32f02b8bd1a235b32` and the compiler's pinned parent
+`552748f9bdf9377d008a918b3343a48f3322e93f` have the same Git tree,
+`6f8533d9d4a748379a84cba44a83aeb14d6a1895`.
+
 ## Revisions and results
 
 All local process tests in this record ran on x86_64 Linux. The executable
@@ -117,6 +134,12 @@ build, unit tests and public embedding consumer passed with this archive served
 over loopback. The 58-fixture formatter check, 13 documentation task mappings
 and all 88 browser checks under each of the root and prefixed base URLs passed.
 
+After publication, all six compiler pins downloaded the expected native archive
+bytes directly from GitHub. The final public pin passed `nix flake check`, the
+explicit `checks.x86_64-linux.source` build and the clean build with empty Zig
+caches, including unit tests and the public embedding consumer.
+[Published distributions and SHA-256 digests](results/milestone-5/public-distributions.json)
+
 The first full installed schedule passed four of its twelve installations and
 all 60 isolated cases. Its eight failures cover the catalog diagnostic, four
 fixture-root errors, a failed JSON-helper observation, a bounded Queue count
@@ -158,6 +181,11 @@ Both clean storage runs completed their first 17 tasks, then the Station
 transaction caller exceeded its 180-second limit. The persistent installations
 used `/var/tmp` in both runs. [Task outcomes](results/milestone-5/native-storage/station-transactions.json)
 
+The focused Station caller exceeded the same 180-second deadline on both the
+captured-cell candidate and its unchanged base. The base passed the storage
+lane on GitHub. [Focused controls](results/milestone-5/native-storage/station-calls-control.json) ·
+[Hosted base storage check](https://github.com/spoke-sh/transit/actions/runs/46179201527/job/141084827953)
+
 ### Native console timing
 
 On this x86_64-linux machine the captured-cell revision
@@ -174,6 +202,24 @@ the unchanged revision. [Candidate startup](results/milestone-5/native-console/c
 [Local main startup](results/milestone-5/native-console/main-local/startup.jsonl) ·
 [Hosted main report](results/milestone-5/native-console/main-hosted/report.json) ·
 [Hosted job](https://github.com/spoke-sh/transit/actions/runs/46179201527/job/141084827577)
+
+The local base run ended during its fifth statement sample with
+`SqlOutcomeUnknown`. The gate recorded an incomplete result. On GitHub, the
+captured-cell candidate passed all 70 comparisons with fresh readiness at
+2.100 seconds. The scalar-program candidate also passed all 70 at 1.922
+seconds. Its local run measured 21.329 seconds and missed 49 budgets.
+[Local base failure](results/milestone-5/native-console/main-local/observations.json) ·
+[Captured-cell report](results/milestone-5/native-console/candidate-hosted/report.json) ·
+[Local scalar report](results/milestone-5/native-console/scalars-local/report.json) ·
+[Hosted scalar report](results/milestone-5/native-console/scalars-hosted/report.json)
+
+The unchanged base also failed the hosted Board declaration generator because
+it could not import `schema_types` after the SDK extraction. The pinned SDK job
+could not find `nixfmt`. Both generators verified the checked-in declarations
+locally when given the pinned SDK bindings directory. The hosted failures
+remain part of the native CI record.
+[Base Board job](https://github.com/spoke-sh/transit/actions/runs/46179201527/job/141084827910) ·
+[Base SDK job](https://github.com/spoke-sh/transit/actions/runs/46179201527/job/141088358459)
 
 ## Reproduction
 
@@ -192,6 +238,6 @@ nix develop --command just test::cell-states test::composition 3
 nix develop --command just test::grammar test::types test::documentation
 ```
 
-The three isolated passes and the full installed schedule are complete on the
-recorded binary pairs. The final public dependency checks, native gates,
-four-platform archive qualification and merges remain open.
+The three isolated passes, full installed schedule and public dependency checks
+are complete on the recorded inputs. Native CI, final four-platform archive
+qualification and compiler merges remain open.

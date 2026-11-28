@@ -1,0 +1,7 @@
+{
+  "definition": "transit.console.latency-budgets.v1",
+  "completed": false,
+  "status": "failed",
+  "violations": [],
+  "error": "Command '['/nix/store/0xvj131b01i13c15qk7wpywbw6qxj5yy-python3-3.13.15-env/bin/python3', '-B', '/home/alex/workspace/spoke-sh/transitc/.cache/m5-native-main-control/tests/performance/console/console_latency.py', '/home/alex/workspace/spoke-sh/transitc/.cache/m5-native-main-control/.cache/transit-latency/release/bin/transit', '/home/alex/workspace/spoke-sh/transitc/.cache/m5-native-main-control/.cache/transit-latency/release/bin/transit', '/home/alex/workspace/spoke-sh/transitc/.cache/m5-native-main-control/.cache/transit-latency/release/bin/transit', '--binary-revision', '49dd4fe3eb96ccb0abfe6eb3a92a6f24e969fea5', '--statements', '--statement-run-index', '4', '--repeat', '1', '--cycles', '15', '--warm-reads', '2', '--resources', '--worker-interval-ms', '10']' returned non-zero exit status 1."
+}
