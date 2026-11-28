@@ -98,7 +98,7 @@
       ],
       "scenarios": [
         "ONE, absent and present OPTIONAL, bounded MANY, direct and imported query parameters and returns",
-        "Three explicit conversions over five native cell states across saved execution, including exact conflict alternatives",
+        "State inspection and strict or nullable extraction over five native cell states across saved execution, including exact conflict alternatives",
         "DATE, NUMERIC, JSON and INTERVAL through a stored row and active variant",
         "Named Table and view dependencies, returned rows after restart, current rights and atomic rollback"
       ],
