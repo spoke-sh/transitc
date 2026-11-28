@@ -3,7 +3,7 @@ CREATE TABLE oracle_sites (id BIGINT PRIMARY KEY);
 CREATE TABLE oracle_notes (id BIGINT PRIMARY KEY, note TEXT);
 CREATE TABLE oracle_audit (id BIGINT PRIMARY KEY, tag TEXT NOT NULL);
 CREATE STREAM oracle_events (request_id BIGINT NOT NULL, id BIGINT NOT NULL, state TEXT NOT NULL, day DATE NOT NULL, amount NUMERIC(23,2) NOT NULL, data JSON NOT NULL, span INTERVAL NOT NULL);
-CREATE QUEUE oracle_jobs (id BIGINT NOT NULL, target STRUCT(tag TEXT NOT NULL, machine STRUCT(id BIGINT NOT NULL), site STRUCT(id BIGINT NOT NULL)) NOT NULL, reject BOOLEAN NOT NULL);
+CREATE QUEUE oracle_jobs (id BIGINT NOT NULL, target STRUCT(tag TEXT NOT NULL, machine STRUCT(id BIGINT NOT NULL), site STRUCT(id BIGINT NOT NULL)) NOT NULL, reject BOOLEAN NOT NULL) WITH (lease_duration = '120s', max_lease_duration = '120s');
 INSERT INTO oracle_machines VALUES (7);
 INSERT INTO oracle_sites VALUES (9);
 INSERT INTO oracle_notes VALUES (1, 'present'), (2, NULL);
