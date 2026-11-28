@@ -17,9 +17,28 @@ individual development candidates. Merge qualification is open.
 | Five-state execution and integrated qualification | [#488](https://github.com/spoke-sh/transit/pull/488) | [#14](https://github.com/spoke-sh/transitc/pull/14) |
 
 All six native changes merged. The final native merge commit
-`acb10e6f247fbe7416fb48a32f02b8bd1a235b32` and the compiler's pinned parent
+`acb10e6f247fbe7416fb48a32f02b8bd1a235b32` and the compiler's original native pin
 `552748f9bdf9377d008a918b3343a48f3322e93f` have the same Git tree,
 `6f8533d9d4a748379a84cba44a83aeb14d6a1895`.
+
+### Maintained results and view grammar
+
+The compiler now uses Transit `429c24cdbf090d67a7ce2f7c4c52c8ea362538e9`.
+Repeated reads that yield identical missing, type-error or conflict cells must
+leave the maintained result unchanged. The regression reproduced with the
+previous comparison. The corrected Fuze suite passed, including the cases
+for a changed type, replica, counter or value. Six added view fixtures passed
+the native parser and binder and brought reference grammar coverage to 789
+cases and 1,201 obligations. The public frontend archive at the corrected
+revision retains SHA-256
+`b54e7fce31f8dfe60499a761aad91353f9b98471bb5f20b3a753831ace63f03d`.
+[Transit correction](https://github.com/spoke-sh/transit/pull/489)
+
+Before this correction, the four release archives for compiler `b05200f`
+passed archive, embedded binary and GitHub build-provenance verification. The
+record identifies the tested merge revision and native pin for each target.
+[Signed archives](results/milestone-5/signed-archives-b05200f.json) ·
+[Original native checks by revision](results/milestone-5/native-committed-checks.json)
 
 ## Revisions and results
 
@@ -125,7 +144,7 @@ inventory identifies the model and executable evidence for each claim.
 
 ## Toolchain and installed controls
 
-The candidate pins the shared distribution and runtime to Transit
+The first integrated candidate pinned its shared distribution and runtime to Transit
 `552748f9bdf9377d008a918b3343a48f3322e93f`. Its archive SHA-256 is
 `b54e7fce31f8dfe60499a761aad91353f9b98471bb5f20b3a753831ace63f03d`.
 On x86_64-linux, the flake checks and the explicit source verification
@@ -135,7 +154,7 @@ over loopback. The 58-fixture formatter check, 13 documentation task mappings
 and all 88 browser checks under each of the root and prefixed base URLs passed.
 
 After publication, all six compiler pins downloaded the expected native archive
-bytes directly from GitHub. The final public pin passed `nix flake check`, the
+bytes directly from GitHub. That public pin passed `nix flake check`, the
 explicit `checks.x86_64-linux.source` build and the clean build with empty Zig
 caches, including unit tests and the public embedding consumer.
 [Published distributions and SHA-256 digests](results/milestone-5/public-distributions.json)
@@ -155,7 +174,7 @@ retains the selected directory, original diagnostics and every case outcome.
 [Original reports](results/milestone-5/installed-socket-path/reports.tar.gz)
 
 The corrected `just test::integration` run passed all 12 installed phases
-and all 60 isolated cases on the final native pin. It began at compiler
+and all 60 isolated cases on Transit `552748f9`. It began at compiler
 checkout `98fff7c0c01125ce4a641d9ecac9daaf25119a65` using the development
 binary identified in the index. The installations used short private paths
 under `/dev/shm`. The comparison with the frozen compiler passed all 12 parity

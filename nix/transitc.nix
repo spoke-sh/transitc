@@ -8,7 +8,7 @@
   sourceRevision ? "development",
   sharedArchive ? fetchurl {
     name = "transit-sql-frontend.tar.gz";
-    url = "https://raw.githubusercontent.com/spoke-sh/transit/552748f9bdf9377d008a918b3343a48f3322e93f/build/artifacts/transit-sql-frontend.tar.gz";
+    url = "https://raw.githubusercontent.com/spoke-sh/transit/429c24cdbf090d67a7ce2f7c4c52c8ea362538e9/build/artifacts/transit-sql-frontend.tar.gz";
     hash = "sha256-tU5/zjH43+YEmadhqtkTU/m5hHG7XyCzp1ODGs5j8D0=";
   },
 }:
