@@ -926,9 +926,10 @@ key-order changes can therefore change a source binding identity even when a
 runtime consumer would observe the same JSON object.
 
 Concrete Table/Stream/Queue values and Table domain annotations use the ordinary
-SQL binder. Symbolic Table parameters in compile-time MATCH remain refused with
-`UnsupportedComparison` by the pinned prepared-parameter owner; no witness value
-or unselected-arm check is fabricated. Ordered
+SQL binder. In compile-time MATCH, each Table write binds its symbolic JSON or
+INTERVAL assignment against the declared descriptor. Concrete arguments retain
+their original document or signed components. Comparisons with these types
+refuse during preparation, including in unselected arms. Ordered
 programs admit exact INTERVAL literals, helper arguments and results.
 
 JSON runtime values can pass through typed helpers and native JSON_INTEGER /
