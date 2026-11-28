@@ -1,4 +1,5 @@
 """Source-free application dispatch, checked cells, query returns and durable views."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -58,6 +59,15 @@ def main():
     independent = (SOURCE / 'expected.sql').read_text()
     (dest / 'generated.sql').write_text(sql)
     (dest / 'independent.sql').write_text(independent)
+    with compiler.open('rb') as compiler_file, runtime.open('rb') as runtime_file:
+        binaries = {name: hashlib.file_digest(stream, 'sha256').hexdigest()
+                    for name, stream in [('compiler', compiler_file), ('runtime', runtime_file)]}
+    report['sha256'] = {
+        **binaries,
+        'generated_sql': hashlib.sha256(sql.encode()).hexdigest(),
+        'independent_sql': hashlib.sha256(independent.encode()).hexdigest(),
+    }
+    capture.write_json(dest / 'evidence.json', report)
     sys.path.insert(0, str(Path(os.environ['TRANSIT_TEST_SOURCE']) / 'tests'))
     from harness import phases
     recorder = phases.Recorder(ROOT)
@@ -65,7 +75,7 @@ def main():
     from interfaces.installation.server import Fixture
     from interfaces.installation.server_managed_tables import await_head, program_control
     from interfaces.cli.migrate_lifecycle import disable_sql_credential
-    fixture = Fixture(runtime, parent='/var/tmp')
+    fixture = Fixture(runtime, parent=os.environ.get('TMPDIR', '/var/tmp'))
     fixture.use_private_runtime()
     passed = False
     try:
@@ -82,9 +92,11 @@ def main():
                 head = await_head(fixture, prefix + '_route', lambda h: h['completed'] + h['refused'] >= index)['observation']['head']
                 if tag:
                     tags.append(tag)
-                assert (head['completed'], head['refused']) == (len(tags), index - len(tags)), head
+                report['current'] = dict(instance=prefix, request=index, completed=head['completed'], refused=head['refused'])
+                capture.write_json(dest / 'evidence.json', report)
+                assert (head['completed'], head['refused']) == (len(tags), index - len(tags)), report['current']
                 result = observe(fixture, prefix, tags)
-                report['cases'].append(dict(instance=prefix, request=index, completed=len(tags), refused=index-len(tags)))
+                report['cases'].append(report.pop('current'))
                 capture.write_json(dest / 'evidence.json', report)
             results.append(result)
             program_control(fixture, f'SUSPEND DATAFLOW {prefix}_route')
