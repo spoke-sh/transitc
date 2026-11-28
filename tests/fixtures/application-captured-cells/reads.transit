@@ -1,0 +1,21 @@
+CREATE PUBLIC PROCEDURE Batch(t TABLE(id BIGINT PRIMARY KEY, note TEXT)) RETURNS MANY(2) CELLS(id BIGINT NOT NULL, note TEXT) ORDER BY id
+EFFECTS (READ t)
+AS BEGIN ATOMIC
+  LET selected MANY(2) = SELECT CELLS (id, note) FROM t ORDER BY id;
+  RETURN selected;
+END;
+
+CREATE PUBLIC PROCEDURE Publish(batch MANY(2) CELLS(id BIGINT NOT NULL, note TEXT) ORDER BY id, events STREAM(id BIGINT NOT NULL, state TEXT NOT NULL, note TEXT), strict BOOLEAN)
+EFFECTS (PRODUCE events)
+AS BEGIN ATOMIC
+  FOR item IN batch DO
+    LET id = CELL_VALUE(item.id);
+    LET state = CELL_STATE(item.note);
+    IF strict THEN
+      LET note = CELL_VALUE(item.note);
+      PRODUCE INTO events VALUES (id, state, note);
+    ELSE
+      PRODUCE INTO events VALUES (id, state, CELL_NULLABLE(item.note));
+    END IF;
+  END FOR;
+END;
