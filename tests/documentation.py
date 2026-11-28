@@ -67,6 +67,17 @@ def main():
         assert not (project / 'invalid').exists()
         source.write_text(valid)
         run(check + ['restored'], project)
+        cells = root / 'captured-cells'
+        shutil.copytree(ROOT / 'tests/fixtures/application-captured-cells', cells)
+        query = cells / 'reads.transit'
+        original_query = query.read_text()
+        build = [str(compiler), 'build', '--check', '--format', 'json']
+        run(build, cells)
+        query.write_text(original_query.replace('SELECT CELLS (id, note)', 'SELECT id, note'))
+        rejected = json.loads(run(build, cells, status=1).stdout)
+        assert 'ProgramTypeMismatch' in json.dumps(rejected), rejected
+        query.write_text(original_query)
+        run(build, cells)
         dependency = root / 'dependency'
         dependency.mkdir()
         run(['sh', str(ROOT / 'examples/dependencies.sh')], dependency)
