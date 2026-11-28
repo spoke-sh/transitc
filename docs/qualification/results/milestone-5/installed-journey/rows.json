@@ -1,0 +1,324 @@
+{
+  "view_schema": {
+    "definition": "transit.fuze.types.v1.2026-11-08.capability-handles",
+    "type": {
+      "structure": [
+        {
+          "name": "id",
+          "type": {
+            "int64": {}
+          },
+          "nullable": false,
+          "optional": false,
+          "max_characters": null
+        },
+        {
+          "name": "tag",
+          "type": {
+            "utf8": {}
+          },
+          "nullable": false,
+          "optional": false,
+          "max_characters": null
+        }
+      ]
+    }
+  },
+  "view_rows": [
+    {
+      "id": "1",
+      "tag": "machine"
+    },
+    {
+      "id": "2",
+      "tag": "site"
+    }
+  ],
+  "event_schema": {
+    "definition": "transit.fuze.types.v1.2026-11-08.capability-handles",
+    "type": {
+      "structure": [
+        {
+          "name": "request_id",
+          "type": {
+            "int64": {}
+          },
+          "nullable": false,
+          "optional": false,
+          "max_characters": null
+        },
+        {
+          "name": "id",
+          "type": {
+            "int64": {}
+          },
+          "nullable": false,
+          "optional": false,
+          "max_characters": null
+        },
+        {
+          "name": "state",
+          "type": {
+            "utf8": {}
+          },
+          "nullable": false,
+          "optional": false,
+          "max_characters": null
+        },
+        {
+          "name": "day",
+          "type": {
+            "date": {}
+          },
+          "nullable": false,
+          "optional": false,
+          "max_characters": null
+        },
+        {
+          "name": "amount",
+          "type": {
+            "decimal": {
+              "precision": 23,
+              "scale": 2
+            }
+          },
+          "nullable": false,
+          "optional": false,
+          "max_characters": null
+        },
+        {
+          "name": "data",
+          "type": {
+            "json": {}
+          },
+          "nullable": false,
+          "optional": false,
+          "max_characters": null
+        },
+        {
+          "name": "span",
+          "type": {
+            "interval": {}
+          },
+          "nullable": false,
+          "optional": false,
+          "max_characters": null
+        }
+      ]
+    }
+  },
+  "event_rows": [
+    [
+      {
+        "value": {
+          "atom": {
+            "signed": "1"
+          }
+        }
+      },
+      {
+        "value": {
+          "atom": {
+            "signed": "1"
+          }
+        }
+      },
+      {
+        "value": {
+          "atom": {
+            "utf8": "value"
+          }
+        }
+      },
+      {
+        "value": {
+          "atom": {
+            "date_days": "19782"
+          }
+        }
+      },
+      {
+        "value": {
+          "atom": {
+            "decimal": "900719925474099312"
+          }
+        }
+      },
+      {
+        "value": {
+          "json": "{\"wide\":9007199254740993}"
+        }
+      },
+      {
+        "value": {
+          "atom": {
+            "interval": {
+              "months": "1",
+              "days": "-2",
+              "nanos": "3"
+            }
+          }
+        }
+      }
+    ],
+    [
+      {
+        "value": {
+          "atom": {
+            "signed": "1"
+          }
+        }
+      },
+      {
+        "value": {
+          "atom": {
+            "signed": "2"
+          }
+        }
+      },
+      {
+        "value": {
+          "atom": {
+            "utf8": "null"
+          }
+        }
+      },
+      {
+        "value": {
+          "atom": {
+            "date_days": "19782"
+          }
+        }
+      },
+      {
+        "value": {
+          "atom": {
+            "decimal": "900719925474099312"
+          }
+        }
+      },
+      {
+        "value": {
+          "json": "{\"wide\":9007199254740993}"
+        }
+      },
+      {
+        "value": {
+          "atom": {
+            "interval": {
+              "months": "1",
+              "days": "-2",
+              "nanos": "3"
+            }
+          }
+        }
+      }
+    ],
+    [
+      {
+        "value": {
+          "atom": {
+            "signed": "2"
+          }
+        }
+      },
+      {
+        "value": {
+          "atom": {
+            "signed": "1"
+          }
+        }
+      },
+      {
+        "value": {
+          "atom": {
+            "utf8": "value"
+          }
+        }
+      },
+      {
+        "value": {
+          "atom": {
+            "date_days": "19782"
+          }
+        }
+      },
+      {
+        "value": {
+          "atom": {
+            "decimal": "900719925474099312"
+          }
+        }
+      },
+      {
+        "value": {
+          "json": "{\"wide\":9007199254740993}"
+        }
+      },
+      {
+        "value": {
+          "atom": {
+            "interval": {
+              "months": "1",
+              "days": "-2",
+              "nanos": "3"
+            }
+          }
+        }
+      }
+    ],
+    [
+      {
+        "value": {
+          "atom": {
+            "signed": "2"
+          }
+        }
+      },
+      {
+        "value": {
+          "atom": {
+            "signed": "2"
+          }
+        }
+      },
+      {
+        "value": {
+          "atom": {
+            "utf8": "null"
+          }
+        }
+      },
+      {
+        "value": {
+          "atom": {
+            "date_days": "19782"
+          }
+        }
+      },
+      {
+        "value": {
+          "atom": {
+            "decimal": "900719925474099312"
+          }
+        }
+      },
+      {
+        "value": {
+          "json": "{\"wide\":9007199254740993}"
+        }
+      },
+      {
+        "value": {
+          "atom": {
+            "interval": {
+              "months": "1",
+              "days": "-2",
+              "nanos": "3"
+            }
+          }
+        }
+      }
+    ]
+  ]
+}

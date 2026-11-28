@@ -41,6 +41,13 @@ a cause. The revised fixture explicitly activates each declared worker when
 its requests begin. Both revised isolated cases passed on the same host.
 [Resume run](results/milestone-5/journey-resume-refusal.json)
 
+With each route explicitly activated on first use, all 18 requests passed.
+Each generated instance and the independent SQL installation produced the
+same view schema, rows and Stream contents. The observations survived process
+restart. Revoking the credential denied the final view read and Queue write
+in both installations. The report records the development checkout and
+executable digests. [Installed journey and SQL](results/milestone-5/installed-journey/)
+
 The case, suite and cleanup deadlines remain 30, 300 and 5 seconds. Earlier
 merged qualification and its recorded local failures remain in the
 [bounded-result report](bounded-many.md).
@@ -65,6 +72,18 @@ state-only path commits all five. Strict extraction commits the integer value.
 Nullable extraction also commits SQL NULL. The other conversions refuse before
 the pending append can commit. Stored Table and Stream rollback is exercised
 by the separate installed cases above. [Execution and SQL digests](results/milestone-5/five-state-source.json)
+
+## Proof scope
+
+The independent type check executed 14 Lean laws and 136 finite equalities.
+The laws cover nominal and program substitution, preservation of ordered
+actions, guard refusal order, procedure inlining, module sharing, binding
+isolation and reference export. The source and installed tests exercise
+cardinality, captured native cells, exact scalar representations, current
+authority, rollback and restart on their declared inputs. The invariant
+inventory identifies the model and executable evidence for each claim.
+[Invariant inventory](../../tests/query/application_source/invariants.json) ·
+[Lean model](../../contracts/application-source/TypedTarget.lean)
 
 ## Reproduction
 

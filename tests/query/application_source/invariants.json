@@ -56,6 +56,56 @@
       "model": "contracts/application-source/TypedTarget.lean",
       "qualification": "Required transitc checks; inherited historical evidence does not qualify this compiler revision.",
       "required_tier": "ordinary"
+    },
+    {
+      "id": "SOURCE-03",
+      "claim": "Typed substitution, ordered erasure, return inlining and module reference specialization preserve the selected actions in the Lean model",
+      "owner": "contracts/APPLICATION_SOURCE_V1.md",
+      "implementation": [
+        "packages/transitc-compiler/src/ProgramAnnotations.zig",
+        "packages/transitc-compiler/src/ProgramLowering.zig",
+        "packages/transitc-compiler/src/SymbolicProgram.zig"
+      ],
+      "profile": "transit_source_v1/ordered-program-and-module-specialization",
+      "tasks": [
+        "test::types"
+      ],
+      "scenarios": [
+        "Projection and ordered program substitution, function substitution and guard refusal order",
+        "Atomic procedure inlining and return substitution",
+        "Module DAG sharing, schema-binding isolation and reference-export authority"
+      ],
+      "limits": "The model assumes well-typed source values and explicit environments. SQL execution, storage durability, authority changes and runtime timing require separate tests.",
+      "model": "contracts/application-source/TypedTarget.lean",
+      "qualification": "tests/query/application_source/types.py audits the exact theorem inventory and the finite source comparisons independently.",
+      "required_tier": "ordinary"
+    },
+    {
+      "id": "SOURCE-04",
+      "claim": "The supported query contracts preserve row cardinality, cell payloads, scalar descriptors and resource bindings across inlined calls and source-free execution",
+      "owner": "contracts/APPLICATION_SOURCE_V1.md",
+      "implementation": [
+        "packages/transitc-compiler/src/ProgramAnnotations.zig",
+        "packages/transitc-compiler/src/ProgramLowering.zig",
+        "packages/transitc-compiler/src/SourceTypes.zig"
+      ],
+      "profile": "transit_source_v1/typed-composition",
+      "tasks": [
+        "test::unit",
+        "test::cell-states",
+        "test::composition",
+        "test::documentation"
+      ],
+      "scenarios": [
+        "ONE, absent and present OPTIONAL, bounded MANY, direct and imported query parameters and returns",
+        "Three explicit conversions over five native cell states across saved execution, including exact conflict alternatives",
+        "DATE, NUMERIC, JSON and INTERVAL through a stored row and active variant",
+        "Named Table and view dependencies, returned rows after restart, current rights and atomic rollback"
+      ],
+      "limits": "The executable fixtures cover the declared descriptors, cardinalities, requests, process restarts and failure sites. Their outcomes are bounded observations.",
+      "model": null,
+      "qualification": "docs/qualification/milestone-5.md records each executed candidate, original failures and outstanding merge qualification.",
+      "required_tier": "ordinary"
     }
   ]
 }
