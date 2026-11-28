@@ -21,4 +21,3 @@ AS BEGIN ATOMIC
   LET selected MANY(2) = SELECT CELLS (id, note) FROM t ORDER BY id;
   RETURN selected;
 END;
-
