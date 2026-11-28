@@ -68,3 +68,11 @@ before entering the body, including unused parameters. A procedure may return
 a matching parameter with `EFFECTS ()`. Forwarding a result emits a lexical
 alias in the same transaction. Iterating over it charges the original bound.
 Effects inside a loop are part of its enclosing procedure's contract.
+
+Use `CELLS(...)` in place of `ROW(...)` to declare captured fields in a query
+argument or result. The capture policy is exact across callable specialization,
+aliases and returns. `SELECT CELLS (...)` supplies that projection in ordinary
+SQL. State inspection returns ordinary text. Checked extraction restores the
+source domain of the underlying field. `CELL_FIELD` selects a nested field by a
+literal name. The native binder checks the descriptor and the native host owns
+state validation and conversion refusals.

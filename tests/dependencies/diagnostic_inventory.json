@@ -381,7 +381,7 @@
         "InvalidSourceOperand": 3,
         "OptionalRowRequiresPresence": 1,
         "ProgramTooDeep": 1,
-        "ProgramTypeMismatch": 18,
+        "ProgramTypeMismatch": 19,
         "SourceDomainMismatch": 5,
         "SourceTypeMismatch": 1,
         "UnknownProgramVariable": 1,
@@ -422,6 +422,7 @@
         "Type.jsonStringify()": "std . Io . Writer . Error",
         "agree()": "<inferred>",
         "block()": "anyerror",
+        "captured()": "<inferred>",
         "check()": "<inferred>",
         "checkExpected()": "anyerror",
         "checkObligation()": "<inferred>",
@@ -442,7 +443,7 @@
       },
       "open_error_set_uses": 5,
       "propagation": {
-        "try": 106,
+        "try": 114,
         "catch": 0
       },
       "imports": [
@@ -610,7 +611,7 @@
       },
       "open_error_set_uses": 11,
       "propagation": {
-        "try": 571,
+        "try": 575,
         "catch": 26
       },
       "imports": [
@@ -1358,7 +1359,7 @@
       },
       "open_error_set_uses": 9,
       "propagation": {
-        "try": 327,
+        "try": 332,
         "catch": 8
       },
       "imports": [
@@ -1891,7 +1892,7 @@
       "migrationClause": "FROM ( EMPTY | STRING ) FOR DATABASE STRING SCHEMA STRING VERSION STRING NAME STRING",
       "exportMigrationClause": "FROM ( EMPTY | STRING ) ( FOR DATABASE STRING ( SCHEMA STRING ) ? ) ? VERSION STRING ( NAME STRING ) ?",
       "definition": "CREATE PUBLIC ? ( MODULE sourceName parameters AS BEGIN body END | DOMAIN sourceName AS sourceBaseType IDENTITY STRING | VARIANT sourceName AS LPAREN variantConstructor ( COMMA variantConstructor ) * RPAREN | INTERFACE sourceName parameters | FUNCTION helperName parameters RETURNS sourceType effectClause ? precondition * postcondition * AS BEGIN ATOMIC ? functionBody END | GUARD helperName parameters effectClause ? precondition * postcondition * AS ( BEGIN ATOMIC ? programBlock END | guardRequires ) | PROCEDURE helperName parameters ( RETURNS ( sourceType | queryResult ) ) ? effectClause ? precondition * postcondition * AS BEGIN ATOMIC ? procedureBody END | MIGRATION TARGET sourceName migrationClause AS BEGIN body END | TEST ? TARGET sourceName AS BEGIN body END ) SEMI | EXPORT ( MODULE sourceName parameters AS BEGIN body END | TEST SUITE sourceName FROM STRING | TARGET sourceName exportTargetBody ) SEMI",
-      "queryResult": "( ONE | OPTIONAL ) ROW resultColumns | MANY LPAREN INTEGER RPAREN ROW resultColumns ORDER BY sourceName",
+      "queryResult": "( ONE | OPTIONAL ) ( ROW | CELLS ) resultColumns | MANY LPAREN INTEGER RPAREN ( ROW | CELLS ) resultColumns ORDER BY sourceName",
       "resultColumns": "LPAREN signatureColumn ( COMMA signatureColumn ) * RPAREN",
       "effectClause": "EFFECTS LPAREN ( effect ( COMMA effect ) * ) ? RPAREN",
       "effect": "( READ | INSERT | PRODUCE | ENQUEUE ) sourceName",
@@ -1960,7 +1961,7 @@
       "programInstruction": "LET programName ( EQ ( CALL helperName programArguments | programSelect | programExpression ) | ( ONE | OPTIONAL ) EQ programSelect | MANY LPAREN INTEGER RPAREN EQ programSelect ORDER BY programName ASC ? ) SEMI | REQUIRE programExpression ELSE sourceString SEMI | CHECK GUARD helperName programArguments SEMI | CALL helperName programArguments SEMI | BEGIN ATOMIC programBlock END SEMI | FOR programName IN programName DO programBlock END FOR SEMI | MATCH programExpression AS sourceQualifiedName programMatchArm + END MATCH SEMI | IF programExpression THEN programBlock ( ELSE programBlock ) ? END IF SEMI | INSERT INTO tableOperand VALUES programArguments ON CONFLICT LPAREN programName ( COMMA programName ) * RPAREN DO ASSERT SAME ROW SEMI | PRODUCE INTO programStream VALUES programArguments SEMI | ENQUEUE INTO programQueue VALUES programArguments SEMI",
       "programMatchArm": "WHEN sourceQualifiedName LPAREN ( programName ( COMMA programName ) * ) ? RPAREN THEN programBlock",
       "helperName": "sourceName ( DOT sourceName ) ?",
-      "programSelect": "SELECT ( STAR | programName ( COMMA programName ) * ) FROM tableOperand ( WHERE programExpression ) ?",
+      "programSelect": "SELECT ( CELLS LPAREN programName ( COMMA programName ) * RPAREN | STAR | programName ( COMMA programName ) * ) FROM tableOperand ( WHERE programExpression ) ?",
       "programArguments": "LPAREN ( programExpression ( COMMA programExpression ) * ) ? RPAREN",
       "programExpression": "programOr",
       "programOr": "programAnd ( OR programAnd ) *",
@@ -1995,7 +1996,7 @@
       "plainColumnIdentifier": "settingIdentifier | STREAMS | QUEUES | SNAPSHOT | CURRENT | PROJECTING | DATAFLOW | REVISION | AUTHORIZE | ACTIVATE | SUSPEND | RESUME | REFRESH | RETIRE | sourceKeyword",
       "plainIdentifier": "plainColumnIdentifier | CONSTRAINT | CHECK | FOREIGN | REFERENCES",
       "identifier": "identifierHole | plainIdentifier",
-      "sourceKeyword": "MANY | ONE | LEASE_DURATION | MAX_LEASE_DURATION | MIGRATION | MIGRATIONS | EMPTY | VERSION | DOMAIN | VARIANT | IDENTITY | EXPORT | MATCH | WHEN | USING | IMPORT | DEPENDENCY | SUBDIRECTORY | PACKAGE | FILE | MODULE | INTERFACE | FUNCTION | GUARD | PROCEDURE | RETURNS | RETURN | CALL | TARGET | TEST | TESTS | SUITE | SUITES | SQL | USE | MODULES | ASSERT | ROWS | COMMAND | STATEMENT | EQUAL | MATCHED | CHANGED | FAILS | END | THEN | ELSE | NAME | BIGINT | TEXT | BOOLEAN | TIMESTAMPTZ | IDENTIFIER_KIND | SCHEMA_BINDING | DECLARE | BIND | VIEW | PROFILE | REFERENCE | LET | REQUIRE | ATOMIC | DO | SAME | FAILURE | CASE | CAST | WORKFLOW | COMPLETED | REFUSED | WITHIN | OBSERVATIONS",
+      "sourceKeyword": "CELLS | MANY | ONE | LEASE_DURATION | MAX_LEASE_DURATION | MIGRATION | MIGRATIONS | EMPTY | VERSION | DOMAIN | VARIANT | IDENTITY | EXPORT | MATCH | WHEN | USING | IMPORT | DEPENDENCY | SUBDIRECTORY | PACKAGE | FILE | MODULE | INTERFACE | FUNCTION | GUARD | PROCEDURE | RETURNS | RETURN | CALL | TARGET | TEST | TESTS | SUITE | SUITES | SQL | USE | MODULES | ASSERT | ROWS | COMMAND | STATEMENT | EQUAL | MATCHED | CHANGED | FAILS | END | THEN | ELSE | NAME | BIGINT | TEXT | BOOLEAN | TIMESTAMPTZ | IDENTIFIER_KIND | SCHEMA_BINDING | DECLARE | BIND | VIEW | PROFILE | REFERENCE | LET | REQUIRE | ATOMIC | DO | SAME | FAILURE | CASE | CAST | WORKFLOW | COMPLETED | REFUSED | WITHIN | OBSERVATIONS",
       "dataType": "typeHole | sourceDataType",
       "sourceDataType": "scalarTypeName ( LPAREN sourceUnsigned ( COMMA sourceUnsigned ) ? RPAREN ) ? ( ( WITH | WITHOUT ) TIME ZONE ) ? | ( STRUCT | ROW | UNION ) LPAREN typeField ( COMMA typeField ) * RPAREN | LIST LPAREN dataType nullability ? RPAREN | ARRAY LPAREN dataType nullability ? COMMA sourceUnsigned RPAREN | MAP LPAREN dataType nullability ? COMMA dataType nullability ? RPAREN | ( RANGE | MULTIRANGE ) LT dataType GT | VECTOR LPAREN sourceUnsigned COMMA ( sourceName | typeHole ) RPAREN",
       "scalarTypeName": "scalarTypeWord | DOUBLE PRECISION ? | CHARACTER VARYING ?",
@@ -2093,6 +2094,7 @@
       "FAT_ARROW": "'=>'",
       "LEASE_DURATION": "'LEASE_DURATION'",
       "MAX_LEASE_DURATION": "'MAX_LEASE_DURATION'",
+      "CELLS": "'CELLS'",
       "MANY": "'MANY'",
       "ONE": "'ONE'",
       "NUMERIC": "'NUMERIC'",

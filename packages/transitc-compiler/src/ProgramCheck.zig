@@ -79,7 +79,7 @@ fn resource(self: *Self, schema: ?[]const u8, name: []const u8, kind: types.Reso
     if (entry.log) |log| if (log.configuration.partitioning.count != 1) return error.UnsupportedProgramPartitioning;
     const allocator = self.catalog.scratch;
     const fields = try allocator.alloc(a.Types.Field, entry.schema.columns.len);
-    for (entry.schema.columns, fields) |column, *field| field.* = .{ .name = column.name, .value = try a.Schema.bindField(allocator, .{ .name = column.name, .type = column.type, .nullable = column.nullable }) };
+    for (entry.schema.columns, fields) |column, *field| field.* = .{ .name = column.name, .value = try a.Schema.bindField(allocator, column.field()) };
     const keys = try allocator.alloc([]const u8, entry.schema.primary_key.len);
     for (entry.schema.primary_key, keys) |id, *key| key.* = entry.schema.columns[try entry.schema.index(id)].name;
     const many_order: ?[]const u8 = if (kind == .table and keys.len == 1) blk: {

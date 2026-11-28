@@ -23,7 +23,7 @@ definition
         | TEST SUITE sourceName FROM STRING
         | TARGET sourceName exportTargetBody) SEMI
     ;
-queryResult: (ONE | OPTIONAL) ROW resultColumns | MANY LPAREN INTEGER RPAREN ROW resultColumns ORDER BY sourceName;
+queryResult: (ONE | OPTIONAL) (ROW | CELLS) resultColumns | MANY LPAREN INTEGER RPAREN (ROW | CELLS) resultColumns ORDER BY sourceName;
 resultColumns: LPAREN signatureColumn (COMMA signatureColumn)* RPAREN;
 effectClause: EFFECTS LPAREN (effect (COMMA effect)*)? RPAREN;
 effect: (READ | INSERT | PRODUCE | ENQUEUE) sourceName;
@@ -160,7 +160,7 @@ programInstruction
     | ENQUEUE INTO programQueue VALUES programArguments SEMI;
 programMatchArm: WHEN sourceQualifiedName LPAREN (programName (COMMA programName)*)? RPAREN THEN programBlock;
 helperName: sourceName (DOT sourceName)?;
-programSelect: SELECT (STAR | programName (COMMA programName)*) FROM tableOperand (WHERE programExpression)?;
+programSelect: SELECT (CELLS LPAREN programName (COMMA programName)* RPAREN | STAR | programName (COMMA programName)*) FROM tableOperand (WHERE programExpression)?;
 programArguments: LPAREN (programExpression (COMMA programExpression)*)? RPAREN;
 programExpression: programOr;
 programOr: programAnd (OR programAnd)*;
@@ -220,7 +220,7 @@ plainColumnIdentifier: settingIdentifier | STREAMS | QUEUES | SNAPSHOT | CURRENT
     | DATAFLOW | REVISION | AUTHORIZE | ACTIVATE | SUSPEND | RESUME | REFRESH | RETIRE | sourceKeyword;
 plainIdentifier: plainColumnIdentifier | CONSTRAINT | CHECK | FOREIGN | REFERENCES;
 identifier: identifierHole | plainIdentifier;
-sourceKeyword: MANY | ONE | LEASE_DURATION | MAX_LEASE_DURATION | MIGRATION | MIGRATIONS | EMPTY | VERSION | DOMAIN | VARIANT | IDENTITY | EXPORT | MATCH | WHEN | USING | IMPORT | DEPENDENCY | SUBDIRECTORY | PACKAGE | FILE | MODULE | INTERFACE | FUNCTION | GUARD | PROCEDURE | RETURNS | RETURN | CALL | TARGET | TEST | TESTS | SUITE | SUITES | SQL | USE | MODULES | ASSERT | ROWS | COMMAND | STATEMENT | EQUAL | MATCHED | CHANGED | FAILS | END | THEN | ELSE | NAME | BIGINT | TEXT | BOOLEAN | TIMESTAMPTZ | IDENTIFIER_KIND | SCHEMA_BINDING | DECLARE | BIND | VIEW | PROFILE | REFERENCE | LET | REQUIRE | ATOMIC | DO | SAME | FAILURE | CASE | CAST | WORKFLOW | COMPLETED | REFUSED | WITHIN | OBSERVATIONS;
+sourceKeyword: CELLS | MANY | ONE | LEASE_DURATION | MAX_LEASE_DURATION | MIGRATION | MIGRATIONS | EMPTY | VERSION | DOMAIN | VARIANT | IDENTITY | EXPORT | MATCH | WHEN | USING | IMPORT | DEPENDENCY | SUBDIRECTORY | PACKAGE | FILE | MODULE | INTERFACE | FUNCTION | GUARD | PROCEDURE | RETURNS | RETURN | CALL | TARGET | TEST | TESTS | SUITE | SUITES | SQL | USE | MODULES | ASSERT | ROWS | COMMAND | STATEMENT | EQUAL | MATCHED | CHANGED | FAILS | END | THEN | ELSE | NAME | BIGINT | TEXT | BOOLEAN | TIMESTAMPTZ | IDENTIFIER_KIND | SCHEMA_BINDING | DECLARE | BIND | VIEW | PROFILE | REFERENCE | LET | REQUIRE | ATOMIC | DO | SAME | FAILURE | CASE | CAST | WORKFLOW | COMPLETED | REFUSED | WITHIN | OBSERVATIONS;
 // Keep the inherited logical type/literal productions; holes extend their sites.
 dataType: typeHole | sourceDataType;
 sourceDataType
@@ -367,6 +367,7 @@ FAT_ARROW: '=>';
 LEASE_DURATION: 'LEASE_DURATION';
 MAX_LEASE_DURATION: 'MAX_LEASE_DURATION';
 
+CELLS: 'CELLS';
 MANY: 'MANY';
 ONE: 'ONE';
 

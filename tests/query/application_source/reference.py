@@ -408,7 +408,7 @@ def parse(source):
         bound = int(qr.INTEGER().getText()) if qr.MANY() else 0
         if (qr.MANY() and not 1 <= bound <= 64) or any(c['primary'] for c in columns):
             raise Refusal(span(qr)['start'], 'invalid result descriptor')
-        return {'columns': columns, 'bound': bound, 'order': qr.sourceName().getText().lower() if qr.MANY() else None,
+        return {'cells': bool(qr.CELLS()), 'columns': columns, 'bound': bound, 'order': qr.sourceName().getText().lower() if qr.MANY() else None,
                 'cardinality': 'many' if qr.MANY() else 'one' if qr.ONE() else 'optional'}
 
     def parameters(ctx):

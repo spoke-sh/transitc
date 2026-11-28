@@ -623,7 +623,7 @@ fn sameParameterKind(self: *Self, left_file: usize, left: s.Kind, right_file: us
         .named => |n| if (!std.meta.eql(try self.graph.resolve(left_file, n), try self.graph.resolve(right_file, right.named))) return error.ModuleInterfaceMismatch,
         .query => |l| {
             const r = right.query;
-            if (l.cardinality != r.cardinality or l.bound != r.bound or !std.mem.eql(u8, l.order orelse "", r.order orelse "")) return error.CallableSignatureMismatch;
+            if (l.cells != r.cells or l.cardinality != r.cardinality or l.bound != r.bound or !std.mem.eql(u8, l.order orelse "", r.order orelse "")) return error.CallableSignatureMismatch;
             try self.sameParameterKind(left_file, .{ .table = l.columns }, right_file, .{ .table = r.columns }, depth + 1);
         },
         .row => |fields| {

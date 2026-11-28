@@ -583,11 +583,12 @@ fn validateHelperBody(compiler: *Compiler, ref: Graph.Ref, bindings: []const typ
                 try lowerer.emitFixed("LET", origin_base);
                 try lowerer.emitQuotedRaw(local, origin_base);
                 if (signature.cardinality == .many) try lowerer.emitFixed(try std.fmt.allocPrint(scratch, "MANY({d})", .{signature.bound}), origin_base);
-                try lowerer.emitFixed("= SELECT", origin_base);
+                try lowerer.emitFixed(if (signature.cells) "= SELECT CELLS (" else "= SELECT", origin_base);
                 for (signature.columns, 0..) |column, index| {
                     if (index > 0) try lowerer.emitFixed(",", origin_base);
                     try lowerer.emitQuotedIdentifier(column.name, origin_base);
                 }
+                if (signature.cells) try lowerer.emitFixed(")", origin_base);
                 try lowerer.emitFixed("FROM", origin_base);
                 try lowerer.emitQuotedRaw(param_sources.items[source_index].table.name, origin_base);
                 source_index += 1;
@@ -1296,7 +1297,12 @@ fn lowerBlock(self: *Self, env: *Env, tokens: []const s.Token, i: *usize, atomic
             if (cardinality != null and (i.* >= tokens.len or !tokenWord(text, tokens[i.*], "SELECT"))) return error.InvalidSourceTemplate;
             if (i.* < tokens.len and tokenWord(text, tokens[i.*], "SELECT")) {
                 try self.requireEmitWord(env, tokens, i, "SELECT");
-                if (tokenSymbol(text, tokens[i.*], '*')) {
+                const captured = i.* + 1 < tokens.len and tokenWord(text, tokens[i.*], "CELLS") and tokenSymbol(text, tokens[i.* + 1], '(');
+                if (captured) {
+                    try self.requireEmitWord(env, tokens, i, "CELLS");
+                    try self.requireEmitSymbol(env, tokens, i, "(");
+                }
+                if (!captured and tokenSymbol(text, tokens[i.*], '*')) {
                     try self.requireEmitSymbol(env, tokens, i, "*");
                 } else {
                     while (true) {
@@ -1307,6 +1313,7 @@ fn lowerBlock(self: *Self, env: *Env, tokens: []const s.Token, i: *usize, atomic
                         } else break;
                     }
                 }
+                if (captured) try self.requireEmitSymbol(env, tokens, i, ")");
                 try self.requireEmitWord(env, tokens, i, "FROM");
                 _ = try self.emitResourceOperand(env, tokens, i, .table);
                 if (i.* < tokens.len and tokenWord(text, tokens[i.*], "WHERE")) {
@@ -2188,6 +2195,10 @@ fn emitValueHole(self: *Self, env: *const Env, tokens: []const s.Token, i: *usiz
 
 fn builtinPurity(lower_name: []const u8) enum { pure, impure, unknown } {
     const map = std.StaticStringMap(enum { pure, impure }).initComptime(.{
+        .{ "cell_state", .pure },
+        .{ "cell_value", .pure },
+        .{ "cell_nullable", .pure },
+        .{ "cell_field", .pure },
         .{ "digest", .pure },
         .{ "commitment", .pure },
         .{ "seconds", .pure },

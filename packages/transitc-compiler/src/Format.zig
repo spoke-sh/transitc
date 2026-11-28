@@ -519,7 +519,7 @@ fn queryResult(self: Self, result: s.QueryResult) !void {
         .optional => try self.w.writeAll("OPTIONAL"),
         .many => try self.w.print("MANY({d})", .{result.bound}),
     }
-    try self.w.writeAll(" ROW(");
+    try self.w.writeAll(if (result.cells) " CELLS(" else " ROW(");
     try self.signatureColumns(result.columns);
     try self.w.writeByte(')');
     if (result.order) |order| try self.w.print(" ORDER BY {s}", .{order});
