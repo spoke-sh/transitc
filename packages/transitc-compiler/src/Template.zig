@@ -719,7 +719,17 @@ fn programPrimary(self: *Self) anyerror!void {
         try self.require("AS");
         try self.require("TEXT");
         try self.require(")");
-    } else if (self.i + 1 < self.tokens.len and self.tokens[self.i + 1].kind == .string and (self.take("UUID") or self.take("TIMESTAMP") or self.take("TIMESTAMPTZ") or self.take("X"))) {
+    } else if (self.is("NUMERIC") and self.i + 6 < self.tokens.len and self.tokens[self.i + 6].kind == .string) {
+        _ = self.take("NUMERIC");
+        try self.require("(");
+        if (!self.tag(.number)) return self.invalid();
+        self.i += 1;
+        try self.require(",");
+        if (!self.tag(.number)) return self.invalid();
+        self.i += 1;
+        try self.require(")");
+        try self.string();
+    } else if (self.i + 1 < self.tokens.len and self.tokens[self.i + 1].kind == .string and (self.take("DATE") or self.take("JSON") or self.take("UUID") or self.take("TIMESTAMP") or self.take("TIMESTAMPTZ") or self.take("X"))) {
         self.i += 1;
     } else if (self.tag(.number) or self.tag(.string)) {
         self.i += 1;

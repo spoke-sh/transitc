@@ -1,0 +1,36 @@
+IMPORT helpers FROM 'helpers.transit';
+
+CREATE MODULE Run(day DATE, amount NUMERIC(23,3), data JSON, span INTERVAL) AS BEGIN
+  CREATE PUBLIC STREAM events(day DATE NOT NULL, amount NUMERIC(23,2) NOT NULL, data JSON NOT NULL, span INTERVAL NOT NULL);
+  CREATE PUBLIC QUEUE jobs(strict BOOLEAN NOT NULL);
+  CREATE PUBLIC DATAFLOW route FROM QUEUE jobs AS request AS BEGIN
+    BEGIN ATOMIC
+      LET d = helpers.Day($day, 1);
+      REQUIRE d >= DATE '2024-02-29' ELSE 'OldDay';
+      LET n = helpers.Round($amount);
+      LET doc = helpers.Document($data);
+      LET interval_value = helpers.Span($span);
+      PRODUCE INTO events VALUES (d, n, doc, interval_value);
+      IF request.strict THEN
+        LET precise = DECIMAL_RESCALE($amount, 23, 2, REJECT);
+      END IF;
+    END;
+  END;
+  AUTHORIZE DATAFLOW route AS ROLE CURRENT_ROLE;
+  ACTIVATE DATAFLOW route;
+END;
+CREATE TARGET default AS BEGIN
+  USE Run(DATE '2024-02-29', NUMERIC(23,3) '9007199254740993.125', JSON '{"wide":9007199254740993}', INTERVAL(1,-2,3));
+END;
+CREATE TEST TARGET tests AS BEGIN
+  TEST 'exact scalar values through imported helpers' USING MODULES (Run(DATE '2024-02-29', NUMERIC(23,3) '9007199254740993.125', JSON '{"wide":9007199254740993}', INTERVAL(1,-2,3))) AS BEGIN
+    ENQUEUE INTO jobs VALUES (FALSE);
+    ASSERT WORKFLOW NAME 'route' COMPLETED 1 REFUSED 0 WITHIN 1000 OBSERVATIONS;
+    ASSERT ROWS (CONSUME * FROM events) EQUAL ((DATE '2024-02-29', 9007199254740993.12, JSON '{"wide":9007199254740993}', INTERVAL(1,-2,3)));
+  END;
+  TEST 'inexact rescaling rolls back the append' USING MODULES (Run(DATE '2024-02-29', NUMERIC(23,3) '1.125', JSON 'null', INTERVAL(-1,0,3))) AS BEGIN
+    ENQUEUE INTO jobs VALUES (TRUE);
+    ASSERT WORKFLOW NAME 'route' COMPLETED 0 REFUSED 1 WITHIN 1000 OBSERVATIONS;
+    ASSERT ROWS (CONSUME * FROM events) EQUAL ();
+  END;
+END;

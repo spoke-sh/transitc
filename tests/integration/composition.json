@@ -79,5 +79,9 @@
   "application-captured-cells": [
     "captured NULL and present text",
     "strict conversion rolls back earlier rows"
+  ],
+  "application-scalar-programs": [
+    "exact scalar values through imported helpers",
+    "inexact rescaling rolls back the append"
   ]
 }
