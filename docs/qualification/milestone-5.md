@@ -8,8 +8,9 @@ individual development candidates. Merge qualification is open.
 
 All local process tests in this record ran on x86_64 Linux. The executable
 revision, SHA-256, definition, input and SQL digests, limits and per-case
-outcomes for compiled cases are in the linked JSON. Locally built compiler
-executables identify themselves as `development`. The frozen comparison
+outcomes for compiled cases are in the linked JSON. The early local builds
+report `development`. The 60-case executable embeds its full compiler Git
+revision. The frozen comparison
 compiler is `e7434306334e3692c6f3e123cba0d278fa412196` and the native
 growth definition is `dd6352c075f480dabbc2d1349cc79c9a5c85687ecafd33055d6a2d56f28251d0`.
 
