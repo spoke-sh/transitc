@@ -4,7 +4,7 @@
     .fingerprint = 0xffa756df951442b2,
     .minimum_zig_version = "0.17.0-dev.2267+48abf1a34",
     .dependencies = .{
-        .transit_shared = .{ .url = "https://raw.githubusercontent.com/spoke-sh/transit/338c1208cf43e260b1b10a76124b1913767b357e/build/artifacts/transit-sql-frontend.tar.gz", .hash = "transit_sql_distribution-0.0.1-t9CQA3aeIwAV-49oZwtEdNKi-XzH27hwlSdqA59cK8f_" },
+        .transit_shared = .{ .url = "https://raw.githubusercontent.com/spoke-sh/transit/f46c863d17af6949fed574f7fb402c6f58085b3f/build/artifacts/transit-sql-frontend.tar.gz", .hash = "transit_sql_distribution-0.0.1-t9CQA1nCIwAE4xpjC0czkYUAN5VK2vKqMmSDKyBV7zE0" },
         .transitc_compiler = .{ .path = "../transitc-compiler" },
     },
     .paths = .{ "build.zig", "build.zig.zon", "src", "README.md" },

@@ -66,17 +66,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1795896260,
-        "narHash": "sha256-3IjLW3mLO1A7q5ONrkGczwSZAC2F3vqisBSJPF64xW8=",
+        "lastModified": 1795897339,
+        "narHash": "sha256-UtKboU01l/crBcI0QzyViAg4CezPfEx6ZF/PIULhPkA=",
         "owner": "spoke-sh",
         "repo": "transit",
-        "rev": "338c1208cf43e260b1b10a76124b1913767b357e",
+        "rev": "f46c863d17af6949fed574f7fb402c6f58085b3f",
         "type": "github"
       },
       "original": {
         "owner": "spoke-sh",
         "repo": "transit",
-        "rev": "338c1208cf43e260b1b10a76124b1913767b357e",
+        "rev": "f46c863d17af6949fed574f7fb402c6f58085b3f",
         "type": "github"
       }
     },

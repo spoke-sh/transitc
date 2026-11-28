@@ -17,7 +17,7 @@ budget allocator. No second SQL type system or allocator lives here. Compiler
 The reserved diagnostics/SQL packages were removed because these owners suffice.
 
 Standalone manifests pin the generated pure source archive at
-`338c1208cf43e260b1b10a76124b1913767b357e` with its Zig content hash. The compiled-case
+`f46c863d17af6949fed574f7fb402c6f58085b3f` with its Zig content hash. The compiled-case
 runtime uses the same Transit revision through the `transit` flake input. The comparison binary remains
 independently frozen at `e7434306334e3692c6f3e123cba0d278fa412196`.
 The archive contains only the five pure packages and a small composition manifest.
