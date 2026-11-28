@@ -78,6 +78,16 @@ def main():
         assert 'ProgramTypeMismatch' in json.dumps(rejected), rejected
         query.write_text(original_query)
         run(build, cells)
+        scalars = root / 'scalar-programs'
+        shutil.copytree(ROOT / 'tests/fixtures/application-scalar-programs', scalars)
+        helpers = scalars / 'helpers.transit'
+        working = helpers.read_text()
+        run(build, scalars)
+        helpers.write_text(working.replace('RETURNS NUMERIC(23,2)', 'RETURNS NUMERIC(23,3)'))
+        rejected = json.loads(run(build, scalars, status=1).stdout)
+        assert 'ProgramTypeMismatch' in json.dumps(rejected), rejected
+        helpers.write_text(working)
+        run(build, scalars)
         dependency = root / 'dependency'
         dependency.mkdir()
         run(['sh', str(ROOT / 'examples/dependencies.sh')], dependency)
