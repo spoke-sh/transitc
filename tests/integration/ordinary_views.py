@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import struct
 import sys
 import tempfile
 
@@ -15,10 +16,36 @@ VIEWS = ('selected_items', 'other_selected')
 EXPECTED = [[{'item': str(value), 'note': 'visible'}] for value in (2, 4)]
 
 
+def prepared_scalars(fixture):
+    from interfaces.sql_sessions.local import Client
+    from query.logical.fuze_types import descriptor
+
+    client = Client(fixture.console_config(), fixture.record()['definition']).open()
+    try:
+        columns = 'day, amount, doc, span'
+        base_query = f'SELECT {columns} FROM reading_source WHERE id = 7'
+        base = client.call(dict(execute=dict(sql=base_query)))['batch']
+        assert base['complete'] and len(base['rows']) == 1, base
+        client.call(dict(close_result=base['cursor']))
+        sql = f'SELECT {columns} FROM reading_view WHERE reading_id = $1'
+        statement = client.call(dict(prepare=dict(sql=sql)))['described']['statement']
+        kind = descriptor('int64')
+        for key, expected in [(1, []), (7, base['rows'])]:
+            parameter = b'FVL1' + struct.pack('<H', len(kind)) + kind + bytes([1, 3]) + struct.pack('<q', key)
+            actual = client.call(dict(execute=dict(statement=statement, parameters=[parameter.hex()])))['batch']
+            assert actual['complete'] and actual['rows'] == expected, actual
+            client.call(dict(close_result=actual['cursor']))
+        client.call(dict(release=statement))
+        return base['rows']
+    finally:
+        client.close()
+
+
 def observe(fixture, records):
     results = [fixture.console(f'SELECT item, note FROM {name};')[-1] for name in VIEWS]
     assert [records(result) for result in results] == EXPECTED, results
-    return [{'schema': result['schema'], 'rows': result['rows']} for result in results]
+    return {'instances': [{'schema': result['schema'], 'rows': result['rows']} for result in results],
+            'prepared_scalar_rows': prepared_scalars(fixture)}
 
 
 def install(runtime, sql):
@@ -86,8 +113,11 @@ def main():
             out = root / name
             refusal = build(compiler, source, out, expected=1)
             assert reason in json.dumps(refusal) and not out.exists(), (name, refusal)
+        entry.write_text((SOURCE / 'scalars.transit').read_text())
+        assert build(compiler, source, root / 'scalar-view')['ok']
+        generated += '\n' + (root / 'scalar-view/application.sql').read_text()
         shutil.rmtree(source)
-    independent = (SOURCE / 'expected.sql').read_text()
+    independent = (SOURCE / 'expected.sql').read_text() + '\n' + (SOURCE / 'scalars.sql').read_text()
     sys.path.insert(0, str(Path(os.environ['TRANSIT_TEST_SOURCE']) / 'tests'))
     from harness import phases
     recorder = phases.Recorder(ROOT)

@@ -36,3 +36,11 @@ Use explicit projected names. The native view owner checks rights on the view
 and the bound Table when executing a standalone query. Drop the view before
 retiring its source Table. Atomic program reads and synthesized Table
 migrations each require their own resource profile.
+
+A prepared read can bind a key while returning typed columns from the view.
+For example, a projection of DATE, NUMERIC, JSON and INTERVAL preserves the
+date, decimal precision and scale, JSON number lexemes and signed interval
+components from the Table. Preparing `SELECT day, amount, doc, span FROM
+reading_view WHERE reading_id = $1` accepts a BIGINT key when the view
+projects its Table's BIGINT key as `reading_id`. The view filter still
+applies when a bound key identifies a row in the base Table.
