@@ -105,6 +105,30 @@ inventory identifies the model and executable evidence for each claim.
 [Invariant inventory](../../tests/query/application_source/invariants.json) ·
 [Lean model](../../contracts/application-source/TypedTarget.lean)
 
+## Toolchain and installed controls
+
+The candidate pins the shared distribution and runtime to Transit
+`552748f9bdf9377d008a918b3343a48f3322e93f`. Its archive SHA-256 is
+`b54e7fce31f8dfe60499a761aad91353f9b98471bb5f20b3a753831ace63f03d`.
+On x86_64-linux, the flake checks and the explicit source verification
+passed with the same commit supplied as a local Git input. The empty-cache
+build, unit tests and public embedding consumer passed with this archive served
+over loopback. The 58-fixture formatter check, 13 documentation task mappings
+and all 88 browser checks under each of the root and prefixed base URLs passed.
+
+One installed schedule selected a long Unix socket path under a nested
+temporary directory. All 12 installations refused startup with `NameTooLong`.
+The separate isolated phase of that schedule passed all 60 cases. The report
+retains the selected directory, original diagnostics and every case outcome.
+[Execution index](results/milestone-5/installed-socket-path/evidence.json) ·
+[Original reports](results/milestone-5/installed-socket-path/reports.tar.gz)
+
+The native captured-cell candidate's disk-backed storage check passed the
+local catalog tests and failed in the Queue retention observer with
+`HttpConnectionClosing`. The native owner recorded `WalRecoveryRequired`.
+The focused Queue recovery check subsequently passed on the same revision.
+[Native commands and recovery report](results/milestone-5/native-storage/queue-recovery.json)
+
 ## Reproduction
 
 Use the compiler and native source revisions for the profile being exercised.
@@ -113,7 +137,9 @@ Use the compiler and native source revisions for the profile being exercised.
 `TRANSITC_TEST_DATABASE_ROOT` selects the existing parent directory for the
 installed composition databases. Each installation creates a fresh private
 directory there. By default these tests use `/var/tmp`; the combined application
-uses `TMPDIR` when supplied. The composition report records an explicit selection.
+uses `TMPDIR` when supplied. Choose a short path for native Unix sockets.
+On Linux, `TRANSITC_TEST_DATABASE_ROOT=/dev/shm` gives every installation a
+fresh directory on tmpfs. The composition report records an explicit selection.
 
 ```sh
 nix develop --command just test::cell-states test::composition 3
