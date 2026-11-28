@@ -9,7 +9,7 @@ import sys
 import tempfile
 
 from runner import capture
-from runner.paths import ROOT, database_parent
+from integration.paths import ROOT, database_parent
 
 FIXTURES = ROOT / 'tests/fixtures'
 

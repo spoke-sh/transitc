@@ -9,7 +9,7 @@ import tempfile
 
 from integration.scalar_surfaces import build
 from runner import capture
-from runner.paths import ROOT, database_parent
+from integration.paths import ROOT, database_parent
 
 SOURCE = ROOT / 'tests/fixtures/application-complete-composition'
 STEPS = [
