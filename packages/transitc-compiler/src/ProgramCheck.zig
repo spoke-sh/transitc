@@ -88,6 +88,7 @@ fn resource(self: *Self, schema: ?[]const u8, name: []const u8, kind: types.Reso
     } else null;
     try self.resources.append(allocator, .{ .schema = schema, .name = entry.name, .kind = switch (kind) {
         .table => .table,
+        .view => return error.ProgramResourceKindMismatch,
         .stream => .stream,
         .queue => .queue,
     }, .fields = fields, .key = keys, .many_order = many_order });

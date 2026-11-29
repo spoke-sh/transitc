@@ -184,7 +184,7 @@ def parse(source):
             kind = 'rows' if rows else result[0]['text'].lower()
             if kind == 'create' and result[1]['text'] == 'SCHEMA':
                 kind = 'create_schema'
-            elif kind == 'create' and result[2]['text'] in ('STREAM', 'QUEUE'):
+            elif kind == 'create' and result[2]['text'] in ('STREAM', 'QUEUE', 'VIEW'):
                 kind += '_' + result[2]['text'].lower()
             elif kind == 'create' and result[2]['text'] == 'DATAFLOW':
                 kind = 'program'
@@ -306,14 +306,14 @@ def parse(source):
                 col_nodes = stmt.sourceName()[:-1] if stmt.AS() else stmt.sourceName()
                 alias = stmt.sourceName()[-1].getText().lower() if stmt.AS() else src['member']
                 value = {'reference_export': {'source': src, 'columns': [c.getText().lower() for c in col_nodes], 'alias': alias}}
-            elif stmt.TABLE() or stmt.STREAM() or stmt.QUEUE():
+            elif stmt.TABLE() or stmt.VIEW() or stmt.STREAM() or stmt.QUEUE():
                 src = name(stmt.helperName())
                 alias = stmt.sourceName(0).getText().lower() if stmt.sourceName() else src['member']
                 exported = {'source': src, 'operand': bool(stmt.DOLLAR()), 'alias': alias}
                 if stmt.TABLE():
                     value = {'table_export': exported}
                 else:
-                    value = {'log_export': {'kind': 'stream' if stmt.STREAM() else 'queue', **exported}}
+                    value = {'resource_export': {'kind': 'stream' if stmt.STREAM() else 'view' if stmt.VIEW() else 'queue', **exported}}
             else:
                 src = name(stmt.helperName())
                 alias = stmt.sourceName(0).getText().lower() if stmt.AS() else src['member']
@@ -428,9 +428,9 @@ def parse(source):
                 value = {'query': result_descriptor(kind.queryResult())}
             elif kind.rowParameters():
                 value = {'row': parameters(kind.rowParameters())}
-            elif kind.TABLE() or kind.STREAM() or kind.QUEUE():
+            elif kind.TABLE() or kind.VIEW() or kind.STREAM() or kind.QUEUE():
                 columns = signature_columns(kind)
-                value = {'table' if kind.TABLE() else 'stream' if kind.STREAM() else 'queue': columns}
+                value = {'table' if kind.TABLE() else 'view' if kind.VIEW() else 'stream' if kind.STREAM() else 'queue': columns}
             elif kind.sourceParameterName():
                 value = {'named': name(kind.sourceParameterName())}
             else:

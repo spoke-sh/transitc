@@ -1,0 +1,24 @@
+CREATE DOMAIN ItemId AS BIGINT IDENTITY 'example.view-item';
+CREATE MODULE Items(items IDENTIFIER, selected IDENTIFIER, key_type TYPE, low ItemId, high ItemId) AS BEGIN
+  CREATE PUBLIC TABLE $items (id $key_type PRIMARY KEY, note TEXT);
+  INSERT INTO $items VALUES ($high, 'visible'), ($low, NULL);
+  CREATE PUBLIC VIEW $selected AS SELECT id AS item, note FROM $items WHERE id = $high;
+  EXPORT VIEW $selected AS selected;
+END;
+CREATE MODULE Inspect(chosen VIEW(item ItemId NOT NULL, note TEXT)) AS BEGIN
+  SELECT item, note FROM $chosen;
+END;
+CREATE MODULE Scenario() AS BEGIN
+  USE Items(NAME 'view_items', NAME 'selected_items', TYPE ItemId, ItemId(1), ItemId(2)) AS first;
+  USE Inspect(first.selected);
+END;
+CREATE TARGET default AS BEGIN
+  USE Scenario();
+  USE Items(NAME 'other_items', NAME 'other_selected', TYPE ItemId, ItemId(3), ItemId(4)) AS second;
+  USE Inspect(second.selected);
+END;
+CREATE TEST TARGET tests AS BEGIN
+  TEST 'view filter and renamed nominal column' USING MODULES (Scenario()) AS BEGIN
+    ASSERT ROWS (SELECT item, note FROM selected_items) EQUAL ((2, 'visible'));
+  END;
+END;

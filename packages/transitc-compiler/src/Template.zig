@@ -6,7 +6,7 @@ const SourceDiagnostic = @import("SourceDiagnostic.zig");
 const Token = f.SqlInput.CompilerScan.Token;
 pub const Role = enum { identifier, type, value, operand, table, stream, queue };
 pub const Hole = struct { name: []const u8, role: Role, start: u32, end: u32 };
-pub const Kind = enum { create, create_schema, insert, update, delete, select, rows, create_stream, create_queue, produce, enqueue, consume, program, control, function_body, guard_body, guard_requires, procedure_body };
+pub const Kind = enum { create, create_view, create_schema, insert, update, delete, select, rows, create_stream, create_queue, produce, enqueue, consume, program, control, function_body, guard_body, guard_requires, procedure_body };
 pub const HelperKind = enum { function, guard, procedure };
 const BlockMode = enum { dataflow, function, guard, procedure };
 /// Body boundaries recorded by the parser for comment-preserving layout.
@@ -1008,12 +1008,19 @@ fn statement(self: *Self) !Kind {
         }
         if (!self.take("PUBLIC")) {
             self.failExpected("'PUBLIC' or 'SCHEMA' after 'CREATE'");
-            if (self.report) |r| r.addNote(null, null, "resources in .transit modules and targets must be declared 'CREATE PUBLIC TABLE|STREAM|QUEUE|DATAFLOW'", .{});
+            if (self.report) |r| r.addNote(null, null, "resources in .transit modules and targets must be declared 'CREATE PUBLIC TABLE|VIEW|STREAM|QUEUE|DATAFLOW'", .{});
             return error.RuntimePrivateOrUnsupportedDeclaration;
         }
         if (self.take("DATAFLOW")) return self.program();
+        if (self.take("VIEW")) {
+            try self.qualifiedName();
+            try self.require("AS");
+            try self.require("SELECT");
+            try self.select();
+            return .create_view;
+        }
         const kind: Kind = if (self.take("TABLE")) .create else if (self.take("STREAM")) .create_stream else if (self.take("QUEUE")) .create_queue else {
-            self.failExpected("'TABLE', 'STREAM', 'QUEUE' or 'DATAFLOW' after 'CREATE PUBLIC'");
+            self.failExpected("'TABLE', 'VIEW', 'STREAM', 'QUEUE' or 'DATAFLOW' after 'CREATE PUBLIC'");
             return error.RuntimePrivateOrUnsupportedDeclaration;
         };
         try self.qualifiedName();

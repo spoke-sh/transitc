@@ -382,8 +382,12 @@ fn statement(self: Self, item: s.Statement, depth: usize) anyerror!void {
             try self.name(v.source);
             try self.w.print(" AS {s}", .{v.alias});
         },
-        .log_export => |v| {
-            try self.w.writeAll(if (v.kind == .stream) "EXPORT STREAM " else "EXPORT QUEUE ");
+        .resource_export => |v| {
+            try self.w.writeAll(switch (v.kind) {
+                .stream => "EXPORT STREAM ",
+                .queue => "EXPORT QUEUE ",
+                .view => "EXPORT VIEW ",
+            });
             if (v.operand) try self.w.writeByte('$');
             try self.name(v.source);
             try self.w.print(" AS {s}", .{v.alias});
@@ -393,7 +397,6 @@ fn statement(self: Self, item: s.Statement, depth: usize) anyerror!void {
                 .function => "FUNCTION",
                 .guard => "GUARD",
                 .procedure => "PROCEDURE",
-                .view => "VIEW",
                 .dataflow => "DATAFLOW",
                 .profile => "PROFILE",
             }});
@@ -566,7 +569,7 @@ fn kind(self: Self, value: s.Kind) anyerror!void {
             }
             try self.w.writeByte(')');
         },
-        inline .table, .stream, .queue => |columns, tag| {
+        inline .table, .view, .stream, .queue => |columns, tag| {
             try self.w.writeAll(switch (tag) {
                 .table => "TABLE(",
                 .stream => "STREAM(",

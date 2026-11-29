@@ -39,7 +39,7 @@ fn fullSpan(qualifier_span: ?Span, leaf_span: Span) Span {
 }
 fn target(self: *Self, span: Span, table: *const types.Table) !void {
     if (self.at(span)) |value| switch (value) {
-        .table, .stream, .queue => |resource| if (resource != table) return error.SourceTableBindingMismatch,
+        .table, .view, .stream, .queue => |resource| if (resource != table) return error.SourceTableBindingMismatch,
         .reference_table => return error.ReferenceOnlyTableAccess,
         else => {},
     };
@@ -48,12 +48,12 @@ fn target(self: *Self, span: Span, table: *const types.Table) !void {
 fn findExportedCapability(bindings: []const types.Binding, entry: *const types.Table, saw_ref: *bool) ?types.Value {
     for (bindings) |b| {
         switch (b.value) {
-            .table, .stream, .queue => |res| if (res == entry) return b.value,
+            .table, .view, .stream, .queue => |res| if (res == entry) return b.value,
             .reference_table => |ref_tbl| if (ref_tbl.table == entry) {
                 saw_ref.* = true;
             },
             .instance => |inst| for (inst.exports) |exp| switch (exp.value) {
-                .table, .stream, .queue => |res| if (res == entry) return exp.value,
+                .table, .view, .stream, .queue => |res| if (res == entry) return exp.value,
                 .reference_table => |ref_tbl| if (ref_tbl.table == entry) {
                     saw_ref.* = true;
                 },
@@ -268,6 +268,17 @@ pub fn check(a: std.mem.Allocator, output: std.mem.Allocator, graph: Graph, cata
     var self: Self = .{ .a = a, .sites = sites, .used = used, .graph = graph, .context = context };
     var checked_table: *const types.Table = undefined;
     var parser = try f.SqlTyped.initDialect(a, sql, null, true, .transit);
+    var select_start: usize = 0;
+    if (parser.word("CREATE")) {
+        var header = parser;
+        try header.requireWord("CREATE");
+        if (try header.takeWord("VIEW")) {
+            _ = try header.qualifiedName();
+            try header.requireWord("AS");
+            select_start = header.lexer.start;
+            parser = header;
+        }
+    }
     if (parser.word("CREATE")) {
         var header = parser;
         try header.requireWord("CREATE");
@@ -308,7 +319,7 @@ pub fn check(a: std.mem.Allocator, output: std.mem.Allocator, graph: Graph, cata
     } else if (parser.word("SELECT")) {
         const input = try f.TableSelect.syntax(&parser, null);
         try parser.finish();
-        const table = try catalog.findQualified(input.subject.qualifier, input.subject.name);
+        const table = try catalog.findReadableQualified(input.subject.qualifier, input.subject.name);
         try checkResourceAccess(owner, bindings, table, self.context);
         checked_table = table;
         try self.target(fullSpan(input.subject.qualifier_span, input.subject.span), table);
@@ -319,7 +330,7 @@ pub fn check(a: std.mem.Allocator, output: std.mem.Allocator, graph: Graph, cata
         if (input.predicate) |predicate_| try self.predicate(predicate_, table, input.qualifier);
         if (symbolic) {
             var fields: [f.TableSchema.max_columns]f.Types.Field = undefined;
-            var prepared = try f.LogicalPrepared.init(a, sql, table.name, try table.schema.rowType(&fields), try table.schema.fingerprint(), null);
+            var prepared = try f.LogicalPrepared.init(a, sql[select_start..], table.name, try table.schema.rowType(&fields), try table.schema.fingerprint(), null);
             defer prepared.deinit();
             try self.parameters(prepared.parameterTypes());
         }
@@ -347,7 +358,7 @@ pub fn check(a: std.mem.Allocator, output: std.mem.Allocator, graph: Graph, cata
     }
     for (sites, used) |site, consumed| {
         if (consumed) continue;
-        if (site.value == .table or site.value == .stream or site.value == .queue or site.value == .nominal or (site.value == .symbolic and site.value.symbolic.domain != null) or
+        if (site.value == .table or site.value == .view or site.value == .stream or site.value == .queue or site.value == .nominal or (site.value == .symbolic and site.value.symbolic.domain != null) or
             (site.value == .type and site.value.type.domain != null)) return error.InvalidSourceOperand;
     }
     const columns = try output.alloc(Column, checked_table.domains.len);

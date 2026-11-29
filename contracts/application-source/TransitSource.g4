@@ -51,7 +51,7 @@ parameterKind: BIGINT | TEXT | BOOLEAN | UUID | TIMESTAMPTZ | DATE | JSON | INTE
     | callableParameter
     | queryResult
     | ROW rowParameters
-    | (TABLE | STREAM | QUEUE) LPAREN signatureColumn (COMMA signatureColumn)* RPAREN | sourceParameterName;
+    | (TABLE | VIEW | STREAM | QUEUE) LPAREN signatureColumn (COMMA signatureColumn)* RPAREN | sourceParameterName;
 callableParameter: (FUNCTION | GUARD | PROCEDURE) OF sourceQualifiedName;
 numericSourceType: NUMERIC LPAREN INTEGER COMMA INTEGER RPAREN;
 sourceInterval: INTERVAL LPAREN sourceIntervalPart COMMA sourceIntervalPart COMMA sourceIntervalPart RPAREN;
@@ -74,8 +74,8 @@ sourceStatement
     | DECLARE FROM STRING SEMI
     | BIND SCHEMA sourceName TO expression SEMI
     | EXPORT REFERENCE TABLE helperName LPAREN sourceName (COMMA sourceName)* RPAREN (AS sourceName)? SEMI
-    | EXPORT (TABLE | STREAM | QUEUE) (DOLLAR helperName AS sourceName | helperName (AS sourceName)?) SEMI
-    | EXPORT (FUNCTION | GUARD | PROCEDURE | VIEW | DATAFLOW | PROFILE) helperName (AS sourceName)? SEMI
+    | EXPORT (TABLE | VIEW | STREAM | QUEUE) (DOLLAR helperName AS sourceName | helperName (AS sourceName)?) SEMI
+    | EXPORT (FUNCTION | GUARD | PROCEDURE | DATAFLOW | PROFILE) helperName (AS sourceName)? SEMI
     | MATCH expression matchArm+ END MATCH SEMI
     | IF expression THEN body (ELSE body)? END IF SEMI
     | TEST STRING USING MODULES LPAREN (caseModule (COMMA caseModule)*)? RPAREN AS BEGIN body END SEMI
@@ -122,6 +122,7 @@ sourceAtom: INTEGER | STRING | TRUE | FALSE | NAME STRING
 // Delivered public resource profile, with syntax before schema binding.
 tableTemplate: simpleTemplate | sourceProgram;
 simpleTemplate: CREATE SCHEMA identifier
+    | CREATE PUBLIC VIEW qualifiedName AS sourceSelect
     | CREATE PUBLIC (TABLE | STREAM) qualifiedName LPAREN tableElement (COMMA tableElement)* RPAREN
     | CREATE PUBLIC QUEUE qualifiedName LPAREN tableElement (COMMA tableElement)* RPAREN
         (WITH LPAREN queueLeaseOption (COMMA queueLeaseOption)* RPAREN)?

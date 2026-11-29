@@ -83,5 +83,8 @@
   "application-scalar-programs": [
     "exact scalar values through imported helpers",
     "inexact rescaling rolls back the append"
+  ],
+  "application-ordinary-views": [
+    "view filter and renamed nominal column"
   ]
 }
