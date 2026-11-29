@@ -40,6 +40,23 @@ record identifies the tested merge revision and native pin for each target.
 [Signed archives](results/milestone-5/signed-archives-b05200f.json) ·
 [Original native checks by revision](results/milestone-5/native-committed-checks.json)
 
+On the corrected native pin, the hosted console passed all 70 comparisons.
+Fresh readiness took 1.453 seconds against a 6.661-second limit. The hosted
+relational checks passed. The earlier captured-cell and scalar revisions each
+passed all 32 hosted storage tasks, including the Station transaction caller.
+[Corrected console](https://github.com/spoke-sh/transit/actions/runs/46203794200/job/141162379428) ·
+[Original storage reports](results/milestone-5/hosted-storage.json)
+
+All four signed compiler archives at `409852f` verified against the same
+native pin. Its hosted integration run stopped before the first five-state
+SQL program when Zig tried to fetch packages into the read-only Nix source
+tree. The corrected test uses the packages exported by the pinned Transit
+derivation. Both the independent and generated SQL then passed on that
+read-only source, including with an unrelated compiler package directory in
+the environment. [Failed CI](https://github.com/spoke-sh/transitc/actions/runs/46203843751/job/141161928949) ·
+[Archive verification](results/milestone-5/signed-archives-409852f.json) ·
+[Five-state results](results/milestone-5/cell-source-nix.json)
+
 ## Revisions and results
 
 All local process tests in this record ran on x86_64 Linux. The executable
@@ -247,8 +264,8 @@ Use the compiler and native source revisions for the profile being exercised.
 `TRANSIT_TEST_SOURCE` selects its matching upstream fixture library.
 `TRANSITC_TEST_DATABASE_ROOT` selects the existing parent directory for the
 installed composition databases. Each installation creates a fresh private
-directory there. By default these tests use `/var/tmp`; the combined application
-uses `TMPDIR` when supplied. Choose a short path for native Unix sockets.
+directory there. All installed phases default to `/var/tmp`. Choose a short path for native
+Unix sockets when selecting another database directory.
 On Linux, `TRANSITC_TEST_DATABASE_ROOT=/dev/shm` gives every installation a
 fresh directory on tmpfs. The composition report records an explicit selection.
 
