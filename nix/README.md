@@ -4,7 +4,7 @@
 `c1f2680d9353175e58ad503e750e7b4da76a84c5`. Those toolchain locks are unchanged.
 The `transit-baseline` input remains frozen at
 `e7434306334e3692c6f3e123cba0d278fa412196` for comparison. The `transit` input
-pins the compatible compiled-case test host at `f29b35fd12884d530a4598dd285abe3d51152d54`. Transit is upstream and does not
+pins the compatible compiled-case test host at `8d0623fb4bf1a8a831f4f90ba7c3d9dfc02f446d`. Transit is upstream and does not
 import this compiler or workspace.
 `zig.nix`, `zig-dynamic-linker.patch`, and `verify-zig-download.sh` were copied
 from the original basis. The inherited derivation name `transit-zig` identifies

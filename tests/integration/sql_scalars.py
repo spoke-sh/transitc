@@ -16,7 +16,7 @@ SOURCE = ROOT / 'tests/fixtures/application-sql-scalars'
 OPERATORS = ROOT / 'tests/fixtures/application-numeric-operators'
 
 
-def normalized(result):
+def normalized(result, *, ordered=False):
     fields = result['schema']['type']['structure']
     assert fields[1]['type'] == {'decimal': {'precision': 38, 'scale': 9}}, fields[1]
     rows = []
@@ -30,7 +30,7 @@ def normalized(result):
             else:
                 converted.append(cell['value']['atom'])
         rows.append(converted)
-    return sorted(rows, key=lambda row: int(row[0]['signed']))
+    return rows if ordered else sorted(rows, key=lambda row: int(row[0]['signed']))
 
 
 EXPECTED = [
@@ -108,10 +108,22 @@ def main():
         fixture.ready()
         def result():
             return fixture.console('SELECT id, amount, payload, span FROM exact_values;')[-1]
+        def check_projection(label):
+            statement = 'SELECT id, amount, payload, span FROM exact_values WHERE id >= 1 ORDER BY id DESC LIMIT 3;'
+            projected = fixture.console(statement)[-1]
+            assert normalized(projected, ordered=True) == EXPECTED[::-1], projected
+            direct = result()
+            by_id = {row[0]['value']['atom']['signed']: row for row in direct['rows']}
+            assert projected['rows'] == [by_id[str(i)] for i in (3, 2, 1)], projected
+            limited = fixture.console(statement.replace('LIMIT 3', 'LIMIT 2'))[-1]
+            assert limited['rows'] == projected['rows'][:2], limited
+            capture.write_json(destination / (label + '-projection.json'), projected)
         fixture.console(sql)
-        unsupported = fixture.console('SELECT id, amount, payload, span FROM exact_values ORDER BY id;', expected=1)
-        assert 'UnsupportedRelationalType' in unsupported.stderr, unsupported
-        (destination / 'relational-profile.stderr').write_text(unsupported.stderr)
+        check_projection('generated')
+        for key in ('payload', 'span'):
+            refused = fixture.console(f'SELECT id, payload, span FROM exact_values ORDER BY {key};', expected=1)
+            assert 'UnsupportedRelationalType' in refused.stderr, refused
+            (destination / (key + '-order.stderr')).write_text(refused.stderr)
         actual = result()
         assert normalized(actual) == EXPECTED, actual
         capture.write_json(destination / 'cells.json', actual)
@@ -119,9 +131,11 @@ def main():
         fixture.start()
         fixture.ready()
         assert normalized(result()) == EXPECTED
+        check_projection('restart')
         fixture.console('DROP TABLE exact_values;')
         fixture.console(oracle)
         assert normalized(result()) == EXPECTED
+        check_projection('independent')
         for declaration in (operator_sql, (OPERATORS / 'expected.sql').read_text()):
             results = fixture.console(declaration)
             for result, scale, coefficient in zip(results[-2:], (3, 2), ('18014398509480250', '900719925474012')):

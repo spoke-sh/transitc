@@ -91,7 +91,7 @@ artifact paths even when SQL remains equal. Compare the new proposal in a new
 explicit output directory; do not overwrite or relabel accepted history.
 
 The selected host revision is
-`f29b35fd12884d530a4598dd285abe3d51152d54`. The process protocol checks the exact
+`8d0623fb4bf1a8a831f4f90ba7c3d9dfc02f446d`. The process protocol checks the exact
 compiled-case definition, bounded responses and executable identity. A matching
 version label alone does not establish compatibility. If host lookup or definition
 checking fails, select the pinned host with `--runtime`; do not reinterpret an
