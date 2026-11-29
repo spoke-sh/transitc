@@ -186,12 +186,15 @@ fn checkExpected(self: *Self, expected: Expected, name: []const u8, actual: Valu
                 return error.ProgramTypeMismatch;
             for (sig.columns, physical_.fields) |want, got| {
                 if (!std.mem.eql(u8, want.name, got.name)) return error.ProgramTypeMismatch;
-                const value = field(actual, got.name);
+                if ((got.value.kind == .cell) != sig.cells) return error.ProgramTypeMismatch;
+                const selected = field(actual, got.name);
+                const value = if (sig.cells) field(selected, "value") else selected;
+                const underlying = if (sig.cells) got.value.fields[0].value else got.value;
                 const column = value.column orelse return error.ProgramTypeMismatch;
                 const scalar = try types.resolve(self.graph, contract.file, want.type);
-                if (want.nullable != column.nullable or !std.mem.eql(u8, want.collation, @tagName(column.collation)) or
+                if (column.max_characters != null or want.nullable != column.nullable or !std.mem.eql(u8, want.collation, @tagName(column.collation)) or
                     !try scalar.physical().eql(column.type)) return error.ProgramTypeMismatch;
-                try self.checkExpected(.{ .scalar = scalar }, want.name, value, got.value, offset);
+                try self.checkExpected(.{ .scalar = scalar }, want.name, value, underlying, offset);
             }
         },
         .result => |cardinality| if (physical_.kind != (if (cardinality == .many) a.Types.Kind.rows else a.Types.Kind.record) or actual.cardinality == null) return error.ProgramTypeMismatch,
@@ -327,6 +330,21 @@ fn expression(self: *Self, input: *const a.Expression) anyerror!Value {
             break :blk joined;
         },
         .call => |item| blk: {
+            // The shared binder has already checked argument arity, descriptor
+            // and a literal field name. Keep the nested source domain on extraction.
+            switch (item.function) {
+                .cell_state => {
+                    _ = try self.expression(item.arguments[0]);
+                    break :blk .{};
+                },
+                .cell_value, .cell_nullable => break :blk field(try self.expression(item.arguments[0]), "value"),
+                .cell_field => {
+                    const parent = field(try self.expression(item.arguments[0]), "value");
+                    _ = try self.expression(item.arguments[1]);
+                    break :blk try self.captured(field(parent, item.arguments[1].value.text));
+                },
+                else => {},
+            }
             for (item.arguments) |argument| try self.ordinary(try self.expression(argument), argument.span.start);
             break :blk .{};
         },
@@ -385,9 +403,24 @@ fn narrowPresence(self: *Self, condition_: *const a.Expression, truth: bool) voi
         return;
     };
 }
+fn captured(self: *Self, value: Value) !Value {
+    const payload = try self.scratch.alloc(Named, 1);
+    payload[0] = .{ .name = "value", .value = value };
+    return .{ .fields = payload };
+}
 fn select(self: *Self, input: a.Select) !Value {
     const resource = try self.catalog.findResourceQualified(input.schema, input.target);
-    const record_ = try self.record(resource);
+    var record_ = try self.record(resource);
+    if (input.cells) {
+        const columns = try self.scratch.dupe(Named, record_.fields);
+        for (input.columns.?) |name| {
+            for (columns) |*col| if (std.mem.eql(u8, col.name, name)) {
+                col.value = try self.captured(col.value);
+                break;
+            };
+        }
+        record_.fields = columns;
+    }
     const before = self.columns;
     self.columns = record_.fields;
     defer self.columns = before;

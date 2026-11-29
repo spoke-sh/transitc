@@ -32,6 +32,7 @@ pub const Kind = union(enum) {
 };
 pub const Cardinality = enum { one, optional, many };
 pub const QueryResult = struct {
+    cells: bool = false,
     cardinality: Cardinality,
     columns: []const Column,
     bound: u8 = 0,
@@ -727,11 +728,12 @@ fn queryResult(self: *Self) !?QueryResult {
         bound = try self.numericPart();
         try self.require(")");
         if (bound == 0 or bound > f.ApplicationProgram.max_collection_rows) return error.InvalidProgramCollection;
-    } else if (cardinality == .many or !self.is("ROW")) {
+    } else if (cardinality == .many or !(self.is("ROW") or self.is("CELLS"))) {
         self.index = start;
         return null;
     }
-    try self.require("ROW");
+    const cells = self.take("CELLS");
+    if (!cells) try self.require("ROW");
     const columns = try self.tableSignature();
     for (columns) |column| if (column.primary) return error.InvalidSourceSyntax;
     const order = if (cardinality == .many) blk: {
@@ -739,7 +741,7 @@ fn queryResult(self: *Self) !?QueryResult {
         try self.require("BY");
         break :blk try self.identifier();
     } else null;
-    return .{ .cardinality = cardinality, .columns = columns, .bound = bound, .order = order };
+    return .{ .cardinality = cardinality, .cells = cells, .columns = columns, .bound = bound, .order = order };
 }
 fn tableSignature(self: *Self) ![]const Column {
     try self.require("(");

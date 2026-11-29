@@ -1,0 +1,31 @@
+IMPORT reads FROM 'reads.transit';
+CREATE MODULE Pipeline(query PROCEDURE OF reads.Batch) AS BEGIN
+  CREATE PUBLIC TABLE items(id BIGINT PRIMARY KEY, note TEXT);
+  CREATE PUBLIC STREAM events(id BIGINT NOT NULL, state TEXT NOT NULL, note TEXT);
+  CREATE PUBLIC QUEUE jobs(strict BOOLEAN NOT NULL);
+  CREATE PUBLIC DATAFLOW route FROM QUEUE jobs AS request AS BEGIN
+    BEGIN ATOMIC
+      LET batch = CALL query(items);
+      CALL reads.Publish(batch, events, request.strict);
+    END;
+  END;
+  AUTHORIZE DATAFLOW route AS ROLE CURRENT_ROLE;
+  ACTIVATE DATAFLOW route;
+END;
+CREATE TARGET default AS BEGIN USE Pipeline(reads.Batch); END;
+CREATE TEST TARGET tests AS BEGIN
+  TEST 'captured NULL and present text' USING MODULES (Pipeline(reads.Batch)) AS BEGIN
+    INSERT INTO items VALUES (2, NULL);
+    INSERT INTO items VALUES (1, 'first');
+    ENQUEUE INTO jobs VALUES (FALSE);
+    ASSERT WORKFLOW NAME 'route' COMPLETED 1 REFUSED 0 WITHIN 1000 OBSERVATIONS;
+    ASSERT ROWS (CONSUME * FROM events) EQUAL ((1, 'value', 'first'), (2, 'null', NULL));
+  END;
+  TEST 'strict conversion rolls back earlier rows' USING MODULES (Pipeline(reads.Batch)) AS BEGIN
+    INSERT INTO items VALUES (1, 'first');
+    INSERT INTO items VALUES (2, NULL);
+    ENQUEUE INTO jobs VALUES (TRUE);
+    ASSERT WORKFLOW NAME 'route' COMPLETED 0 REFUSED 1 WITHIN 1000 OBSERVATIONS;
+    ASSERT ROWS (CONSUME * FROM events) EQUAL ();
+  END;
+END;

@@ -86,8 +86,43 @@ They cover empty, nullable, multiple and exact-bound results, overflow and
 rollback. The `two` build target creates independent instances. The installed
 comparison also executes separately authored SQL after removing the source.
 
-Missing, type-error and conflict cells cannot enter the current program value
-model. They retain native refusal behavior. Existing unannotated SELECT bindings
+Ordinary projections strictly convert their selected fields. Missing, type-error
+and conflict cells refuse at that point. Existing unannotated SELECT bindings
 retain their previous nullable-record behavior; ONE and OPTIONAL enable explicit
 presence checking. Read-only procedures can return these results to their atomic caller.
 See [reusable behavior](reusable-behavior.md) for a callable MANY result.
+
+## Inspect captured fields
+
+Declare a captured projection when the program needs a field's native state.
+For example, a read-only procedure can return `MANY(2) CELLS(id BIGINT NOT NULL,
+note TEXT) ORDER BY id` from the following read.
+
+```sql
+LET batch MANY(2) = SELECT CELLS (id, note) FROM items ORDER BY id;
+RETURN batch;
+```
+
+A consuming procedure declares the same `CELLS` signature. Within its loop,
+`CELL_STATE(item.note)` returns a state name. Use `CELL_VALUE(item.id)` to read
+the required key. On a captured NULL, `CELL_VALUE(item.note)` refuses with
+`NullNotAllowed` and rolls back earlier writes in the atomic block. Use
+`CELL_NULLABLE(item.note)` when the destination accepts SQL NULL.
+
+A missing outer row still needs an OPTIONAL presence check before accessing any
+field. Native logical cells can carry missing, type-error or conflict payloads.
+Stored Tables validate their rows first and reject type errors and conflicts
+during storage validation. `CELL_FIELD(parent, 'member')` captures the member
+of a present structure with its own descriptor and state.
+
+Run the installed null-handling and rollback cases from the repository root.
+
+```sh
+transitc test -f tests/fixtures/application-captured-cells/build.transit
+```
+
+To reproduce a compile-time mismatch, change the read to
+`SELECT id, note FROM t ORDER BY id` while keeping its `CELLS` return
+signature. Run `transitc build --check` on that entry. The compiler reports
+`ProgramTypeMismatch` at the returned result. Restore `SELECT CELLS (id, note)`
+to satisfy the signature.

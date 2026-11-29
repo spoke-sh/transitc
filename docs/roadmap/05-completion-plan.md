@@ -1,6 +1,6 @@
 # Milestone 5 completion plan
 
-Status: Planned
+Status: In Progress
 
 Implementation plan for review, 2026-11-27. This plan covers **all remaining work**
 in [Typed composition and executable SQL](05-typed-composition-and-sql.md), not

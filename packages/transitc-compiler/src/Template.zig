@@ -808,7 +808,14 @@ fn programBlock(self: *Self, atomic: bool, mode: BlockMode) anyerror!void {
                 try self.helperName();
                 try self.programArguments();
             } else if (self.take("SELECT")) {
-                if (!self.take("*")) {
+                const captured = self.is("CELLS") and self.i + 1 < self.tokens.len and self.text[self.tokens[self.i + 1].start] == '(';
+                if (captured) {
+                    try self.require("CELLS");
+                    try self.require("(");
+                    try self.programName();
+                    while (self.take(",")) try self.programName();
+                    try self.require(")");
+                } else if (!self.take("*")) {
                     try self.programName();
                     while (self.take(",")) try self.programName();
                 }

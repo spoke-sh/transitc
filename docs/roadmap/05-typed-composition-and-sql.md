@@ -73,7 +73,8 @@ state-carrying values and conversions, query-result callable contracts, four
 scalar program increments, prepared/relational scalar transport, ordinary views
 and integrated qualification. It specifies the bounded completion profile,
 native/compiler ownership, review order and evidence required to close each unit.
-Its status is Planned for review; M5 remains In Progress.
+Implementation is in progress. The installed cell results are recorded in
+[captured cells](../qualification/captured-cells.md).
 
 The [bounded many-row results slice](05-bounded-many-results.md) is merged in
 [Transit #480](https://github.com/spoke-sh/transit/pull/480) and

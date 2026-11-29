@@ -75,5 +75,9 @@
   "application-query-returns": [
     "ordered returned rows and present NULL",
     "absent returned row rolls back appends"
+  ],
+  "application-captured-cells": [
+    "captured NULL and present text",
+    "strict conversion rolls back earlier rows"
   ]
 }
