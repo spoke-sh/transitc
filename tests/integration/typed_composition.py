@@ -9,8 +9,8 @@ import sys
 import tempfile
 
 from runner import capture
+from integration.paths import ROOT, database_parent
 
-ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = ROOT / 'tests/fixtures'
 
 
@@ -20,7 +20,7 @@ def native_probes(runtime, destination):
     from interfaces.cli.table_console import records
     from interfaces.cli.migrate_lifecycle import disable_sql_credential
 
-    fixture = Fixture(runtime, parent='/var/tmp')
+    fixture = Fixture(runtime, parent=database_parent())
     fixture.use_private_runtime()
     passed = False
     results = []
@@ -73,7 +73,7 @@ def installed_match(runtime, sql):
     from interfaces.cli.table_console import records
     from interfaces.cli.migrate_lifecycle import disable_sql_credential
 
-    fixture = Fixture(runtime, parent='/var/tmp')
+    fixture = Fixture(runtime, parent=database_parent())
     fixture.use_private_runtime()
     passed = False
     try:

@@ -8,9 +8,9 @@ import sys
 import tempfile
 
 from runner import capture
+from integration.paths import ROOT, database_parent
 from integration.scalar_surfaces import build
 
-ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'tests/fixtures/application-callables'
 
 
@@ -51,7 +51,7 @@ def main():
     from interfaces.installation.server_managed_tables import await_head, program_control
     from interfaces.cli.table_console import records
     from interfaces.cli.migrate_lifecycle import disable_sql_credential
-    fixture = Fixture(runtime, parent='/var/tmp')
+    fixture = Fixture(runtime, parent=database_parent())
     fixture.use_private_runtime()
     passed = False
     expected = [{'id': '7'}]

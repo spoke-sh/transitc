@@ -1,0 +1,21 @@
+{
+  "complete": true,
+  "provenance": {
+    "revision": "fdde281ec8ba240b084e9170dd80dbd6e8aa21dc",
+    "dirty": true,
+    "toolchain": {
+      "flake_lock_sha256": "acd5be6923d4d9b760195f5f261b14ab04e51eb93b1ba43333c23e9840a34b20",
+      "python_version": "3.13.15 (main, Aug  5 2026, 12:25:43) [GCC 15.3.0]",
+      "executables": {
+        "python": "/nix/store/sc8j4gs7giafyr1g7njyy0sxb8f26wdj-python3-3.13.15-env/bin/python3.13",
+        "nix": "/nix/store/g1bq7lardr5fpbx6g36crbs9amf7pda5-nix-3.8.5/bin/nix",
+        "zig": "/nix/store/j680yxrjdkr14imvrjb2b8lcara50rm3-transit-zig",
+        "just": "/nix/store/lccvn99vpz9xz6c9faamsqas3kb2r78h-just-1.51.0/bin/just"
+      }
+    }
+  },
+  "instances": 2,
+  "restart": true,
+  "denied": true,
+  "restricted_drop": true
+}

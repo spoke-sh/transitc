@@ -77,7 +77,8 @@ def cases():
                               ('query-returns', 'application-query-returns'),
                               ('captured-cells', 'application-captured-cells'),
                               ('scalar-programs', 'application-scalar-programs'),
-                              ('ordinary-views', 'application-ordinary-views')):
+                              ('ordinary-views', 'application-ordinary-views'),
+                              ('complete-composition', 'application-complete-composition')):
         fixture = ROOT / 'tests/fixtures' / directory
         for mode in ('build', 'test_suite'):
             result.append({'name': f'{prefix}-{mode}', 'source': (fixture / 'build.transit').read_text(),

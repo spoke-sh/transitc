@@ -10,8 +10,8 @@ import sys
 import tempfile
 
 from runner import capture
+from integration.paths import ROOT, database_parent
 
-ROOT = Path(__file__).resolve().parents[2]
 
 
 def build(compiler, workspace, output, expected=0):
@@ -56,7 +56,7 @@ def main():
     phases.recorder = lambda: recorder
     from interfaces.installation.server import Fixture
     from interfaces.cli.table_console import records
-    fixture = Fixture(runtime, parent='/var/tmp')
+    fixture = Fixture(runtime, parent=database_parent())
     fixture.use_private_runtime()
     passed = False
     try:

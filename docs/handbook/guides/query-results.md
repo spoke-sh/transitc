@@ -110,10 +110,16 @@ the required key. On a captured NULL, `CELL_VALUE(item.note)` refuses with
 `CELL_NULLABLE(item.note)` when the destination accepts SQL NULL.
 
 A missing outer row still needs an OPTIONAL presence check before accessing any
-field. Native logical cells can carry missing, type-error or conflict payloads.
-Stored Tables validate their rows first and reject type errors and conflicts
-during storage validation. `CELL_FIELD(parent, 'member')` captures the member
-of a present structure with its own descriptor and state.
+field. Within a present structure, `CELL_FIELD(parent, 'member')` captures the
+member's declared type and its state.
+
+A logical read can return a `type_error` cell when the observed type differs
+from the field's declared type. For example, a field declared `BIGINT` can
+report that the read encountered text. A `conflict` cell preserves the competing
+alternatives for one field. Each alternative carries its replica ID, counter and
+an observed value, SQL NULL or type error. `CELL_STATE` lets the program inspect
+either state. Extracting a scalar from either state refuses the operation.
+Stored Tables validate writes and reject both states before storing the row.
 
 Run the installed null-handling and rollback cases from the repository root.
 

@@ -1,0 +1,1032 @@
+{
+  "provenance": {
+    "revision": "be8c0e2766299df5d592327c87aa4dbba4078795",
+    "dirty": false,
+    "toolchain": {
+      "flake_lock_sha256": "65e98bc6030ae6ca55b495f9f027ecc462d6a9e6becff87b65e08ce77dcddf07",
+      "python_version": "3.13.15 (main, Aug  5 2026, 12:25:43) [GCC 15.3.0]",
+      "executables": {
+        "python": "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3.13",
+        "nix": "/nix/store/g1bq7lardr5fpbx6g36crbs9amf7pda5-nix-3.8.5/bin/nix",
+        "zig": "/nix/store/j680yxrjdkr14imvrjb2b8lcara50rm3-transit-zig",
+        "just": "/nix/store/lccvn99vpz9xz6c9faamsqas3kb2r78h-just-1.51.0/bin/just"
+      }
+    }
+  },
+  "complete": true,
+  "ok": false,
+  "compiler_sha256": "7fee7ffd865131cfa818dfc2f4b81b7fbfe04f9e275d21a7ee83457b937ded76",
+  "runtime_sha256": "c122c03e73097892db00be082714209a69b8bc5ccd83612286463642ec46ccc2",
+  "expected_phases": [
+    "installed-typed_composition-native",
+    "installed-typed_composition-dynamic",
+    "installed-cardinality-one",
+    "installed-cardinality-optional",
+    "installed-refinements",
+    "installed-callables",
+    "installed-scalar_surfaces",
+    "installed-sql_scalars",
+    "installed-json_helpers",
+    "installed-bounded_many",
+    "installed-ordinary_views",
+    "installed-complete_composition",
+    "isolated-1-application-typed-queue",
+    "isolated-1-application-variant-encoding",
+    "isolated-1-application-dynamic-dispatch",
+    "isolated-1-application-cardinality",
+    "isolated-1-application-refinements",
+    "isolated-1-application-callables",
+    "isolated-1-application-date",
+    "isolated-1-application-sql-scalars",
+    "isolated-1-application-numeric-operators",
+    "isolated-1-application-json-helpers",
+    "isolated-1-application-whole-row",
+    "isolated-1-application-bounded-many",
+    "isolated-1-application-query-returns",
+    "isolated-1-application-captured-cells",
+    "isolated-1-application-scalar-programs",
+    "isolated-1-application-ordinary-views",
+    "isolated-1-application-complete-composition",
+    "isolated-1-application-scalar-rows"
+  ],
+  "phases": [
+    {
+      "name": "installed-typed_composition-native",
+      "complete": true,
+      "ok": false,
+      "command": [
+        "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3",
+        "-B",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/runner/launch.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/integration/typed_composition.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/zig-out/bin/transitc",
+        "native"
+      ],
+      "log": "installed-typed_composition-native.log",
+      "completed": true,
+      "exit_code": 1,
+      "pid": 3843827,
+      "diagnostics": {
+        "bytes": 1824,
+        "retained_bytes": 1824,
+        "omitted_bytes": 0,
+        "artifact": {
+          "path": "installed-typed_composition-native.log",
+          "bytes": 1824,
+          "sha256": "9e73675401903478bbff37507242333ebb02bd4e46d335bc52f42eac4a6c9a06"
+        }
+      },
+      "error": "AssertionError: installed phase exited 1",
+      "elapsed_seconds": 27.982
+    },
+    {
+      "name": "installed-typed_composition-dynamic",
+      "complete": true,
+      "ok": true,
+      "command": [
+        "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3",
+        "-B",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/runner/launch.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/integration/typed_composition.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/zig-out/bin/transitc",
+        "dynamic"
+      ],
+      "log": "installed-typed_composition-dynamic.log",
+      "completed": true,
+      "exit_code": 0,
+      "pid": 3846161,
+      "diagnostics": {
+        "bytes": 245,
+        "retained_bytes": 245,
+        "omitted_bytes": 0,
+        "artifact": {
+          "path": "installed-typed_composition-dynamic.log",
+          "bytes": 245,
+          "sha256": "b5931a3bd7b6cf2839730eaf9cd48f29985bad85b2e82742b0cbdd5edf262053"
+        }
+      },
+      "elapsed_seconds": 1205.135
+    },
+    {
+      "name": "installed-cardinality-one",
+      "complete": true,
+      "ok": false,
+      "command": [
+        "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3",
+        "-B",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/runner/launch.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/integration/cardinality.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/zig-out/bin/transitc",
+        "one"
+      ],
+      "log": "installed-cardinality-one.log",
+      "completed": true,
+      "exit_code": 1,
+      "pid": 4011088,
+      "diagnostics": {
+        "bytes": 3828,
+        "retained_bytes": 3828,
+        "omitted_bytes": 0,
+        "artifact": {
+          "path": "installed-cardinality-one.log",
+          "bytes": 3828,
+          "sha256": "cc888d7a3ebdd7f912e33fa52384aff650c357464ead62e95de3b969d4b4872c"
+        }
+      },
+      "error": "AssertionError: installed phase exited 1",
+      "elapsed_seconds": 4.416
+    },
+    {
+      "name": "installed-cardinality-optional",
+      "complete": true,
+      "ok": false,
+      "command": [
+        "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3",
+        "-B",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/runner/launch.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/integration/cardinality.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/zig-out/bin/transitc",
+        "optional"
+      ],
+      "log": "installed-cardinality-optional.log",
+      "completed": true,
+      "exit_code": 1,
+      "pid": 4011578,
+      "diagnostics": {
+        "bytes": 3828,
+        "retained_bytes": 3828,
+        "omitted_bytes": 0,
+        "artifact": {
+          "path": "installed-cardinality-optional.log",
+          "bytes": 3828,
+          "sha256": "83725904f9f9d03976e1c92596c6fe7b6dc30687a6988b2f39191ab2e2c8fe3a"
+        }
+      },
+      "error": "AssertionError: installed phase exited 1",
+      "elapsed_seconds": 8.625
+    },
+    {
+      "name": "installed-refinements",
+      "complete": true,
+      "ok": false,
+      "command": [
+        "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3",
+        "-B",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/runner/launch.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/integration/refinements.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/zig-out/bin/transitc"
+      ],
+      "log": "installed-refinements.log",
+      "completed": true,
+      "exit_code": 1,
+      "pid": 4013721,
+      "diagnostics": {
+        "bytes": 3520,
+        "retained_bytes": 3520,
+        "omitted_bytes": 0,
+        "artifact": {
+          "path": "installed-refinements.log",
+          "bytes": 3520,
+          "sha256": "5584f7db10f230170c8b454f09ce7a4e52934966b31ac7e7452d92d46f315fc2"
+        }
+      },
+      "error": "AssertionError: installed phase exited 1",
+      "elapsed_seconds": 12.978
+    },
+    {
+      "name": "installed-callables",
+      "complete": true,
+      "ok": false,
+      "command": [
+        "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3",
+        "-B",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/runner/launch.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/integration/callables.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/zig-out/bin/transitc"
+      ],
+      "log": "installed-callables.log",
+      "completed": true,
+      "exit_code": 1,
+      "pid": 4015228,
+      "diagnostics": {
+        "bytes": 3512,
+        "retained_bytes": 3512,
+        "omitted_bytes": 0,
+        "artifact": {
+          "path": "installed-callables.log",
+          "bytes": 3512,
+          "sha256": "2683c44da37aebdfc394a37be41eb36b196debb45e9e609d653ee26d25076e3b"
+        }
+      },
+      "error": "AssertionError: installed phase exited 1",
+      "elapsed_seconds": 12.94
+    },
+    {
+      "name": "installed-scalar_surfaces",
+      "complete": true,
+      "ok": true,
+      "command": [
+        "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3",
+        "-B",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/runner/launch.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/integration/scalar_surfaces.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/zig-out/bin/transitc"
+      ],
+      "log": "installed-scalar_surfaces.log",
+      "completed": true,
+      "exit_code": 0,
+      "pid": 4016431,
+      "diagnostics": {
+        "bytes": 251,
+        "retained_bytes": 251,
+        "omitted_bytes": 0,
+        "artifact": {
+          "path": "installed-scalar_surfaces.log",
+          "bytes": 251,
+          "sha256": "ddb7185805b6eae8554a8e4411f0b7b5fe4bd45d46ec74b189324b4c6842987c"
+        }
+      },
+      "elapsed_seconds": 52.694
+    },
+    {
+      "name": "installed-sql_scalars",
+      "complete": true,
+      "ok": true,
+      "command": [
+        "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3",
+        "-B",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/runner/launch.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/integration/sql_scalars.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/zig-out/bin/transitc"
+      ],
+      "log": "installed-sql_scalars.log",
+      "completed": true,
+      "exit_code": 0,
+      "pid": 4021496,
+      "diagnostics": {
+        "bytes": 221,
+        "retained_bytes": 221,
+        "omitted_bytes": 0,
+        "artifact": {
+          "path": "installed-sql_scalars.log",
+          "bytes": 221,
+          "sha256": "b0c9155e0ba16d11d2788db79c40643ffbaf86f78308c32a474f8f1025d27a20"
+        }
+      },
+      "elapsed_seconds": 81.66
+    },
+    {
+      "name": "installed-json_helpers",
+      "complete": true,
+      "ok": false,
+      "command": [
+        "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3",
+        "-B",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/runner/launch.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/integration/json_helpers.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/zig-out/bin/transitc"
+      ],
+      "log": "installed-json_helpers.log",
+      "completed": true,
+      "exit_code": 1,
+      "pid": 4028677,
+      "diagnostics": {
+        "bytes": 2971,
+        "retained_bytes": 2971,
+        "omitted_bytes": 0,
+        "artifact": {
+          "path": "installed-json_helpers.log",
+          "bytes": 2971,
+          "sha256": "d44d555ca224b45da9bd303d5d743277628603d8faafe3487c13e87265e5056b"
+        }
+      },
+      "error": "AssertionError: installed phase exited 1",
+      "elapsed_seconds": 31.74
+    },
+    {
+      "name": "installed-bounded_many",
+      "complete": true,
+      "ok": false,
+      "command": [
+        "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3",
+        "-B",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/runner/launch.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/integration/bounded_many.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/zig-out/bin/transitc"
+      ],
+      "log": "installed-bounded_many.log",
+      "completed": true,
+      "exit_code": 1,
+      "pid": 4034749,
+      "diagnostics": {
+        "bytes": 2580,
+        "retained_bytes": 2580,
+        "omitted_bytes": 0,
+        "artifact": {
+          "path": "installed-bounded_many.log",
+          "bytes": 2580,
+          "sha256": "5b5931082ef05072dba973646dc7d6b1e36ddf5bc847d6ca52a61f1a0dc2b8d6"
+        }
+      },
+      "error": "AssertionError: installed phase exited 1",
+      "elapsed_seconds": 1653.48
+    },
+    {
+      "name": "installed-ordinary_views",
+      "complete": true,
+      "ok": true,
+      "command": [
+        "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3",
+        "-B",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/runner/launch.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/integration/ordinary_views.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/zig-out/bin/transitc"
+      ],
+      "log": "installed-ordinary_views.log",
+      "completed": true,
+      "exit_code": 0,
+      "pid": 92113,
+      "diagnostics": {
+        "bytes": 202,
+        "retained_bytes": 202,
+        "omitted_bytes": 0,
+        "artifact": {
+          "path": "installed-ordinary_views.log",
+          "bytes": 202,
+          "sha256": "286d51fa8804a645446bc18e98898579ebfe616af21a0f99a29892f55b11694c"
+        }
+      },
+      "elapsed_seconds": 133.688
+    },
+    {
+      "name": "installed-complete_composition",
+      "complete": true,
+      "ok": false,
+      "command": [
+        "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3",
+        "-B",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/runner/launch.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/tests/integration/complete_composition.py",
+        "/home/alex/workspace/spoke-sh/transitc/.cache/m5-integrated-source/zig-out/bin/transitc"
+      ],
+      "log": "installed-complete_composition.log",
+      "completed": true,
+      "exit_code": 1,
+      "pid": 113236,
+      "diagnostics": {
+        "bytes": 8251,
+        "retained_bytes": 8251,
+        "omitted_bytes": 0,
+        "artifact": {
+          "path": "installed-complete_composition.log",
+          "bytes": 8251,
+          "sha256": "7f1490423c1c0344ed264ab7f14ad7482c23ce51c2ef90e0d3a619ec91aa8aed"
+        }
+      },
+      "error": "AssertionError: installed phase exited 1",
+      "elapsed_seconds": 7.06
+    },
+    {
+      "name": "isolated-1-application-typed-queue",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-typed-queue.json",
+        "bytes": 5046,
+        "sha256": "b5c2e764e2eb489516d3be9856ea2005bf7518ac02f9d443f0859eebb4424394"
+      },
+      "stderr": {
+        "path": "isolated-1-application-typed-queue.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "typed lookup success",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "absent lookup refusal",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "multiple-row lookup refusal",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "post-insert atomic refusal",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "independent named pipeline",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 29.585
+    },
+    {
+      "name": "isolated-1-application-variant-encoding",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-variant-encoding.json",
+        "bytes": 6116,
+        "sha256": "2f3541f762aa166498c0ee0f5302fbd5cb497128ebdcd3b43afc1db27f815449"
+      },
+      "stderr": {
+        "path": "isolated-1-application-variant-encoding.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "machine dispatch",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "site dispatch",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "invalid tag",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "missing active payload",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "populated inactive payload",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "missing selected resource",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "rollback after write",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 38.463
+    },
+    {
+      "name": "isolated-1-application-dynamic-dispatch",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-dynamic-dispatch.json",
+        "bytes": 6357,
+        "sha256": "949f2521c0fed44390337bac1871021bd2df3e7e8b525e081996e9754eeec46a"
+      },
+      "stderr": {
+        "path": "isolated-1-application-dynamic-dispatch.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "machine dispatch",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "site dispatch",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "invalid tag",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "missing active payload",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "populated inactive payload",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "missing selected resource",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "rollback after write",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 48.84
+    },
+    {
+      "name": "isolated-1-application-cardinality",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-cardinality.json",
+        "bytes": 6813,
+        "sha256": "400037f3236da88ec4cd0667f008891fe197bac0053595ae73751510962d0f64"
+      },
+      "stderr": {
+        "path": "isolated-1-application-cardinality.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "one present NULL",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "one absent",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "one multiple",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "one rollback",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "optional present NULL",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "optional absent",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "optional multiple",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "optional rollback",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 40.165
+    },
+    {
+      "name": "isolated-1-application-refinements",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-refinements.json",
+        "bytes": 4632,
+        "sha256": "5d8e82f49d0a9f6fb472f6f984144a46a6baf7ed5ff2a539ece2a15739a3149a"
+      },
+      "stderr": {
+        "path": "isolated-1-application-refinements.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "bounds accepted",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "missing amount",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "lower bound",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "upper bound",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "postcondition rollback",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 20.883
+    },
+    {
+      "name": "isolated-1-application-callables",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-callables.json",
+        "bytes": 2717,
+        "sha256": "70cb8ecdf412ca07961730b148a0c473db330e25f4271faea8df70331b5d0e30"
+      },
+      "stderr": {
+        "path": "isolated-1-application-callables.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "imported callable",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "returning callable rollback",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 12.047
+    },
+    {
+      "name": "isolated-1-application-date",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-date.json",
+        "bytes": 1765,
+        "sha256": "328e1340743a423e423718dec6966d544d36ec76a978c2f969f1c8fafa9ca673"
+      },
+      "stderr": {
+        "path": "isolated-1-application-date.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "date values retain exact days and NULL",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 5.53
+    },
+    {
+      "name": "isolated-1-application-sql-scalars",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-sql-scalars.json",
+        "bytes": 1770,
+        "sha256": "01eb2a136573ffda5b2ad07372b7505bbe17d306829287c7f34114df6c4561b6"
+      },
+      "stderr": {
+        "path": "isolated-1-application-sql-scalars.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "exact decimal JSON and interval components",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 5.281
+    },
+    {
+      "name": "isolated-1-application-numeric-operators",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-numeric-operators.json",
+        "bytes": 1743,
+        "sha256": "ec96a673dbed51392f515ab537d921aac3416978170608efa0194465503c20b8"
+      },
+      "stderr": {
+        "path": "isolated-1-application-numeric-operators.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "exact operations",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 5.328
+    },
+    {
+      "name": "isolated-1-application-json-helpers",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-json-helpers.json",
+        "bytes": 2478,
+        "sha256": "f644230c012529b78e9dd806066351e05ffdcf7da5f408824587fa9a1e8ec480"
+      },
+      "stderr": {
+        "path": "isolated-1-application-json-helpers.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "exact JSON extraction",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "JSON null is a value",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 13.77
+    },
+    {
+      "name": "isolated-1-application-whole-row",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-whole-row.json",
+        "bytes": 3329,
+        "sha256": "21b2a0c7941d802731b690ccc22a81e3157df52815c5aedec0f177640cd79682"
+      },
+      "stderr": {
+        "path": "isolated-1-application-whole-row.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "whole input accepted",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "whole input guard refusal",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "other specialization",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 20.567
+    },
+    {
+      "name": "isolated-1-application-bounded-many",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-bounded-many.json",
+        "bytes": 6256,
+        "sha256": "f201d7bdd28edcc8205ce4a0d9700659a00764cf8fe6d4743ae07fec8c9b559d"
+      },
+      "stderr": {
+        "path": "isolated-1-application-bounded-many.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "empty collection",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "one nullable row",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "ordered duplicate payloads",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "exact bound",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "over bound",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "late refusal rolls back earlier rows",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "first error follows key order",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 58.103
+    },
+    {
+      "name": "isolated-1-application-query-returns",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-query-returns.json",
+        "bytes": 2633,
+        "sha256": "bc81a57a974c948b7325e185bfb6db9b297537e053c96e63100616d75b68aacd"
+      },
+      "stderr": {
+        "path": "isolated-1-application-query-returns.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "ordered returned rows and present NULL",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "absent returned row rolls back appends",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 16.25
+    },
+    {
+      "name": "isolated-1-application-captured-cells",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-captured-cells.json",
+        "bytes": 2624,
+        "sha256": "f4f5ae6a5470bac5514455d480e57caa686c8ca535196ccafc862e36ae513c6e"
+      },
+      "stderr": {
+        "path": "isolated-1-application-captured-cells.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "captured NULL and present text",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "strict conversion rolls back earlier rows",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 16.358
+    },
+    {
+      "name": "isolated-1-application-scalar-programs",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-scalar-programs.json",
+        "bytes": 2639,
+        "sha256": "01a20209363b595d92e8dbdfec518ae5d607db32130fd2a25253e412731b7099"
+      },
+      "stderr": {
+        "path": "isolated-1-application-scalar-programs.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "exact scalar values through imported helpers",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "inexact rescaling rolls back the append",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 12.744
+    },
+    {
+      "name": "isolated-1-application-ordinary-views",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-ordinary-views.json",
+        "bytes": 1885,
+        "sha256": "44b08b4fb01d263c67c4890726b911d4d3dfa2755ab6743920cff79a9b78059b"
+      },
+      "stderr": {
+        "path": "isolated-1-application-ordinary-views.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "view filter and renamed nominal column",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 5.475
+    },
+    {
+      "name": "isolated-1-application-complete-composition",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-complete-composition.json",
+        "bytes": 2630,
+        "sha256": "7da7284c7028b117858fad04eba2a59b51a3a4cad21fdbc3eb32ed20c2126ee4"
+      },
+      "stderr": {
+        "path": "isolated-1-application-complete-composition.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "dispatch and inspect committed view",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "late refusal clears table and stream",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 28.225
+    },
+    {
+      "name": "isolated-1-application-scalar-rows",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-scalar-rows.json",
+        "bytes": 2524,
+        "sha256": "90177fed0a55afe5ee80baea31767761105f0f9d18bcd2243a245538c9aafd35"
+      },
+      "stderr": {
+        "path": "isolated-1-application-scalar-rows.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "stored scalar cells retain every descriptor",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "active variant writes exact scalar fields",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 15.347
+    }
+  ]
+}

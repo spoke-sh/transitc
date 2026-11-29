@@ -1,0 +1,102 @@
+{
+  "instances": [
+    {
+      "schema": {
+        "definition": "transit.fuze.types.v1.2026-11-08.capability-handles",
+        "type": {
+          "structure": [
+            {
+              "name": "item",
+              "type": {
+                "int64": {}
+              },
+              "nullable": false,
+              "optional": false,
+              "max_characters": null
+            },
+            {
+              "name": "note",
+              "type": {
+                "utf8": {}
+              },
+              "nullable": true,
+              "optional": false,
+              "max_characters": null
+            }
+          ]
+        }
+      },
+      "rows": [
+        [
+          {
+            "value": {
+              "atom": {
+                "signed": "2"
+              }
+            }
+          },
+          {
+            "value": {
+              "atom": {
+                "utf8": "visible"
+              }
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "schema": {
+        "definition": "transit.fuze.types.v1.2026-11-08.capability-handles",
+        "type": {
+          "structure": [
+            {
+              "name": "item",
+              "type": {
+                "int64": {}
+              },
+              "nullable": false,
+              "optional": false,
+              "max_characters": null
+            },
+            {
+              "name": "note",
+              "type": {
+                "utf8": {}
+              },
+              "nullable": true,
+              "optional": false,
+              "max_characters": null
+            }
+          ]
+        }
+      },
+      "rows": [
+        [
+          {
+            "value": {
+              "atom": {
+                "signed": "4"
+              }
+            }
+          },
+          {
+            "value": {
+              "atom": {
+                "utf8": "visible"
+              }
+            }
+          }
+        ]
+      ]
+    }
+  ],
+  "prepared_scalar_rows": [
+    [
+      "03082b0000",
+      "03650400000000007d0000000000000000",
+      "03160000007b226e223a393030373139393235343734303939337d",
+      "03feffffff03000000fcffffffffffffff"
+    ]
+  ]
+}

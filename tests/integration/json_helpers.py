@@ -8,9 +8,9 @@ import sys
 import tempfile
 
 from runner import capture
+from integration.paths import ROOT, database_parent
 from integration.scalar_surfaces import build
 
-ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'tests/fixtures/application-json-helpers'
 
 
@@ -51,7 +51,7 @@ def main():
     phases.recorder = lambda: recorder
     from interfaces.installation.server import Fixture
     from interfaces.installation.server_managed_tables import await_head, program_control
-    fixture = Fixture(Path(os.environ['TRANSIT_TEST_RUNTIME']), parent='/var/tmp')
+    fixture = Fixture(Path(os.environ['TRANSIT_TEST_RUNTIME']), parent=database_parent())
     fixture.use_private_runtime()
     passed = False
     expected = []

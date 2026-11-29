@@ -1,0 +1,67 @@
+IMPORT queries FROM 'queries.transit';
+
+CREATE MODULE Journey(jobs IDENTIFIER, route IDENTIFIER, machines IDENTIFIER, sites IDENTIFIER, notes IDENTIFIER, audit IDENTIFIER, events IDENTIFIER, visible IDENTIFIER, machine_type TYPE, site_type TYPE, machine queries.MachineId, site queries.SiteId) AS BEGIN
+  CREATE PUBLIC TABLE $machines (id $machine_type PRIMARY KEY);
+  CREATE PUBLIC TABLE $sites (id $site_type PRIMARY KEY);
+  CREATE PUBLIC TABLE $notes (id BIGINT PRIMARY KEY, note TEXT);
+  CREATE PUBLIC TABLE $audit (id BIGINT PRIMARY KEY, tag TEXT NOT NULL);
+  CREATE PUBLIC STREAM $events (request_id BIGINT NOT NULL, id BIGINT NOT NULL, state TEXT NOT NULL, day DATE NOT NULL, amount NUMERIC(23,2) NOT NULL, data JSON NOT NULL, span INTERVAL NOT NULL);
+  CREATE PUBLIC QUEUE $jobs (id BIGINT NOT NULL, target STRUCT(tag TEXT NOT NULL, machine STRUCT(id BIGINT NOT NULL), site STRUCT(id BIGINT NOT NULL)) NOT NULL, reject BOOLEAN NOT NULL) WITH (lease_duration = '120s', max_lease_duration = '120s');
+  INSERT INTO $machines VALUES ($machine);
+  INSERT INTO $sites VALUES ($site);
+  INSERT INTO $notes VALUES (2, NULL), (1, 'present');
+  CREATE PUBLIC VIEW $visible AS SELECT id, tag FROM $audit WHERE id > 0;
+  CREATE PUBLIC DATAFLOW $route FROM QUEUE $jobs AS request AS BEGIN
+    BEGIN ATOMIC
+      MATCH request.target AS queries.Target
+        WHEN queries.Target.Machine(machine_id) THEN
+          LET found = SELECT id FROM $machines WHERE id = machine_id;
+          REQUIRE found IS NOT NULL ELSE 'MissingMachine';
+          INSERT INTO $audit VALUES (request.id, 'machine') ON CONFLICT (id) DO ASSERT SAME ROW;
+        WHEN queries.Target.Site(site_id) THEN
+          LET found = SELECT id FROM $sites WHERE id = site_id;
+          REQUIRE found IS NOT NULL ELSE 'MissingSite';
+          INSERT INTO $audit VALUES (request.id, 'site') ON CONFLICT (id) DO ASSERT SAME ROW;
+      END MATCH;
+      LET optional_note = CALL queries.Lookup($notes, request.id);
+      REQUIRE optional_note IS NOT NULL ELSE 'MissingNote';
+      LET required_note = CALL queries.Required($notes, request.id);
+      REQUIRE required_note.id = optional_note.id ELSE 'DifferentRow';
+      LET selected = CALL queries.Batch($notes);
+      FOR item IN selected DO
+        LET id = CELL_VALUE(item.id);
+        LET state = CELL_STATE(item.note);
+        LET rounded = DECIMAL_RESCALE(NUMERIC(23,3) '9007199254740993.125', 23, 2, HALF_EVEN);
+        PRODUCE INTO $events VALUES (request.id, id, state, DATE '2024-02-29', rounded, JSON '{"wide":9007199254740993}', INTERVAL(1,-2,3));
+      END FOR;
+      REQUIRE NOT request.reject ELSE 'RejectedAfterWrite';
+    END;
+  END;
+  AUTHORIZE DATAFLOW $route AS ROLE CURRENT_ROLE;
+END;
+CREATE MODULE First() AS BEGIN
+  USE Journey(NAME 'alpha_jobs', NAME 'alpha_route', NAME 'alpha_machines', NAME 'alpha_sites', NAME 'alpha_notes', NAME 'alpha_audit', NAME 'alpha_events', NAME 'alpha_visible', TYPE queries.MachineId, TYPE queries.SiteId, queries.MachineId(7), queries.SiteId(9));
+END;
+CREATE MODULE Second() AS BEGIN
+  USE Journey(NAME 'beta_jobs', NAME 'beta_route', NAME 'beta_machines', NAME 'beta_sites', NAME 'beta_notes', NAME 'beta_audit', NAME 'beta_events', NAME 'beta_visible', TYPE queries.MachineId, TYPE queries.SiteId, queries.MachineId(7), queries.SiteId(9));
+END;
+CREATE TARGET default AS BEGIN
+  USE First() AS first_instance;
+  USE Second() AS second_instance;
+END;
+CREATE TEST TARGET tests AS BEGIN
+  TEST 'dispatch and inspect committed view' USING MODULES (First()) AS BEGIN
+    ACTIVATE DATAFLOW alpha_route;
+    ENQUEUE INTO alpha_jobs VALUES (1, STRUCT('machine', STRUCT(7), NULL), FALSE);
+    ASSERT WORKFLOW NAME 'alpha_route' COMPLETED 1 REFUSED 0 WITHIN 1000 OBSERVATIONS;
+    ASSERT ROWS (SELECT id, tag FROM alpha_visible) EQUAL ((1, 'machine'));
+    ASSERT ROWS (CONSUME id, state FROM alpha_events) EQUAL ((1, 'value'), (2, 'null'));
+  END;
+  TEST 'late refusal clears table and stream' USING MODULES (Second()) AS BEGIN
+    ACTIVATE DATAFLOW beta_route;
+    ENQUEUE INTO beta_jobs VALUES (2, STRUCT('site', NULL, STRUCT(9)), TRUE);
+    ASSERT WORKFLOW NAME 'beta_route' COMPLETED 0 REFUSED 1 WITHIN 1000 OBSERVATIONS;
+    ASSERT ROWS (SELECT id, tag FROM beta_visible) EQUAL ();
+    ASSERT ROWS (CONSUME id, state FROM beta_events) EQUAL ();
+  END;
+END;

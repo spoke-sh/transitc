@@ -8,8 +8,8 @@ import sys
 import tempfile
 
 from runner import capture
+from integration.paths import ROOT, database_parent
 
-ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'tests/fixtures/application-cardinality'
 
 
@@ -48,7 +48,7 @@ def target(compiler, runtime, one, destination):
     from interfaces.installation.server import Fixture
     from interfaces.installation.server_managed_tables import await_head, program_control
     from interfaces.cli.table_console import records
-    fixture = Fixture(runtime, parent='/var/tmp')
+    fixture = Fixture(runtime, parent=database_parent())
     fixture.use_private_runtime()
     passed = False
     expected = [{'id': '1', 'presence': 'present', 'note': None}]

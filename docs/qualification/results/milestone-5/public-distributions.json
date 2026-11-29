@@ -1,0 +1,44 @@
+[
+  {
+    "profile": "cells",
+    "native_revision": "0d9604ace49f4117c2781a2172893da2fdf4389b",
+    "distribution_url": "https://raw.githubusercontent.com/spoke-sh/transit/0d9604ace49f4117c2781a2172893da2fdf4389b/build/artifacts/transit-sql-frontend.tar.gz",
+    "bytes": 453669,
+    "sha256": "d109bc88794c413215b19223c0b598105a0f9d7cae85ce8f2b30a2b4791e1ced"
+  },
+  {
+    "profile": "scalars",
+    "native_revision": "717f1279c135281c2bf1c3461bd22d5e1d4a7142",
+    "distribution_url": "https://raw.githubusercontent.com/spoke-sh/transit/717f1279c135281c2bf1c3461bd22d5e1d4a7142/build/artifacts/transit-sql-frontend.tar.gz",
+    "bytes": 455742,
+    "sha256": "5b4b6ee4bc0e1314588313aa3c2132bef9d2f1b229545a94681cddf7dc254130"
+  },
+  {
+    "profile": "prepared",
+    "native_revision": "f29b35fd12884d530a4598dd285abe3d51152d54",
+    "distribution_url": "https://raw.githubusercontent.com/spoke-sh/transit/f29b35fd12884d530a4598dd285abe3d51152d54/build/artifacts/transit-sql-frontend.tar.gz",
+    "bytes": 457563,
+    "sha256": "965239d4d11fae3ea0bf2ca1696b62b92b6c1ea48b60bffcc959df17ab70156e"
+  },
+  {
+    "profile": "relational",
+    "native_revision": "8d0623fb4bf1a8a831f4f90ba7c3d9dfc02f446d",
+    "distribution_url": "https://raw.githubusercontent.com/spoke-sh/transit/8d0623fb4bf1a8a831f4f90ba7c3d9dfc02f446d/build/artifacts/transit-sql-frontend.tar.gz",
+    "bytes": 458311,
+    "sha256": "317df150eb853c96e0b4bfa2df6cbc89809e43ff9d21fd26c6f71a97ec7157e2"
+  },
+  {
+    "profile": "views",
+    "native_revision": "35933a32d704ada1a9fe4f2e03233c991af5dcc8",
+    "distribution_url": "https://raw.githubusercontent.com/spoke-sh/transit/35933a32d704ada1a9fe4f2e03233c991af5dcc8/build/artifacts/transit-sql-frontend.tar.gz",
+    "bytes": 460295,
+    "sha256": "a6e9bbb3612cfc5e9109ccbf4aebbe7e8ffded66ce4c645156e4b3781ef8694b"
+  },
+  {
+    "profile": "state",
+    "native_revision": "552748f9bdf9377d008a918b3343a48f3322e93f",
+    "distribution_url": "https://raw.githubusercontent.com/spoke-sh/transit/552748f9bdf9377d008a918b3343a48f3322e93f/build/artifacts/transit-sql-frontend.tar.gz",
+    "bytes": 462377,
+    "sha256": "b54e7fce31f8dfe60499a761aad91353f9b98471bb5f20b3a753831ace63f03d"
+  }
+]

@@ -9,9 +9,9 @@ import sys
 import tempfile
 
 from runner import capture
+from integration.paths import ROOT, database_parent
 from integration.scalar_surfaces import build
 
-ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'tests/fixtures/application-sql-scalars'
 OPERATORS = ROOT / 'tests/fixtures/application-numeric-operators'
 
@@ -100,7 +100,7 @@ def main():
     recorder = phases.Recorder(ROOT)
     phases.recorder = lambda: recorder
     from interfaces.installation.server import Fixture
-    fixture = Fixture(runtime, parent='/var/tmp')
+    fixture = Fixture(runtime, parent=database_parent())
     fixture.use_private_runtime()
     passed = False
     try:

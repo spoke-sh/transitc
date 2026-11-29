@@ -1,0 +1,35 @@
+CREATE VARIANT Reading AS (Saved(id BIGINT), Inline(day DATE, amount NUMERIC(23,3), data JSON, span INTERVAL));
+
+CREATE MODULE Samples() AS BEGIN
+  CREATE PUBLIC TABLE samples(id BIGINT PRIMARY KEY, day DATE NOT NULL, amount NUMERIC(23,3) NOT NULL, data JSON NOT NULL, span INTERVAL NOT NULL);
+  CREATE PUBLIC STREAM observed(day DATE NOT NULL, amount NUMERIC(23,3) NOT NULL, data JSON NOT NULL, span INTERVAL NOT NULL);
+  CREATE PUBLIC QUEUE work(reading STRUCT(tag TEXT NOT NULL, saved STRUCT(id BIGINT NOT NULL), inline STRUCT(day DATE NOT NULL, amount NUMERIC(23,3) NOT NULL, data JSON NOT NULL, span INTERVAL NOT NULL)) NOT NULL);
+  CREATE PUBLIC DATAFLOW process FROM QUEUE work AS request AS BEGIN
+    BEGIN ATOMIC
+      MATCH request.reading AS Reading
+        WHEN Reading.Saved(key) THEN
+          LET entry ONE = SELECT CELLS (day, amount, data, span) FROM samples WHERE id = key;
+          PRODUCE INTO observed VALUES (CELL_VALUE(entry.day), CELL_VALUE(entry.amount), CELL_VALUE(entry.data), CELL_VALUE(entry.span));
+        WHEN Reading.Inline(day, amount, data, span) THEN
+          INSERT INTO samples VALUES (2, day, amount, data, span) ON CONFLICT (id) DO ASSERT SAME ROW;
+          PRODUCE INTO observed VALUES (day, amount, data, span);
+      END MATCH;
+    END;
+  END;
+  AUTHORIZE DATAFLOW process AS ROLE CURRENT_ROLE;
+  ACTIVATE DATAFLOW process;
+END;
+CREATE TARGET default AS BEGIN USE Samples(); END;
+CREATE TEST TARGET tests AS BEGIN
+  TEST 'stored scalar cells retain every descriptor' USING MODULES (Samples()) AS BEGIN
+    INSERT INTO samples VALUES (1, DATE '2000-02-29', 9007199254740993.125, JSON '{"raw":9007199254740993}', INTERVAL(-2,3,-4));
+    ENQUEUE INTO work VALUES (STRUCT('saved', STRUCT(1), NULL));
+    ASSERT WORKFLOW NAME 'process' COMPLETED 1 REFUSED 0 WITHIN 1000 OBSERVATIONS;
+    ASSERT ROWS (CONSUME * FROM observed) EQUAL ((DATE '2000-02-29', 9007199254740993.125, JSON '{"raw":9007199254740993}', INTERVAL(-2,3,-4)));
+  END;
+  TEST 'active variant writes exact scalar fields' USING MODULES (Samples()) AS BEGIN
+    ENQUEUE INTO work VALUES (STRUCT('inline', NULL, STRUCT(DATE '2000-02-29', 9007199254740993.125, JSON 'null', INTERVAL(-2,3,-4))));
+    ASSERT WORKFLOW NAME 'process' COMPLETED 1 REFUSED 0 WITHIN 1000 OBSERVATIONS;
+    ASSERT ROWS (SELECT day, amount, data, span FROM samples) EQUAL ((DATE '2000-02-29', 9007199254740993.125, JSON 'null', INTERVAL(-2,3,-4)));
+  END;
+END;

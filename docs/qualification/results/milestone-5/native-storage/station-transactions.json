@@ -1,0 +1,340 @@
+[
+  {
+    "revision": "0d9604ace49f4117c2781a2172893da2fdf4389b",
+    "lane": "storage-query",
+    "checkout_parent": "/dev/shm",
+    "storage_parent": "/var/tmp",
+    "command": [
+      "nix",
+      "develop",
+      "--command",
+      "taskset",
+      "-c",
+      "8-15",
+      "just",
+      "ci",
+      "clean",
+      "--lane",
+      "storage-query",
+      "--work-root",
+      "/dev/shm"
+    ],
+    "passed": false,
+    "executions": [
+      {
+        "task": "test::application-runner",
+        "seconds": 12.88,
+        "exit_code": 0,
+        "log_sha256": "8cadbe703b3448aa55981943dc6df0bbd4496bca7256b48fbcb4522be9c8ec54"
+      },
+      {
+        "task": "test::arrow",
+        "seconds": 12.63,
+        "exit_code": 0,
+        "log_sha256": "5da40e18119bca593f5d7a8b1ca403fd9d88b7ec7ce9b2530f263ce2a5280313"
+      },
+      {
+        "task": "test::fuze-types",
+        "seconds": 165.47,
+        "exit_code": 0,
+        "log_sha256": "7eb73ef836735f17c78c2d7115cb08271309c7db3ab78a20f1451fc25763fbd6"
+      },
+      {
+        "task": "test::spatial",
+        "seconds": 24.56,
+        "exit_code": 0,
+        "log_sha256": "c6d35ff79e45dd85fdd660b3bb6c43390d0bd3c6bb70d5370f7e019a288c5532"
+      },
+      {
+        "task": "test::fuze-sources",
+        "seconds": 0.19,
+        "exit_code": 0,
+        "log_sha256": "ef41363950db2170979cdf8d1732d2917829dd7c56fad57265a9a85d7f20c402"
+      },
+      {
+        "task": "test::file-query",
+        "seconds": 67.21,
+        "exit_code": 0,
+        "log_sha256": "0b4345acb3332d673cf5bc8635423678e995bea2a6d11e2404c210bca47f83a6"
+      },
+      {
+        "task": "test::logical-arrow",
+        "seconds": 22.16,
+        "exit_code": 0,
+        "log_sha256": "1e15e094653b87668963184cd9127899d12a9e69661dc1b3e38a18901cbb091b"
+      },
+      {
+        "task": "test::logical-codec",
+        "seconds": 22.01,
+        "exit_code": 0,
+        "log_sha256": "0a7a2332dbc7102f6176289cad48eb8b7ef438705598322c877c665e15163fe0"
+      },
+      {
+        "task": "test::growing",
+        "seconds": 32.76,
+        "exit_code": 0,
+        "log_sha256": "019d6256f880084247c832635510c87a078585c4088014aa9e107fc44dbce109"
+      },
+      {
+        "task": "test::growing-service",
+        "seconds": 1021.29,
+        "exit_code": 0,
+        "log_sha256": "c2ed372ded28dc5b864e7e55078e199a0b4e2c7ea92685310a20b033746def39"
+      },
+      {
+        "task": "test::local-owner-recovery",
+        "seconds": 485.26,
+        "exit_code": 0,
+        "log_sha256": "1ec7246203dd5e4e7fc05bb29fd8dafe553289c10658a858591527072ae71de5"
+      },
+      {
+        "task": "test::local-payload-service",
+        "seconds": 9.6,
+        "exit_code": 0,
+        "log_sha256": "a5538533929019f17aea84ee5e6d9fbf63daabdd620f935f474df8d28657a274"
+      },
+      {
+        "task": "test::local-catalog",
+        "seconds": 577.61,
+        "exit_code": 0,
+        "log_sha256": "710094715f80860fb89caa39aef76f65ae3ccc18b4ee5c455e8ccc0c307bb003"
+      },
+      {
+        "task": "test::direct-table-service",
+        "seconds": 677.27,
+        "exit_code": 0,
+        "log_sha256": "3281fc7d7e4b65d24271808d0b27f43b73ce1b3323427605b3dcd15df68b9aae"
+      },
+      {
+        "task": "test::direct-kv",
+        "seconds": 12.86,
+        "exit_code": 0,
+        "log_sha256": "ae10a06260728f25affb7f5cea4465f63f3f47a99494c80a3bc3e68928f7e602"
+      },
+      {
+        "task": "test::direct-state-transaction",
+        "seconds": 247.63,
+        "exit_code": 0,
+        "log_sha256": "059f0872927a56162fed273463a50cc0e8b923b395ce35cb5e5c18e215b3f041"
+      },
+      {
+        "task": "test::direct-mixed-transaction",
+        "seconds": 90.3,
+        "exit_code": 0,
+        "log_sha256": "f6ea3495dd90ce8532322df6b859038c1e3fd35aa3b17dd9551daa4a6b45bd18"
+      },
+      {
+        "task": "test::station-transaction",
+        "seconds": 1278.66,
+        "exit_code": 1,
+        "log_sha256": "93005d8056e8b5d1efe7d197553eec68ef6507261c0ce3e1d075702c720975f6"
+      }
+    ],
+    "expected_tasks": [
+      "test::application-runner",
+      "test::arrow",
+      "test::fuze-types",
+      "test::spatial",
+      "test::fuze-sources",
+      "test::file-query",
+      "test::logical-arrow",
+      "test::logical-codec",
+      "test::growing",
+      "test::growing-service",
+      "test::local-owner-recovery",
+      "test::local-payload-service",
+      "test::local-catalog",
+      "test::direct-table-service",
+      "test::direct-kv",
+      "test::direct-state-transaction",
+      "test::direct-mixed-transaction",
+      "test::station-transaction",
+      "test::direct-queue-transfer",
+      "test::direct-automatic-queue-transfer",
+      "test::direct-log-token",
+      "test::direct-workload-token",
+      "test::direct-workload-result",
+      "test::direct-table-maintenance",
+      "test::direct-catalog-abi",
+      "test::node-concurrency",
+      "test::native-blocks",
+      "test::document-local",
+      "test::public-query",
+      "test::publication",
+      "test::table-query-writer",
+      "test::catalog"
+    ],
+    "failed_probe": "station-transaction-calls",
+    "error": "subprocess.TimeoutExpired",
+    "timeout_seconds": 180
+  },
+  {
+    "revision": "717f1279c135281c2bf1c3461bd22d5e1d4a7142",
+    "lane": "storage-query",
+    "checkout_parent": "/tmp",
+    "storage_parent": "/var/tmp",
+    "command": [
+      "nix",
+      "develop",
+      "--command",
+      "taskset",
+      "-c",
+      "0-7",
+      "just",
+      "ci",
+      "clean",
+      "--lane",
+      "storage-query",
+      "--work-root",
+      "/tmp"
+    ],
+    "passed": false,
+    "executions": [
+      {
+        "task": "test::application-runner",
+        "seconds": 11.11,
+        "exit_code": 0,
+        "log_sha256": "8cadbe703b3448aa55981943dc6df0bbd4496bca7256b48fbcb4522be9c8ec54"
+      },
+      {
+        "task": "test::arrow",
+        "seconds": 12.91,
+        "exit_code": 0,
+        "log_sha256": "5da40e18119bca593f5d7a8b1ca403fd9d88b7ec7ce9b2530f263ce2a5280313"
+      },
+      {
+        "task": "test::fuze-types",
+        "seconds": 161.77,
+        "exit_code": 0,
+        "log_sha256": "d3bc557e27c8747d521c642ecad81631ab8780410f59f72e7771926761e92169"
+      },
+      {
+        "task": "test::spatial",
+        "seconds": 19.68,
+        "exit_code": 0,
+        "log_sha256": "d60696958eb519b850978b45cd2c5716c3f1b2169598806a63d0057727cf4d3a"
+      },
+      {
+        "task": "test::fuze-sources",
+        "seconds": 0.16,
+        "exit_code": 0,
+        "log_sha256": "ef41363950db2170979cdf8d1732d2917829dd7c56fad57265a9a85d7f20c402"
+      },
+      {
+        "task": "test::file-query",
+        "seconds": 66.61,
+        "exit_code": 0,
+        "log_sha256": "0b4345acb3332d673cf5bc8635423678e995bea2a6d11e2404c210bca47f83a6"
+      },
+      {
+        "task": "test::logical-arrow",
+        "seconds": 18.18,
+        "exit_code": 0,
+        "log_sha256": "1e15e094653b87668963184cd9127899d12a9e69661dc1b3e38a18901cbb091b"
+      },
+      {
+        "task": "test::logical-codec",
+        "seconds": 18.87,
+        "exit_code": 0,
+        "log_sha256": "4c405744f06189dd50f1133382819c221461e5bdc6e5d7721ddeae15ec9fc493"
+      },
+      {
+        "task": "test::growing",
+        "seconds": 34.35,
+        "exit_code": 0,
+        "log_sha256": "e249d30b7c3b497568b81afb9d1d97159500336d233fd291c571e485914402bc"
+      },
+      {
+        "task": "test::growing-service",
+        "seconds": 1084.94,
+        "exit_code": 0,
+        "log_sha256": "7d5bedeaeb887be0ab99c5b47d5f48c454c507a7975f9f50d9112082bfb874ff"
+      },
+      {
+        "task": "test::local-owner-recovery",
+        "seconds": 498.65,
+        "exit_code": 0,
+        "log_sha256": "1ec7246203dd5e4e7fc05bb29fd8dafe553289c10658a858591527072ae71de5"
+      },
+      {
+        "task": "test::local-payload-service",
+        "seconds": 4.37,
+        "exit_code": 0,
+        "log_sha256": "a5538533929019f17aea84ee5e6d9fbf63daabdd620f935f474df8d28657a274"
+      },
+      {
+        "task": "test::local-catalog",
+        "seconds": 596.96,
+        "exit_code": 0,
+        "log_sha256": "9c343bed17b29d644c6b7d80b54e3d81bcc578f1af7cbddc9341e6020e7685c2"
+      },
+      {
+        "task": "test::direct-table-service",
+        "seconds": 716.52,
+        "exit_code": 0,
+        "log_sha256": "423bb1d5e41c2e9cc22fb822965b898f816fa13ea4578c716fdffec2a75ea7ad"
+      },
+      {
+        "task": "test::direct-kv",
+        "seconds": 11.18,
+        "exit_code": 0,
+        "log_sha256": "61bdaf4d010cb0bd567d0f3e4cd0ac6b34948b986065d4f06969253e5b7a0410"
+      },
+      {
+        "task": "test::direct-state-transaction",
+        "seconds": 267.78,
+        "exit_code": 0,
+        "log_sha256": "e357c34bf2bf40878d243c128b3d4a94053444f6469c3570379a8e1bf5c263a2"
+      },
+      {
+        "task": "test::direct-mixed-transaction",
+        "seconds": 88.16,
+        "exit_code": 0,
+        "log_sha256": "d3877a403db5a9b523d34f079a4bdf53db166ffa9721d73bb0c5ccf6cbeb09ed"
+      },
+      {
+        "task": "test::station-transaction",
+        "seconds": 1285.56,
+        "exit_code": 1,
+        "log_sha256": "4379d52f16cdbb7cc5e1300b177957b76fa16e62268052563d4db408da6aafaf"
+      }
+    ],
+    "expected_tasks": [
+      "test::application-runner",
+      "test::arrow",
+      "test::fuze-types",
+      "test::spatial",
+      "test::fuze-sources",
+      "test::file-query",
+      "test::logical-arrow",
+      "test::logical-codec",
+      "test::growing",
+      "test::growing-service",
+      "test::local-owner-recovery",
+      "test::local-payload-service",
+      "test::local-catalog",
+      "test::direct-table-service",
+      "test::direct-kv",
+      "test::direct-state-transaction",
+      "test::direct-mixed-transaction",
+      "test::station-transaction",
+      "test::direct-queue-transfer",
+      "test::direct-automatic-queue-transfer",
+      "test::direct-log-token",
+      "test::direct-workload-token",
+      "test::direct-workload-result",
+      "test::direct-table-maintenance",
+      "test::direct-catalog-abi",
+      "test::node-concurrency",
+      "test::native-blocks",
+      "test::document-local",
+      "test::public-query",
+      "test::publication",
+      "test::table-query-writer",
+      "test::catalog"
+    ],
+    "failed_probe": "station-transaction-calls",
+    "error": "subprocess.TimeoutExpired",
+    "timeout_seconds": 180
+  }
+]

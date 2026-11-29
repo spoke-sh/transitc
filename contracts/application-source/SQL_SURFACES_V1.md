@@ -2,7 +2,7 @@
 
 The surface evidence below was established with Transit
 `f31673bbd0fa599c9d2bd98c2ceb47d328c19ae6`. The shared frontend and compiled-case
-host now pin `35933a32d704ada1a9fe4f2e03233c991af5dcc8`; the
+host now pin `429c24cdbf090d67a7ce2f7c4c52c8ea362538e9`; the
 [bounded-result record](../../docs/qualification/bounded-many.md) tracks
 qualification of that refreshed pair separately. A logical type appearing in the
 frontend does not admit it everywhere in the source language. The frozen old

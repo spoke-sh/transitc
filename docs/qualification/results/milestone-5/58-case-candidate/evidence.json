@@ -1,0 +1,1914 @@
+{
+  "provenance": {
+    "revision": "06ae7ad0f28d96122b9b958b289b6c0806174ddf",
+    "dirty": false,
+    "toolchain": {
+      "flake_lock_sha256": "1e6e16cca67c57809d17475af0fc07e2a8174c59887d75e70e898a956711d4d3",
+      "python_version": "3.13.15 (main, Aug  5 2026, 12:25:43) [GCC 15.3.0]",
+      "executables": {
+        "python": "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3.13",
+        "nix": "/nix/store/g1bq7lardr5fpbx6g36crbs9amf7pda5-nix-3.8.5/bin/nix",
+        "zig": "/nix/store/j680yxrjdkr14imvrjb2b8lcara50rm3-transit-zig",
+        "just": "/nix/store/lccvn99vpz9xz6c9faamsqas3kb2r78h-just-1.51.0/bin/just"
+      }
+    }
+  },
+  "complete": true,
+  "ok": true,
+  "compiler_sha256": "dc7171a4ee45c65a58a0a6621dbd21ef74422b4fc5db8941689da2b52c242d33",
+  "runtime_sha256": "d44dd9accdfc635c176c1857f5d1f371b4d020a00059cac373953f0b75803659",
+  "expected_phases": [
+    "isolated-1-application-typed-queue",
+    "isolated-1-application-variant-encoding",
+    "isolated-1-application-dynamic-dispatch",
+    "isolated-1-application-cardinality",
+    "isolated-1-application-refinements",
+    "isolated-1-application-callables",
+    "isolated-1-application-date",
+    "isolated-1-application-sql-scalars",
+    "isolated-1-application-numeric-operators",
+    "isolated-1-application-json-helpers",
+    "isolated-1-application-whole-row",
+    "isolated-1-application-bounded-many",
+    "isolated-1-application-query-returns",
+    "isolated-1-application-captured-cells",
+    "isolated-1-application-scalar-programs",
+    "isolated-1-application-ordinary-views",
+    "isolated-1-application-complete-composition",
+    "isolated-2-application-typed-queue",
+    "isolated-2-application-variant-encoding",
+    "isolated-2-application-dynamic-dispatch",
+    "isolated-2-application-cardinality",
+    "isolated-2-application-refinements",
+    "isolated-2-application-callables",
+    "isolated-2-application-date",
+    "isolated-2-application-sql-scalars",
+    "isolated-2-application-numeric-operators",
+    "isolated-2-application-json-helpers",
+    "isolated-2-application-whole-row",
+    "isolated-2-application-bounded-many",
+    "isolated-2-application-query-returns",
+    "isolated-2-application-captured-cells",
+    "isolated-2-application-scalar-programs",
+    "isolated-2-application-ordinary-views",
+    "isolated-2-application-complete-composition",
+    "isolated-3-application-typed-queue",
+    "isolated-3-application-variant-encoding",
+    "isolated-3-application-dynamic-dispatch",
+    "isolated-3-application-cardinality",
+    "isolated-3-application-refinements",
+    "isolated-3-application-callables",
+    "isolated-3-application-date",
+    "isolated-3-application-sql-scalars",
+    "isolated-3-application-numeric-operators",
+    "isolated-3-application-json-helpers",
+    "isolated-3-application-whole-row",
+    "isolated-3-application-bounded-many",
+    "isolated-3-application-query-returns",
+    "isolated-3-application-captured-cells",
+    "isolated-3-application-scalar-programs",
+    "isolated-3-application-ordinary-views",
+    "isolated-3-application-complete-composition"
+  ],
+  "phases": [
+    {
+      "name": "isolated-1-application-typed-queue",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-typed-queue.json",
+        "bytes": 5050,
+        "sha256": "e9965bc64d6491dc5876654babcd79f322a18d7b59bdbf1085d48b313bfebc15"
+      },
+      "stderr": {
+        "path": "isolated-1-application-typed-queue.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "typed lookup success",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "absent lookup refusal",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "multiple-row lookup refusal",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "post-insert atomic refusal",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "independent named pipeline",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 28.823
+    },
+    {
+      "name": "isolated-1-application-variant-encoding",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-variant-encoding.json",
+        "bytes": 6120,
+        "sha256": "71dad3f5f6601a0052b73e23990e0dca7b174b1ca27d8fa5106b875613196b45"
+      },
+      "stderr": {
+        "path": "isolated-1-application-variant-encoding.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "machine dispatch",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "site dispatch",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "invalid tag",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "missing active payload",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "populated inactive payload",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "missing selected resource",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "rollback after write",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 38.189
+    },
+    {
+      "name": "isolated-1-application-dynamic-dispatch",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-dynamic-dispatch.json",
+        "bytes": 6361,
+        "sha256": "a6a48d0e2dd8fb753d35d37b20ff9da9e382eed65375448aac3aa5dc55b40f84"
+      },
+      "stderr": {
+        "path": "isolated-1-application-dynamic-dispatch.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "machine dispatch",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "site dispatch",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "invalid tag",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "missing active payload",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "populated inactive payload",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "missing selected resource",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "rollback after write",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 49.261
+    },
+    {
+      "name": "isolated-1-application-cardinality",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-cardinality.json",
+        "bytes": 6817,
+        "sha256": "352e3c3f52edc59de09b9da898171784a390a46e2f759f1bd43e56ab77c48ce5"
+      },
+      "stderr": {
+        "path": "isolated-1-application-cardinality.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "one present NULL",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "one absent",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "one multiple",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "one rollback",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "optional present NULL",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "optional absent",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "optional multiple",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "optional rollback",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 38.392
+    },
+    {
+      "name": "isolated-1-application-refinements",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-refinements.json",
+        "bytes": 4636,
+        "sha256": "cfde0d631632ce564dbee73ee0060269eddb346bbb9d4d39166adb670e773a0a"
+      },
+      "stderr": {
+        "path": "isolated-1-application-refinements.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "bounds accepted",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "missing amount",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "lower bound",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "upper bound",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "postcondition rollback",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 19.802
+    },
+    {
+      "name": "isolated-1-application-callables",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-callables.json",
+        "bytes": 2721,
+        "sha256": "02264140d87d379e7af76450f4c30c6c5370a695d83d1b4a248e059af2e12ac8"
+      },
+      "stderr": {
+        "path": "isolated-1-application-callables.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "imported callable",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "returning callable rollback",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 11.587
+    },
+    {
+      "name": "isolated-1-application-date",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-date.json",
+        "bytes": 1769,
+        "sha256": "b95a354db24f9e4ae9a2142801949867a1fd944ac31b5535feae8e70037c5436"
+      },
+      "stderr": {
+        "path": "isolated-1-application-date.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "date values retain exact days and NULL",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 5.125
+    },
+    {
+      "name": "isolated-1-application-sql-scalars",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-sql-scalars.json",
+        "bytes": 1774,
+        "sha256": "9fdc5de46206143e6fdde138bdeb050ad71b2e496fc45d8f442aa92c7a43a0af"
+      },
+      "stderr": {
+        "path": "isolated-1-application-sql-scalars.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "exact decimal JSON and interval components",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 5.124
+    },
+    {
+      "name": "isolated-1-application-numeric-operators",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-numeric-operators.json",
+        "bytes": 1747,
+        "sha256": "c65d800a1297436ee30bc49390384902d7d3767df2745e1a8726e19c9c8c62a5"
+      },
+      "stderr": {
+        "path": "isolated-1-application-numeric-operators.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "exact operations",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 5.124
+    },
+    {
+      "name": "isolated-1-application-json-helpers",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-json-helpers.json",
+        "bytes": 2482,
+        "sha256": "c1f583845dd12af9d8a99cde10b326053209bf70ef78b9ca0dd2fa2b97c9353a"
+      },
+      "stderr": {
+        "path": "isolated-1-application-json-helpers.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "exact JSON extraction",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "JSON null is a value",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 11.937
+    },
+    {
+      "name": "isolated-1-application-whole-row",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-whole-row.json",
+        "bytes": 3333,
+        "sha256": "6b532dc223ae18b77084f72297b88a5bb1497e6bd8ba2e0ea2a70f50406597d7"
+      },
+      "stderr": {
+        "path": "isolated-1-application-whole-row.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "whole input accepted",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "whole input guard refusal",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "other specialization",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 19.352
+    },
+    {
+      "name": "isolated-1-application-bounded-many",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-bounded-many.json",
+        "bytes": 6260,
+        "sha256": "862b83556ab58f4c1345757f1d4d209deccabcba07175f1b8ec3c41a231847db"
+      },
+      "stderr": {
+        "path": "isolated-1-application-bounded-many.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "empty collection",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "one nullable row",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "ordered duplicate payloads",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "exact bound",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "over bound",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "late refusal rolls back earlier rows",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "first error follows key order",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 55.981
+    },
+    {
+      "name": "isolated-1-application-query-returns",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-query-returns.json",
+        "bytes": 2637,
+        "sha256": "21cdcb391cc6f054e1f4ecf3596d9824045492c188a416d1fcd3b50148d8796c"
+      },
+      "stderr": {
+        "path": "isolated-1-application-query-returns.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "ordered returned rows and present NULL",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "absent returned row rolls back appends",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 15.295
+    },
+    {
+      "name": "isolated-1-application-captured-cells",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-captured-cells.json",
+        "bytes": 2628,
+        "sha256": "b486bac9390fdcca023901e83bfce9b4748e203b01fd24e8097bb083bbc1cbff"
+      },
+      "stderr": {
+        "path": "isolated-1-application-captured-cells.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "captured NULL and present text",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "strict conversion rolls back earlier rows",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 15.547
+    },
+    {
+      "name": "isolated-1-application-scalar-programs",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-scalar-programs.json",
+        "bytes": 2643,
+        "sha256": "b2d0d97d60af151a8713d4f78bf9665e64026d670ce3629413ec1ae3d05fa131"
+      },
+      "stderr": {
+        "path": "isolated-1-application-scalar-programs.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "exact scalar values through imported helpers",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "inexact rescaling rolls back the append",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 11.637
+    },
+    {
+      "name": "isolated-1-application-ordinary-views",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-ordinary-views.json",
+        "bytes": 1769,
+        "sha256": "8f7e4b092726c69b76e4f87df3deab2598375ba28ce8eb0ee408b1ef365269fa"
+      },
+      "stderr": {
+        "path": "isolated-1-application-ordinary-views.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "view filter and renamed nominal column",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 5.374
+    },
+    {
+      "name": "isolated-1-application-complete-composition",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-1-application-complete-composition.json",
+        "bytes": 2634,
+        "sha256": "9e74a6b4f0cbb5af642f077ab3e11af69b4378ecbd2902878a5ff2024644e3b3"
+      },
+      "stderr": {
+        "path": "isolated-1-application-complete-composition.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "dispatch and inspect committed view",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "late refusal clears table and stream",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 27.37
+    },
+    {
+      "name": "isolated-2-application-typed-queue",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-2-application-typed-queue.json",
+        "bytes": 5050,
+        "sha256": "2aef340d662749f8d6269e9148d4ca95695262a8dded2f97b439fa6fc2380be7"
+      },
+      "stderr": {
+        "path": "isolated-2-application-typed-queue.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "typed lookup success",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "absent lookup refusal",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "multiple-row lookup refusal",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "post-insert atomic refusal",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "independent named pipeline",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 29.176
+    },
+    {
+      "name": "isolated-2-application-variant-encoding",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-2-application-variant-encoding.json",
+        "bytes": 6120,
+        "sha256": "1f64e5464d28fd749d7061df3e364d4ba17c57c5111e7b90cbc79f10d2ec3357"
+      },
+      "stderr": {
+        "path": "isolated-2-application-variant-encoding.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "machine dispatch",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "site dispatch",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "invalid tag",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "missing active payload",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "populated inactive payload",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "missing selected resource",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "rollback after write",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 39.265
+    },
+    {
+      "name": "isolated-2-application-dynamic-dispatch",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-2-application-dynamic-dispatch.json",
+        "bytes": 6361,
+        "sha256": "04a33c9295cb5f6f01dfc1ac60a7227eff42c97a611a0f8b6e4eb1551882278e"
+      },
+      "stderr": {
+        "path": "isolated-2-application-dynamic-dispatch.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "machine dispatch",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "site dispatch",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "invalid tag",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "missing active payload",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "populated inactive payload",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "missing selected resource",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "rollback after write",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 50.577
+    },
+    {
+      "name": "isolated-2-application-cardinality",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-2-application-cardinality.json",
+        "bytes": 6817,
+        "sha256": "015f2151e0b6e7aa9b83b84683fac086cdc5e3a4dc5d9b65265474bc57549875"
+      },
+      "stderr": {
+        "path": "isolated-2-application-cardinality.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "one present NULL",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "one absent",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "one multiple",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "one rollback",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "optional present NULL",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "optional absent",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "optional multiple",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "optional rollback",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 38.347
+    },
+    {
+      "name": "isolated-2-application-refinements",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-2-application-refinements.json",
+        "bytes": 4636,
+        "sha256": "606235682d6818999ff04ada95c2808827641693fd7877f05c1a0a7dbb19497e"
+      },
+      "stderr": {
+        "path": "isolated-2-application-refinements.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "bounds accepted",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "missing amount",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "lower bound",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "upper bound",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "postcondition rollback",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 21.063
+    },
+    {
+      "name": "isolated-2-application-callables",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-2-application-callables.json",
+        "bytes": 2721,
+        "sha256": "1dc7f121d99154c9218c5f340fa490df3703aa8cd44ba7434b363669064856c7"
+      },
+      "stderr": {
+        "path": "isolated-2-application-callables.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "imported callable",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "returning callable rollback",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 12.292
+    },
+    {
+      "name": "isolated-2-application-date",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-2-application-date.json",
+        "bytes": 1769,
+        "sha256": "cc8a28b84ae0e02f7bcf35f299eee6de8b35a4ae24a693a8ee8121ce645a4f4f"
+      },
+      "stderr": {
+        "path": "isolated-2-application-date.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "date values retain exact days and NULL",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 5.376
+    },
+    {
+      "name": "isolated-2-application-sql-scalars",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-2-application-sql-scalars.json",
+        "bytes": 1774,
+        "sha256": "98226be5a4574b02b14a1306b93675cbcf83f910df6785e6fc7bb5223bc9c6b0"
+      },
+      "stderr": {
+        "path": "isolated-2-application-sql-scalars.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "exact decimal JSON and interval components",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 5.828
+    },
+    {
+      "name": "isolated-2-application-numeric-operators",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-2-application-numeric-operators.json",
+        "bytes": 1747,
+        "sha256": "51487b6f52e149a744b44f70a7e5b91234865bef628642f2bea4fe8621682161"
+      },
+      "stderr": {
+        "path": "isolated-2-application-numeric-operators.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "exact operations",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 5.276
+    },
+    {
+      "name": "isolated-2-application-json-helpers",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-2-application-json-helpers.json",
+        "bytes": 2482,
+        "sha256": "730361b2eb36625644b77a0a43818f91ffecca0bca22424c2efe0a40f519873d"
+      },
+      "stderr": {
+        "path": "isolated-2-application-json-helpers.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "exact JSON extraction",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "JSON null is a value",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 11.888
+    },
+    {
+      "name": "isolated-2-application-whole-row",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-2-application-whole-row.json",
+        "bytes": 3333,
+        "sha256": "f1f5e45d89c9cbe63ef8bf7ec9da9b4f9078c3e56c4f3fe4cab4afdccd0ec24c"
+      },
+      "stderr": {
+        "path": "isolated-2-application-whole-row.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "whole input accepted",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "whole input guard refusal",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "other specialization",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 20.362
+    },
+    {
+      "name": "isolated-2-application-bounded-many",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-2-application-bounded-many.json",
+        "bytes": 6260,
+        "sha256": "bd620834f58fbe7f25dfea841e6365ca22b41544ac0a5c48a178d20258b34c3a"
+      },
+      "stderr": {
+        "path": "isolated-2-application-bounded-many.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "empty collection",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "one nullable row",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "ordered duplicate payloads",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "exact bound",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "over bound",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "late refusal rolls back earlier rows",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "first error follows key order",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 57.236
+    },
+    {
+      "name": "isolated-2-application-query-returns",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-2-application-query-returns.json",
+        "bytes": 2637,
+        "sha256": "e13d281a47f4491826222fa78fd7c1acfd806eb3437fb13156f480f3818f0ed8"
+      },
+      "stderr": {
+        "path": "isolated-2-application-query-returns.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "ordered returned rows and present NULL",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "absent returned row rolls back appends",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 17.605
+    },
+    {
+      "name": "isolated-2-application-captured-cells",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-2-application-captured-cells.json",
+        "bytes": 2628,
+        "sha256": "1aaff33bd5cdf1bdfd3d99e2a6d935212663c60aa6de5c3e6f13fe51a10484a7"
+      },
+      "stderr": {
+        "path": "isolated-2-application-captured-cells.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "captured NULL and present text",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "strict conversion rolls back earlier rows",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 15.953
+    },
+    {
+      "name": "isolated-2-application-scalar-programs",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-2-application-scalar-programs.json",
+        "bytes": 2643,
+        "sha256": "1a2de75a20668d0b94be928800970dd077dd29c8c5a0b92a97fde79ad8bce932"
+      },
+      "stderr": {
+        "path": "isolated-2-application-scalar-programs.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "exact scalar values through imported helpers",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "inexact rescaling rolls back the append",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 12.341
+    },
+    {
+      "name": "isolated-2-application-ordinary-views",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-2-application-ordinary-views.json",
+        "bytes": 1769,
+        "sha256": "e811820a2959967cd00c705f7e681b91b987913b7c7bd4f80a21075a9a3eed28"
+      },
+      "stderr": {
+        "path": "isolated-2-application-ordinary-views.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "view filter and renamed nominal column",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 5.577
+    },
+    {
+      "name": "isolated-2-application-complete-composition",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-2-application-complete-composition.json",
+        "bytes": 2634,
+        "sha256": "0a41f4e4a674f84a3743f50c3aae45ecf3fe149064411124ce9937394a430d62"
+      },
+      "stderr": {
+        "path": "isolated-2-application-complete-composition.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "dispatch and inspect committed view",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "late refusal clears table and stream",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 28.979
+    },
+    {
+      "name": "isolated-3-application-typed-queue",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-3-application-typed-queue.json",
+        "bytes": 5050,
+        "sha256": "2db18be0484986df5a70bd5773ab766f587e5bedc7647bd8410ff84499c03f99"
+      },
+      "stderr": {
+        "path": "isolated-3-application-typed-queue.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "typed lookup success",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "absent lookup refusal",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "multiple-row lookup refusal",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "post-insert atomic refusal",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "independent named pipeline",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 28.777
+    },
+    {
+      "name": "isolated-3-application-variant-encoding",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-3-application-variant-encoding.json",
+        "bytes": 6120,
+        "sha256": "5d3fbad1d6903bb444c71bd18d9a8426b41ec3611a46df7325370f37693ab092"
+      },
+      "stderr": {
+        "path": "isolated-3-application-variant-encoding.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "machine dispatch",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "site dispatch",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "invalid tag",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "missing active payload",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "populated inactive payload",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "missing selected resource",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "rollback after write",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 40.711
+    },
+    {
+      "name": "isolated-3-application-dynamic-dispatch",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-3-application-dynamic-dispatch.json",
+        "bytes": 6361,
+        "sha256": "63fb49dbab4bdbff889c0f2f1627e12456aa89aaa2b05663c47892e6ce5499e1"
+      },
+      "stderr": {
+        "path": "isolated-3-application-dynamic-dispatch.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "machine dispatch",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "site dispatch",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "invalid tag",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "missing active payload",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "populated inactive payload",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "missing selected resource",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "rollback after write",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 48.875
+    },
+    {
+      "name": "isolated-3-application-cardinality",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-3-application-cardinality.json",
+        "bytes": 6817,
+        "sha256": "69961494dceb103fec85d74cba6f126bde5f364edf8c74c227c03374e3609d26"
+      },
+      "stderr": {
+        "path": "isolated-3-application-cardinality.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "one present NULL",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "one absent",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "one multiple",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "one rollback",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "optional present NULL",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "optional absent",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "optional multiple",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "optional rollback",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 38.501
+    },
+    {
+      "name": "isolated-3-application-refinements",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-3-application-refinements.json",
+        "bytes": 4636,
+        "sha256": "cad203baf033e7a468b3a6f80fb93671755b9dd88fef13b66b1ba89dcc756f30"
+      },
+      "stderr": {
+        "path": "isolated-3-application-refinements.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "bounds accepted",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "missing amount",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "lower bound",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "upper bound",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "postcondition rollback",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 21.159
+    },
+    {
+      "name": "isolated-3-application-callables",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-3-application-callables.json",
+        "bytes": 2721,
+        "sha256": "4bf1f3d4e33ce0456916f9e672e2966bd1c46610ee4ab3bff64f257adc47a00a"
+      },
+      "stderr": {
+        "path": "isolated-3-application-callables.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "imported callable",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "returning callable rollback",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 11.79
+    },
+    {
+      "name": "isolated-3-application-date",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-3-application-date.json",
+        "bytes": 1769,
+        "sha256": "7d8d6ef7eaa32ac6c67de8039e5121d653a233fe0cfacfc908dcf18da43ec2d9"
+      },
+      "stderr": {
+        "path": "isolated-3-application-date.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "date values retain exact days and NULL",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 5.175
+    },
+    {
+      "name": "isolated-3-application-sql-scalars",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-3-application-sql-scalars.json",
+        "bytes": 1774,
+        "sha256": "dfdf24e46dd80f6e6f536ea2bf88b7e6c232972a282b63e29dfa1b2451124241"
+      },
+      "stderr": {
+        "path": "isolated-3-application-sql-scalars.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "exact decimal JSON and interval components",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 4.974
+    },
+    {
+      "name": "isolated-3-application-numeric-operators",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-3-application-numeric-operators.json",
+        "bytes": 1747,
+        "sha256": "1d53983e8fbcb644192d36e1e2e779653ad256b1e264eb8374e051872e28d7d8"
+      },
+      "stderr": {
+        "path": "isolated-3-application-numeric-operators.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "exact operations",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 5.024
+    },
+    {
+      "name": "isolated-3-application-json-helpers",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-3-application-json-helpers.json",
+        "bytes": 2482,
+        "sha256": "9c3743717c4f90cd781b5ee544929351dcab16b6155a45d4e0d3a4259950d6ca"
+      },
+      "stderr": {
+        "path": "isolated-3-application-json-helpers.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "exact JSON extraction",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "JSON null is a value",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 12.792
+    },
+    {
+      "name": "isolated-3-application-whole-row",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-3-application-whole-row.json",
+        "bytes": 3333,
+        "sha256": "6893cf5586630a9517c2a332158c90ab69062b079f60356e64ff6aef7a07960e"
+      },
+      "stderr": {
+        "path": "isolated-3-application-whole-row.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "whole input accepted",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "whole input guard refusal",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "other specialization",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 20.711
+    },
+    {
+      "name": "isolated-3-application-bounded-many",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-3-application-bounded-many.json",
+        "bytes": 6260,
+        "sha256": "2675eb35310f730ca2026efa61850eef38faec17555268f00dfe1c170ee213af"
+      },
+      "stderr": {
+        "path": "isolated-3-application-bounded-many.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "empty collection",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "one nullable row",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "ordered duplicate payloads",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "exact bound",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "over bound",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "late refusal rolls back earlier rows",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "first error follows key order",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 57.897
+    },
+    {
+      "name": "isolated-3-application-query-returns",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-3-application-query-returns.json",
+        "bytes": 2637,
+        "sha256": "708b64f1704e290c884925a773b11f1c4409c2064280e79fd1fc46bf03b693b4"
+      },
+      "stderr": {
+        "path": "isolated-3-application-query-returns.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "ordered returned rows and present NULL",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "absent returned row rolls back appends",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 16.453
+    },
+    {
+      "name": "isolated-3-application-captured-cells",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-3-application-captured-cells.json",
+        "bytes": 2628,
+        "sha256": "0b87a7d85d8bb72d1386d0ab84846025c950e3e8660ee0bbe56b7d81128f93fa"
+      },
+      "stderr": {
+        "path": "isolated-3-application-captured-cells.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "captured NULL and present text",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "strict conversion rolls back earlier rows",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 15.747
+    },
+    {
+      "name": "isolated-3-application-scalar-programs",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-3-application-scalar-programs.json",
+        "bytes": 2643,
+        "sha256": "158c42746d61b8d8d7c4a35822509fb66ebc804222e90b69d9d2ad36f7cc5d54"
+      },
+      "stderr": {
+        "path": "isolated-3-application-scalar-programs.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "exact scalar values through imported helpers",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "inexact rescaling rolls back the append",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 12.29
+    },
+    {
+      "name": "isolated-3-application-ordinary-views",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-3-application-ordinary-views.json",
+        "bytes": 1769,
+        "sha256": "ab8e1aff82d8ff37d8fae0061cb5f7d41292469d5709b1f3df8989c038d04ae2"
+      },
+      "stderr": {
+        "path": "isolated-3-application-ordinary-views.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "view filter and renamed nominal column",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 5.375
+    },
+    {
+      "name": "isolated-3-application-complete-composition",
+      "complete": true,
+      "ok": true,
+      "exit_code": 0,
+      "report": {
+        "path": "isolated-3-application-complete-composition.json",
+        "bytes": 2634,
+        "sha256": "154143100f8c177ec335df676beb8706a53d3d2d51764d8da6eb6372016283aa"
+      },
+      "stderr": {
+        "path": "isolated-3-application-complete-composition.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": [
+        {
+          "name": "dispatch and inspect committed view",
+          "status": "passed",
+          "error_code": null
+        },
+        {
+          "name": "late refusal clears table and stream",
+          "status": "passed",
+          "error_code": null
+        }
+      ],
+      "elapsed_seconds": 26.321
+    }
+  ]
+}

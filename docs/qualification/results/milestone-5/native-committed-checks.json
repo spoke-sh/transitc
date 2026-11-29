@@ -1,0 +1,140 @@
+[
+  {
+    "profile": "cells",
+    "revision": "0d9604ace49f4117c2781a2172893da2fdf4389b",
+    "fast": {
+      "completed_checks": 69,
+      "report_sha256": "ec8b4f95b9168d2eb075d4567a331fb989a15ed73a48a3ef24445e2b48206480"
+    },
+    "contracts": {
+      "completed_checks": 18,
+      "report_sha256": "0231ff6a26c978c1d93a608ea133ca94c062c3cd2f224ce78619633bfdf058d6"
+    },
+    "clean_interfaces_relational": {
+      "tasks": [
+        "test::sql-gateway",
+        "test::relational-callers",
+        "test::relational-maintenance",
+        "test::relational-exchanges",
+        "test::named-relational"
+      ],
+      "report_sha256": "847624ff7701dab564931b2ebf6d1382697383e99f04675932b817e6a5375ac3",
+      "preparation_sha256": "bedc1c542875633c9d3fc63f33f8f2c9daa74c8fb6e71afdee76216b1b351a78"
+    }
+  },
+  {
+    "profile": "scalars",
+    "revision": "717f1279c135281c2bf1c3461bd22d5e1d4a7142",
+    "fast": {
+      "completed_checks": 69,
+      "report_sha256": "15cea8b2f2926ec3995a8188200bef63e3f2f62ce526ea0404e4715da133f555"
+    },
+    "contracts": {
+      "completed_checks": 18,
+      "report_sha256": "6ca1cc99983e893931dc2be77c68d64fd4c45400039c5e04cfeb52a622c5b483"
+    },
+    "clean_interfaces_relational": {
+      "tasks": [
+        "test::sql-gateway",
+        "test::relational-callers",
+        "test::relational-maintenance",
+        "test::relational-exchanges",
+        "test::named-relational"
+      ],
+      "report_sha256": "4e68fabd2b6360310ce334216b3fd2b5de570bc81a62df47ff829a2894e567a0",
+      "preparation_sha256": "34e814b1ef7722e2136faae4c548704c143e7fb3cba1ea0889ee80d2a91641c2"
+    }
+  },
+  {
+    "profile": "prepared",
+    "revision": "f29b35fd12884d530a4598dd285abe3d51152d54",
+    "fast": {
+      "completed_checks": 69,
+      "report_sha256": "2a7694aff09557c027d7f2ff142196b4ebce137d55fda279b67f3777d6dff7df"
+    },
+    "contracts": {
+      "completed_checks": 18,
+      "report_sha256": "4ac2743defdf361ebfa7eb3875e2a41dd83bf76eb0c3e4d28b22370a33c3b7ef"
+    },
+    "clean_interfaces_relational": {
+      "tasks": [
+        "test::sql-gateway",
+        "test::relational-callers",
+        "test::relational-maintenance",
+        "test::relational-exchanges",
+        "test::named-relational"
+      ],
+      "report_sha256": "6f657f360a9a510ebfa53d942996032232f7d5ba2aaac049ba815f83abe16fc5",
+      "preparation_sha256": "0cf03edda943487fda79cc96b5488599ba6eac81f79eec5ae093edacd0b1fef7"
+    }
+  },
+  {
+    "profile": "relational",
+    "revision": "8d0623fb4bf1a8a831f4f90ba7c3d9dfc02f446d",
+    "fast": {
+      "completed_checks": 69,
+      "report_sha256": "039f1e5f7f42da62a30706b52e0457c2c9f90c7b89aa895ca87cd0eb8922d16a"
+    },
+    "contracts": {
+      "completed_checks": 18,
+      "report_sha256": "aa99ed5d1bd89d6261d19f48de23805113634c1ee2e4b5e30ff7c0c9ced2ab68"
+    },
+    "clean_interfaces_relational": {
+      "tasks": [
+        "test::sql-gateway",
+        "test::relational-callers",
+        "test::relational-maintenance",
+        "test::relational-exchanges",
+        "test::named-relational"
+      ],
+      "report_sha256": "470196242133cf2f4b8943168bfdfa2099e95585b629380e1b953e6c38497f43",
+      "preparation_sha256": "24ce09dc8502108035ccf1599edcaf6affd77e9a3565205db196a3b90c0487fc"
+    }
+  },
+  {
+    "profile": "views",
+    "revision": "35933a32d704ada1a9fe4f2e03233c991af5dcc8",
+    "fast": {
+      "completed_checks": 69,
+      "report_sha256": "488627223c544fe3fe8038075b0bf636992b8fd6ef030eb9bb4171120d3f2aed"
+    },
+    "contracts": {
+      "completed_checks": 18,
+      "report_sha256": "2a15d73bb5ef6c77d5719bdf40a5b32697dbde19838a2e7438508e687bcd0778"
+    },
+    "clean_interfaces_relational": {
+      "tasks": [
+        "test::sql-gateway",
+        "test::relational-callers",
+        "test::relational-maintenance",
+        "test::relational-exchanges",
+        "test::named-relational"
+      ],
+      "report_sha256": "3d043b85381dedfde03e5b8d66d92304f9ef02a8c0cf5db67491b8d38ac4b655",
+      "preparation_sha256": "cb06b6a54a8afcce58eea52456c39f0112cdfc82bd933bf4a83b016a93eb93e3"
+    }
+  },
+  {
+    "profile": "state",
+    "revision": "552748f9bdf9377d008a918b3343a48f3322e93f",
+    "fast": {
+      "completed_checks": 69,
+      "report_sha256": "b353fb2d121fb36b1c62fd19905884a78357b5edbd8138b4bdce5683bea706f3"
+    },
+    "contracts": {
+      "completed_checks": 18,
+      "report_sha256": "6e0448c1c692445c521e98b40346433799cb9f61d13f4a473e86034b0b8a699b"
+    },
+    "clean_interfaces_relational": {
+      "tasks": [
+        "test::sql-gateway",
+        "test::relational-callers",
+        "test::relational-maintenance",
+        "test::relational-exchanges",
+        "test::named-relational"
+      ],
+      "report_sha256": "7bb1df83deaf0694d320890faec2391ceb6596cd709713175d80a66ceaea6266",
+      "preparation_sha256": "19c30c906f52311d651e7d2258c6d35c59bf40a0670a04413ab121cd3cd363fc"
+    }
+  }
+]

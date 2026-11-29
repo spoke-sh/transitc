@@ -1,0 +1,22 @@
+[
+  {
+    "revision": "0d9604ace49f4117c2781a2172893da2fdf4389b",
+    "command": "TRANSIT_STATION_TRANSACTION_CASES=calls nix develop --command taskset -c 8-15 just test::station-transaction",
+    "storage_parent": "/var/tmp",
+    "status": "failed",
+    "error": "subprocess.TimeoutExpired",
+    "case": "station-transaction-calls",
+    "timeout_seconds": 180,
+    "log_sha256": "997eccfff9a810727c8c0b1ab28317fbffa086f7278e81004f62359d9a607bfa"
+  },
+  {
+    "revision": "49dd4fe3eb96ccb0abfe6eb3a92a6f24e969fea5",
+    "command": "TRANSIT_STATION_TRANSACTION_CASES=calls nix develop --command taskset -c 8-15 just test::station-transaction",
+    "storage_parent": "/var/tmp",
+    "status": "failed",
+    "error": "subprocess.TimeoutExpired",
+    "case": "station-transaction-calls",
+    "timeout_seconds": 180,
+    "log_sha256": "d0012734b626803a6013a1f02b8efc1016f83b6f74f5dce317082699bc498d37"
+  }
+]

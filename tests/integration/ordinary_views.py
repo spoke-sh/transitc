@@ -9,8 +9,8 @@ import tempfile
 
 from integration.scalar_surfaces import build
 from runner import capture
+from integration.paths import ROOT, database_parent
 
-ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'tests/fixtures/application-ordinary-views'
 VIEWS = ('selected_items', 'other_selected')
 EXPECTED = [[{'item': str(value), 'note': 'visible'}] for value in (2, 4)]
@@ -53,7 +53,7 @@ def install(runtime, sql):
     from interfaces.cli.table_console import records
     from interfaces.cli.migrate_lifecycle import disable_sql_credential
 
-    fixture = Fixture(runtime, parent='/var/tmp')
+    fixture = Fixture(runtime, parent=database_parent())
     fixture.use_private_runtime()
     passed = False
     try:

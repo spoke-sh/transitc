@@ -1,0 +1,27 @@
+{
+  "provenance": {
+    "revision": "e904316f6a99b36440dcdd25b8a30ad214faeade",
+    "dirty": true,
+    "toolchain": {
+      "flake_lock_sha256": "1e6e16cca67c57809d17475af0fc07e2a8174c59887d75e70e898a956711d4d3",
+      "python_version": "3.13.15 (main, Aug  5 2026, 12:25:43) [GCC 15.3.0]",
+      "executables": {
+        "python": "/nix/store/sc8j4gs7giafyr1g7njyy0sxb8f26wdj-python3-3.13.15-env/bin/python3.13",
+        "nix": "/nix/store/g1bq7lardr5fpbx6g36crbs9amf7pda5-nix-3.8.5/bin/nix",
+        "zig": "/nix/store/j680yxrjdkr14imvrjb2b8lcara50rm3-transit-zig",
+        "just": "/nix/store/lccvn99vpz9xz6c9faamsqas3kb2r78h-just-1.51.0/bin/just"
+      }
+    }
+  },
+  "complete": false,
+  "cases": [],
+  "reason": "lease_expired",
+  "instance": "alpha",
+  "request": 1,
+  "completed": 0,
+  "refused": 1,
+  "sha256": {
+    "generated.sql": "cee3b7179b105e306996f0ed9d32efabb6fb7d849319aa60724d5c6189df6d5d",
+    "independent.sql": "f79358e7cd342fd486ee4a50e1e98771359432ff96d69e3b2cf3d46a28c7b758"
+  }
+}

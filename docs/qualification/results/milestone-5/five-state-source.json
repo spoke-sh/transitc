@@ -1,0 +1,40 @@
+{
+  "complete": true,
+  "provenance": {
+    "revision": "7abff6e61bd4676ad0c0eb918a8cb43cfd5221ba",
+    "dirty": false,
+    "toolchain": {
+      "flake_lock_sha256": "1e6e16cca67c57809d17475af0fc07e2a8174c59887d75e70e898a956711d4d3",
+      "python_version": "3.13.15 (main, Aug  5 2026, 12:25:43) [GCC 15.3.0]",
+      "executables": {
+        "python": "/nix/store/vn00xmliqq9jjp4hs5z7857qdb1n4w2y-python3-3.13.15-env/bin/python3.13",
+        "nix": "/nix/store/g1bq7lardr5fpbx6g36crbs9amf7pda5-nix-3.8.5/bin/nix",
+        "zig": "/nix/store/j680yxrjdkr14imvrjb2b8lcara50rm3-transit-zig",
+        "just": "/nix/store/lccvn99vpz9xz6c9faamsqas3kb2r78h-just-1.51.0/bin/just"
+      }
+    }
+  },
+  "compiler": {
+    "path": "transitc",
+    "bytes": 59809493,
+    "sha256": "dc7171a4ee45c65a58a0a6621dbd21ef74422b4fc5db8941689da2b52c242d33"
+  },
+  "inputs": [
+    {
+      "sql": {
+        "path": "captured-states.sql",
+        "bytes": 460,
+        "sha256": "fb4fcb6da6fc9bd4edd2d8fe8f847b86f17ef68294ceb882532b1171dc542ff0"
+      },
+      "passed": true
+    },
+    {
+      "sql": {
+        "path": "application.sql",
+        "bytes": 858,
+        "sha256": "9d77d72c4bafc8fa00b66c836ee283ba23448c761483d8c33e68edec00b48bf1"
+      },
+      "passed": true
+    }
+  ]
+}

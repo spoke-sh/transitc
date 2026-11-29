@@ -1,0 +1,61 @@
+{
+  "revision": "0d9604ace49f4117c2781a2172893da2fdf4389b",
+  "platform": "x86_64-linux",
+  "clean_command": "nix develop --command just ci clean --lane storage-query",
+  "clean_storage_parent": "/var/tmp",
+  "clean_passed": false,
+  "preceding_check": {
+    "name": "test::local-catalog",
+    "seconds": 5647.19,
+    "exit_code": 0
+  },
+  "failed_check": {
+    "name": "test::direct-table-service",
+    "profile": "queues",
+    "seconds": 657.28,
+    "exit_code": 1,
+    "observation": "The queue-terminal observer received HttpConnectionClosing. The native owner reported WalRecoveryRequired.",
+    "log_sha256": "5fe7e05dd9a9313630f6caaf8e08a608d6fff24cfbc805342e22242e8c8ffac7"
+  },
+  "focused_command": "nix develop --command taskset -c 8-11 just test::direct-table-service queues",
+  "focused_passed": true,
+  "focused_report": {
+    "profile": "queue_original_recovery",
+    "source": {
+      "revision": "0d9604ace49f4117c2781a2172893da2fdf4389b",
+      "dirty": false,
+      "toolchain": {
+        "flake_lock_sha256": "f2a54112f10ddbb20633fdb012197aa091ba647992c4ce58adfea351595fe6e3",
+        "python_version": "3.13.15 (main, Aug  5 2026, 12:25:43) [GCC 15.3.0]",
+        "executables": {
+          "python": "/nix/store/sc8j4gs7giafyr1g7njyy0sxb8f26wdj-python3-3.13.15-env/bin/python3.13",
+          "nix": "/nix/store/g1bq7lardr5fpbx6g36crbs9amf7pda5-nix-3.8.5/bin/nix",
+          "zig": "/nix/store/j680yxrjdkr14imvrjb2b8lcara50rm3-transit-zig",
+          "just": "/nix/store/lccvn99vpz9xz6c9faamsqas3kb2r78h-just-1.51.0/bin/just"
+        }
+      }
+    },
+    "binaries": [
+      {
+        "path": "native-authority-fixture",
+        "bytes": 110283944,
+        "sha256": "3493db1ef7c9b10fa2403aa33a1779263369c0cf3421ca65b94dc87217c36c86"
+      },
+      {
+        "path": "transit-direct-table-proof",
+        "bytes": 98840408,
+        "sha256": "80f5f046c76e39c3383a78d92cef07ab9246723548649579d1b7d6963fcb3104"
+      }
+    ],
+    "requests": 912,
+    "lost_replies": [
+      633001,
+      633002,
+      633004,
+      633008
+    ],
+    "expiry_probes": 83,
+    "terminal_unavailable": 0,
+    "passed": true
+  }
+}

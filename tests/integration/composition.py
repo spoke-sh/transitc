@@ -17,7 +17,7 @@ INSTALLED = (
     ('typed_composition', 'native'), ('typed_composition', 'dynamic'),
     ('cardinality', 'one'), ('cardinality', 'optional'),
     ('refinements',), ('callables',), ('scalar_surfaces',),
-    ('sql_scalars',), ('json_helpers',), ('bounded_many',), ('ordinary_views',),
+    ('sql_scalars',), ('json_helpers',), ('bounded_many',), ('ordinary_views',), ('complete_composition',),
 )
 OUTER_CASE_SECONDS = 330
 
@@ -51,6 +51,8 @@ def execute(compiler, destination, phases, fixtures):
     report = {'provenance': capture.provenance(ROOT), 'complete': False, 'ok': False,
               'compiler_sha256': digest(compiler), 'runtime_sha256': digest(runtime),
               'expected_phases': [name for name, _ in phases], 'phases': []}
+    if 'TRANSITC_TEST_DATABASE_ROOT' in os.environ:
+        report['installed_database_root'] = os.environ['TRANSITC_TEST_DATABASE_ROOT']
     output = destination / 'evidence.json'
     capture.write_json(output, report)
     for name, selected in phases:

@@ -14,6 +14,14 @@ update without qualification. The [completion plan](05-completion-plan.md),
 based on inspection of both merged repositories on 2026-11-27, sequences the remaining
 native and compiler work and defines its acceptance gates.
 
+## Implementation candidate
+
+Native and compiler candidates now cover the Table cell capture, typed
+parameter, scalar program, relational projection and view DDL work requested
+below. The [candidate record](../qualification/milestone-5.md) identifies
+which ordinary SQL, source and installed paths were exercised. The following
+table preserves the observations that originally motivated the handoff.
+
 | Gate | Observed boundary | Required upstream work and acceptance |
 | --- | --- | --- |
 | Native union programs | UNION Queue DDL succeeds; even a no-op consumer fails `ProgramTypeMismatch`. | Define program union values, tag/payload access, validation, codec and evolution. Execute both arms, reject malformed inputs, retain cell states, and qualify restart/authority. transitc currently uses the separately specified closed STRUCT encoding. |
@@ -76,10 +84,14 @@ candidate. This needs no new native ROW representation. See the
 [completion record](../qualification/composition-completion.md) and subsequent
 [bounded-result record](../qualification/bounded-many.md) for exact revisions,
 passing hosted schedules and retained local failures.
-Source callable row/many returns, general implication solving, implicit signature
-subtyping and unrestricted predicates are not silently admitted by this increment.
-New source forms that depend on the native gates above still need their own
-compiler implementation after the upstream contracts and pins are qualified.
+The subsequent query-procedure change implements exact ONE, OPTIONAL and bounded
+MANY parameters and returns. Its hosted checks passed ten installed phases and
+three complete 51-case passes. General implication, implicit signature subtyping
+and unrestricted predicates remain outside the profile. The source and runtime
+candidates extend that baseline with captured cells, the four scalar programs,
+prepared and relational transport, and ordinary views.
+[Query-procedure PR](https://github.com/spoke-sh/transitc/pull/8) ·
+[Candidate evidence](../qualification/milestone-5.md)
 
 The [previous slice plan](05-typed-composition-and-sql.md#previous-slice-complete-the-existing-composition-profile)
 retains the composition qualification obligations. The
