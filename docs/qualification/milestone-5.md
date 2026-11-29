@@ -16,10 +16,17 @@ individual development candidates. Merge qualification is open.
 | Ordinary SQL views | [#487](https://github.com/spoke-sh/transit/pull/487) | [#13](https://github.com/spoke-sh/transitc/pull/13) |
 | Five-state execution and integrated qualification | [#488](https://github.com/spoke-sh/transit/pull/488) | [#14](https://github.com/spoke-sh/transitc/pull/14) |
 
-All six native changes merged. The final native merge commit
+All six original native changes merged. Their final merge commit
 `acb10e6f247fbe7416fb48a32f02b8bd1a235b32` and the compiler's original native pin
 `552748f9bdf9377d008a918b3343a48f3322e93f` have the same Git tree,
 `6f8533d9d4a748379a84cba44a83aeb14d6a1895`.
+
+Compiler PRs #8 through #14 merged to main at
+`9b864625e9bdb4a3d89c7eff0af60933293c714d`, with the same tree as the
+tested compiler head `409852f`. Transit merged the maintained-result
+correction at `84d7d98db9f45b9f7beaa2f75c8939d7ffe61e7f`, with the
+same tree as the pinned `429c24c`. The following compiler test changes
+address the read-only native source and the installed database path.
 
 ### Maintained results and view grammar
 
@@ -275,5 +282,5 @@ nix develop --command just test::grammar test::types test::documentation
 ```
 
 The three isolated passes, full installed schedule and public dependency checks
-are complete on the recorded inputs. Native CI, final four-platform archive
-qualification and compiler merges remain open.
+are complete on the recorded inputs. Qualification of the compiler test fixes
+and the remaining native CI lanes is still in progress.
