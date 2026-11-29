@@ -2,7 +2,7 @@
 
 The surface evidence below was established with Transit
 `f31673bbd0fa599c9d2bd98c2ceb47d328c19ae6`. The shared frontend and compiled-case
-host now pin `717f1279c135281c2bf1c3461bd22d5e1d4a7142`; the
+host now pin `f29b35fd12884d530a4598dd285abe3d51152d54`; the
 [bounded-result record](../../docs/qualification/bounded-many.md) tracks
 qualification of that refreshed pair separately. A logical type appearing in the
 frontend does not admit it everywhere in the source language. The frozen old
@@ -64,9 +64,9 @@ with independently authored ordinary SQL and exact wire coefficients.
 The [source contract](../APPLICATION_SOURCE_V1.md#lossless-json-and-interval-source-values)
 specifies exact bounds, decoded duplicate-key refusal and safe literal emission.
 Concrete source parameters are compared with the same independent Table SQL and
-wire cells used for literal qualification. Native prepared Table parameter binding
-for these two types refuses `UnsupportedComparison`; compile-time MATCH does not
-bypass that boundary.
+wire cells used for literal qualification. Prepared Table assignments check the exact descriptor in each MATCH arm.
+A concrete bind carries the original JSON bytes or all three signed interval
+components. Comparisons on these operands refuse `UnsupportedComparison`.
 
 `application-json-helpers` separately checks JSON argument/result transport and
 native JSON_INTEGER/JSON_VALUE extraction, including lossless wide integers,

@@ -65,3 +65,11 @@ pass native validation; checking constants do not enable arbitrary predicate cal
 
 This checking establishes type and binding obligations. Runtime guards, row
 existence, atomic outcomes and current permissions still belong to Transit.
+
+For a module that writes a Table, bind a JSON document and an interval as typed
+arguments. For example, `INSERT INTO entries VALUES ($document, $span);`
+preserves a JSON integer such as `9007199254740993` and the signed components
+of `INTERVAL(-1, 2, -3)`. Each compile-time MATCH arm checks these arguments
+against its destination columns, even when the build selects another arm.
+Use a comparable key for a predicate over those rows. A predicate that compares
+the JSON document or orders an interval fails during binding.

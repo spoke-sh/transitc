@@ -88,12 +88,19 @@ test "lossless source scalar allocation failures cannot publish partial products
     try std.testing.checkAllAllocationFailures(std.testing.allocator, allocations, .{});
 }
 
-test "JSON and INTERVAL symbolic Table parameters retain the native refusal" {
+test "symbolic Table assignments preserve the chosen JSON and interval and check the other arm" {
     const text = try std.mem.replaceOwned(u8, std.testing.allocator, source, "USE Put(Payload(JSON", "USE Select(Choice.First(Payload(JSON");
     defer std.testing.allocator.free(text);
     const complete = try std.mem.replaceOwned(u8, std.testing.allocator, text, ")), TYPE Payload, TYPE Span);", "))));");
     defer std.testing.allocator.free(complete);
-    try std.testing.expectError(error.UnsupportedComparison, compile(std.testing.allocator, complete));
+    const result = try compile(std.testing.allocator, complete);
+    defer result.deinit();
+    try std.testing.expectEqual(2, result.steps.len);
+    try std.testing.expect(std.mem.indexOf(u8, result.sql, "9007199254740993") != null);
+    try std.testing.expect(std.mem.indexOf(u8, result.sql, "-9223372036854775808") != null);
+    const swapped = try std.mem.replaceOwned(u8, std.testing.allocator, complete, "WHEN Choice.Second(selected, elapsed) THEN USE Put(selected, elapsed", "WHEN Choice.Second(selected, elapsed) THEN USE Put(elapsed, selected");
+    defer std.testing.allocator.free(swapped);
+    try std.testing.expectError(error.SourceTypeMismatch, compile(std.testing.allocator, swapped));
 }
 
 test "JSON program holes preserve a selected literal" {
