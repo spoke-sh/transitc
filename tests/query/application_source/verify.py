@@ -75,7 +75,8 @@ def cases():
                               ('whole-row', 'application-whole-row'),
                               ('bounded-many', 'application-bounded-many'),
                               ('query-returns', 'application-query-returns'),
-                              ('captured-cells', 'application-captured-cells')):
+                              ('captured-cells', 'application-captured-cells'),
+                              ('scalar-programs', 'application-scalar-programs')):
         fixture = ROOT / 'tests/fixtures' / directory
         for mode in ('build', 'test_suite'):
             result.append({'name': f'{prefix}-{mode}', 'source': (fixture / 'build.transit').read_text(),

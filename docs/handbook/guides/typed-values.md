@@ -1,8 +1,6 @@
 # Use typed values
 
-A source type is available only on the SQL surfaces its runtime supports. For
-example, DATE works in module parameters, nominal domains, Tables and queries;
-it cannot yet be used by ordered programs or their helper functions.
+DATE, NUMERIC, JSON and INTERVAL retain their native representations through module parameters, typed helpers and ordered dataflows. Each type supports the operations listed below.
 
 ## Exact calendar dates
 
@@ -100,18 +98,17 @@ native JSON_INTEGER / JSON_VALUE operations. JSON_INTEGER accepts exact i64 inte
 tokens without a decimal point or exponent. JSON_VALUE returns text for strings,
 number lexemes and booleans. Both return SQL NULL for a missing member or JSON
 null; retain the original payload when that distinction matters. Containers and
-incompatible numeric conversions refuse. A JSON source literal cannot be spliced
-into a program expression; feed it through a Queue or use native JSON_OBJECT.
+incompatible numeric conversions refuse. Use a JSON literal, a typed module argument or a Queue field as the input.
 
 ## Check the surface before composing
 
 | Value | Source parameters/domains | Ordered programs and helpers |
 | --- | --- | --- |
 | BIGINT, TEXT, BOOLEAN, UUID, TIMESTAMPTZ, BINARY | Supported | Supported public-data subset |
-| DATE | Supported | Not yet supported by Transit |
-| NUMERIC(p,s) | Supported with exact descriptors | Not yet supported by Transit |
-| JSON | Supported, lossless bounded JSON | Runtime arguments/results and native extraction; no program literal |
-| INTERVAL | Supported, three signed components | Not yet supported by Transit |
+| DATE | Supported | Calendar-day literals, comparisons and helper values |
+| NUMERIC(p,s) | Supported with exact descriptors | Exact coefficients and explicit rounding |
+| JSON | Supported, lossless bounded JSON | Literals, arguments, results and native extraction |
+| INTERVAL | Supported, three signed components | Exact components through helpers and reads |
 | Runtime variants | Closed record decoding with `MATCH` | See [runtime variants](runtime-variants.md) |
 
 Ordinary SQL supports more descriptors than this source parameter set. Parser
@@ -143,3 +140,26 @@ The `application-numeric-operators` fixture checks DECIMAL_ADD with REJECT and
 DECIMAL_RESCALE with HALF_EVEN, explicit output precision/scale, NULL and refused
 inexact/overflow results. These ordinary SQL functions do not add source arithmetic.
 Interval ordering and other decimal operators remain separate surfaces.
+
+
+## Round inside an atomic program
+
+```sql
+CREATE FUNCTION Round(value NUMERIC(23,3)) RETURNS NUMERIC(23,2) AS BEGIN
+  RETURN DECIMAL_RESCALE(value, 23, 2, HALF_EVEN);
+END;
+```
+
+With `9007199254740993.125`, this helper returns `9007199254740993.12`.
+Changing the result declaration to `NUMERIC(23,3)` leaves the expression at
+scale two. The compiler reports `ProgramTypeMismatch`. Restore scale two for
+the return type. Changing the rounding mode to `REJECT` instead raises an
+inexact rounding refusal during execution. An earlier append in the same
+transaction rolls back.
+
+Run the fixture from the repository root. The success case also carries a leap
+day, a JSON document containing a wide integer and an interval through helpers.
+
+```sh
+transitc test -f tests/fixtures/application-scalar-programs/build.transit
+```

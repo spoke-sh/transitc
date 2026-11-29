@@ -61,7 +61,7 @@ test "INTERVAL component bounds refuse overflow and implicit duration conversion
         try std.testing.expectError(error.Overflow, compile(std.testing.allocator, text));
     }
     try std.testing.expectError(error.SourceTypeMismatch, compile(std.testing.allocator, "CREATE MODULE Put(value INTERVAL) AS BEGIN END; CREATE TARGET default AS BEGIN USE Put(1000000); END;"));
-    try std.testing.expectError(error.ProgramTypeMismatch, compile(std.testing.allocator, "CREATE FUNCTION F(value INTERVAL) RETURNS INTERVAL AS BEGIN RETURN value; END; CREATE TARGET default AS BEGIN CREATE PUBLIC TABLE t(id BIGINT); END;"));
+    (try compile(std.testing.allocator, "CREATE FUNCTION F(value INTERVAL) RETURNS INTERVAL AS BEGIN RETURN value; END; CREATE TARGET default AS BEGIN CREATE PUBLIC TABLE t(id BIGINT); END;")).deinit();
 }
 test "JSON helpers preserve typed arguments results and NULL without equality" {
     const result = try compile(std.testing.allocator,
@@ -96,18 +96,18 @@ test "JSON and INTERVAL symbolic Table parameters retain the native refusal" {
     try std.testing.expectError(error.UnsupportedComparison, compile(std.testing.allocator, complete));
 }
 
-test "JSON source literals do not bypass the native program grammar" {
-    try std.testing.expectError(error.ProgramTypeMismatch, compile(std.testing.allocator,
+test "JSON program holes preserve a selected literal" {
+    (try compile(std.testing.allocator,
         \\CREATE MODULE Run(data JSON) AS BEGIN
         \\  CREATE PUBLIC QUEUE work(id BIGINT NOT NULL);
         \\  CREATE PUBLIC DATAFLOW route FROM QUEUE work AS request AS BEGIN LET payload = $data; END;
         \\END;
         \\CREATE TARGET default AS BEGIN USE Run(JSON 'null'); END;
-    ));
+    )).deinit();
 }
 
-test "unselected JSON source holes cannot enter program literals through symbolic checking" {
-    try std.testing.expectError(error.ProgramTypeMismatch, compile(std.testing.allocator,
+test "unselected JSON program holes bind from their exact type" {
+    (try compile(std.testing.allocator,
         \\CREATE VARIANT Choice AS (Run(data JSON), Skip(data JSON));
         \\CREATE MODULE Emit(data JSON) AS BEGIN
         \\  CREATE PUBLIC DATAFLOW route FROM QUEUE work AS request AS BEGIN LET payload = $data; END;
@@ -120,5 +120,5 @@ test "unselected JSON source holes cannot enter program literals through symboli
         \\  END MATCH;
         \\END;
         \\CREATE TARGET default AS BEGIN USE Choose(Choice.Skip(JSON 'null')); END;
-    ));
+    )).deinit();
 }

@@ -2165,7 +2165,6 @@ fn emitValueHole(self: *Self, env: *const Env, tokens: []const s.Token, i: *usiz
         self.setError(env, dollar_tok.start);
         return error.UnknownSourceOperand;
     };
-    if (value.scalar()) |scalar_| if (scalar_.base == .json) return error.ProgramTypeMismatch;
     switch (value) {
         .integer, .text, .boolean, .uuid, .timestamptz, .date, .numeric, .json, .interval, .binary, .nominal => {},
         .symbolic => if (!self.compiler.symbolic) return error.InvalidSourceOperand,
@@ -2185,6 +2184,11 @@ fn emitValueHole(self: *Self, env: *const Env, tokens: []const s.Token, i: *usiz
         const name_ = try std.fmt.allocPrint(self.scratch, "__transit$symbolic_{d}", .{self.symbolic_parameters.items.len});
         try self.symbolic_parameters.append(self.scratch, .{ .name = name_, .scalar = value.symbolic });
         try Compiler.quoted(&self.writer, name_, '"');
+    } else if (value.scalar().?.base == .numeric) {
+        const numeric = (try value.primitive()).numeric;
+        try self.writer.print("NUMERIC({d},{d}) '", .{ numeric.type.precision, numeric.type.scale });
+        try @import("SourceNumeric.zig").write(&self.writer, numeric);
+        try self.writer.writeByte(39);
     } else try Compiler.writeValue(&self.writer, value);
     try self.sites.append(self.output, .{ .start = start, .end = self.writer.len(), .value = value });
     var rec = self.makeOrigin(env, dollar_tok.start);
@@ -2321,6 +2325,10 @@ fn expandFunctionCall(self: *Self, caller_env: *const Env, resolved_callee: Reso
         }
         break :blk false;
     };
+    const duplicate_branch = ret_scalar.domain != null or switch (ret_scalar.base) {
+        .bigint, .text, .boolean => false,
+        else => true,
+    };
     const fn_params = try self.scratch.alloc(FnParam, callee.parameters.len);
     var unused_indices: std.ArrayList(usize) = .empty;
 
@@ -2335,7 +2343,6 @@ fn expandFunctionCall(self: *Self, caller_env: *const Env, resolved_callee: Reso
             .call = caller_env.call,
         };
         const uses = countParamUses(callee_text, expr_tokens, param.name);
-        const duplicate_branch = ret_scalar.domain != null or ret_scalar.base == .uuid or ret_scalar.base == .timestamptz or ret_scalar.base == .binary or ret_scalar.base == .json;
         const effective_uses = if (has_unused and duplicate_branch and !self.in_queue_predicate) uses * 2 else uses;
         const caller_text = self.compiler.graph.sources[caller_env.file].text;
         if (param.kind == .row and arg_tokens.len >= 3 and tokenWord(caller_text, arg_tokens[0], "ROW") and tokenSymbol(caller_text, arg_tokens[1], '(')) {
@@ -2436,7 +2443,7 @@ fn expandFunctionCall(self: *Self, caller_env: *const Env, resolved_callee: Reso
             try self.emitFixed("IS NULL AND", call_origin);
         }
         try self.emitFixed("FALSE THEN", call_origin);
-        if (ret_scalar.domain != null or ret_scalar.base == .uuid or ret_scalar.base == .timestamptz or ret_scalar.base == .binary or ret_scalar.base == .json) {
+        if (duplicate_branch) {
             try self.emitFixed("(", call_origin);
             var dup_cursor: usize = 0;
             try self.lowerExpression(&fn_env, expr_tokens, &dup_cursor, 0, false, depth + 1);
@@ -2646,9 +2653,21 @@ fn lowerPrimary(self: *Self, env: *const Env, tokens: []const s.Token, i: *usize
         try self.requireEmitWord(env, tokens, i, "AS");
         try self.requireEmitWord(env, tokens, i, "TEXT");
         try self.requireEmitSymbol(env, tokens, i, ")");
-    } else if (i.* + 1 < tokens.len and tokens[i.* + 1].kind == .string and (tokenWord(text, tok, "UUID") or tokenWord(text, tok, "TIMESTAMP") or tokenWord(text, tok, "TIMESTAMPTZ") or tokenWord(text, tok, "X"))) {
+    } else if (i.* + 1 < tokens.len and tokens[i.* + 1].kind == .string and (tokenWord(text, tok, "JSON") or tokenWord(text, tok, "DATE") or tokenWord(text, tok, "UUID") or tokenWord(text, tok, "TIMESTAMP") or tokenWord(text, tok, "TIMESTAMPTZ") or tokenWord(text, tok, "X"))) {
         try self.emitOriginalToken(env, text, tokens, i.*);
         i.* += 1;
+        try self.emitOriginalToken(env, text, tokens, i.*);
+        i.* += 1;
+    } else if (tokenWord(text, tok, "NUMERIC") and i.* + 1 < tokens.len and tokenSymbol(text, tokens[i.* + 1], '(')) {
+        try self.requireEmitWord(env, tokens, i, "NUMERIC");
+        try self.requireEmitSymbol(env, tokens, i, "(");
+        for ([_][]const u8{ ",", ")" }) |separator| {
+            if (i.* >= tokens.len or tokens[i.*].kind != .number) return error.InvalidSourceOperand;
+            try self.emitOriginalToken(env, text, tokens, i.*);
+            i.* += 1;
+            try self.requireEmitSymbol(env, tokens, i, separator);
+        }
+        if (i.* >= tokens.len or tokens[i.*].kind != .string) return error.InvalidSourceOperand;
         try self.emitOriginalToken(env, text, tokens, i.*);
         i.* += 1;
     } else if (tok.kind == .number or tok.kind == .string) {

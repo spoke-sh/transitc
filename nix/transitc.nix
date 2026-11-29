@@ -8,12 +8,12 @@
   sourceRevision ? "development",
   sharedArchive ? fetchurl {
     name = "transit-sql-frontend.tar.gz";
-    url = "https://raw.githubusercontent.com/spoke-sh/transit/0d9604ace49f4117c2781a2172893da2fdf4389b/build/artifacts/transit-sql-frontend.tar.gz";
-    hash = "sha256-0Qm8iHlMQTIVsZIjwLWYEFoPnXyuhc6PKzCitHkeHO0=";
+    url = "https://raw.githubusercontent.com/spoke-sh/transit/717f1279c135281c2bf1c3461bd22d5e1d4a7142/build/artifacts/transit-sql-frontend.tar.gz";
+    hash = "sha256-W0tu5LwOExRYgxOqPCEyvvnS8bIpVFqUaBzd99wlQTA=";
   },
 }:
 let
-  sharedHash = "transit_sql_distribution-0.0.1-t9CQA_dJIwD8HaiGrT3QSEv-XJFEchj89uDNN4AB_1nn";
+  sharedHash = "transit_sql_distribution-0.0.1-t9CQAx1vIwB3oh-2QsdtNtEwdPa5frAqLRXsZlAwOaQR";
   dependencies = runCommand "transitc-zig-dependencies" { nativeBuildInputs = [ zig ]; } ''
     export ZIG_GLOBAL_CACHE_DIR="$TMPDIR/zig-global-cache"
     test "$(zig fetch ${sharedArchive})" = ${lib.escapeShellArg sharedHash}

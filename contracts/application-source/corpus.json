@@ -1293,11 +1293,10 @@
     "error": "SourceTypeMismatch"
   },
   {
-    "name": "date-program-refused",
-    "source": "CREATE TARGET default AS BEGIN CREATE PUBLIC QUEUE jobs (d DATE NOT NULL); CREATE PUBLIC DATAFLOW p FROM QUEUE jobs AS r AS BEGIN END; END;",
+    "name": "date-program-input",
+    "source": "CREATE TARGET default AS BEGIN CREATE PUBLIC QUEUE jobs (d DATE NOT NULL); CREATE PUBLIC DATAFLOW p FROM QUEUE jobs AS r AS BEGIN REQUIRE r.d >= DATE '1970-01-01' ELSE 'OldDate'; END; END;",
     "parse": true,
-    "compile": "build",
-    "error": "ProgramTypeMismatch"
+    "compile": "build"
   },
   {
     "name": "query-cardinality-cases",

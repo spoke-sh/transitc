@@ -381,7 +381,7 @@
         "InvalidSourceOperand": 3,
         "OptionalRowRequiresPresence": 1,
         "ProgramTooDeep": 1,
-        "ProgramTypeMismatch": 19,
+        "ProgramTypeMismatch": 18,
         "SourceDomainMismatch": 5,
         "SourceTypeMismatch": 1,
         "UnknownProgramVariable": 1,
@@ -443,7 +443,7 @@
       },
       "open_error_set_uses": 5,
       "propagation": {
-        "try": 114,
+        "try": 118,
         "catch": 0
       },
       "imports": [
@@ -503,7 +503,7 @@
         "InvalidQueuePredicate": 1,
         "InvalidRefinementBinding": 2,
         "InvalidSourceName": 2,
-        "InvalidSourceOperand": 4,
+        "InvalidSourceOperand": 6,
         "InvalidSourceSyntax": 12,
         "InvalidSourceTemplate": 1,
         "InvalidVariantConstructor": 1,
@@ -512,7 +512,7 @@
         "NonExhaustiveSourceMatch": 1,
         "OutOfMemory": 1,
         "ProcedureHasNoResult": 1,
-        "ProgramTypeMismatch": 8,
+        "ProgramTypeMismatch": 7,
         "RecursiveSourceCall": 5,
         "ReferenceOnlyTableAccess": 7,
         "RuntimePrivateOrUnsupportedDeclaration": 1,
@@ -611,7 +611,7 @@
       },
       "open_error_set_uses": 11,
       "propagation": {
-        "try": 575,
+        "try": 584,
         "catch": 26
       },
       "imports": [
@@ -621,6 +621,7 @@
         "ProgramAnnotations.zig",
         "ProgramCheck.zig",
         "Refinements.zig",
+        "SourceNumeric.zig",
         "SourceTypes.zig",
         "SymbolicProgram.zig",
         "Syntax.zig",
@@ -1359,7 +1360,7 @@
       },
       "open_error_set_uses": 9,
       "propagation": {
-        "try": 332,
+        "try": 336,
         "catch": 8
       },
       "imports": [
@@ -1970,7 +1971,7 @@
       "programConcat": "programAdd ( CONCAT programAdd ) *",
       "programAdd": "programUnary ( ( PLUS | MINUS ) programUnary ) *",
       "programUnary": "NOT programUnary | MINUS programUnary | programPrimary",
-      "programPrimary": "( LPAREN programExpression RPAREN | valueHole | NULL_ | TRUE | FALSE | INTEGER | STRING | ( UUID | TIMESTAMP | TIMESTAMPTZ | X ) STRING | CASE WHEN programExpression THEN programExpression ELSE programExpression END | CAST LPAREN programExpression AS TEXT RPAREN | ROW programArguments | programAtomName ( DOT programName programArguments | programArguments ) ? ) ( DOT programName ) *",
+      "programPrimary": "( LPAREN programExpression RPAREN | valueHole | NULL_ | TRUE | FALSE | INTEGER | STRING | ( DATE | JSON | UUID | TIMESTAMP | TIMESTAMPTZ | X ) STRING | numericSourceType STRING | CASE WHEN programExpression THEN programExpression ELSE programExpression END | CAST LPAREN programExpression AS TEXT RPAREN | ROW programArguments | programAtomName ( DOT programName programArguments | programArguments ) ? ) ( DOT programName ) *",
       "programName": "sourceName | QUOTED_IDENTIFIER",
       "programAtomName": "typeWordOrdinary | JSON | INTERVAL | DATE | STREAM | QUEUE | STRUCT | UNION | LIST | ARRAY | MAP | RANGE | MULTIRANGE | VECTOR | DOUBLE | CHARACTER | BIGINT | TEXT | BOOLEAN | UUID | TIMESTAMPTZ | BINARY | IDENTIFIER_KIND | SCHEMA_BINDING | MODULE | TABLE | QUOTED_IDENTIFIER",
       "sourceSelect": "SELECT selection FROM qualifiedName sourceTableAlias ? whereClause ? limitClause ? | SELECT aggregateSelection FROM LPAREN SELECT projection FROM qualifiedName sourceTableAlias ? whereClause ? limitClause ? RPAREN AS identifier",

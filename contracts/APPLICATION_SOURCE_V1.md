@@ -928,15 +928,13 @@ runtime consumer would observe the same JSON object.
 Concrete Table/Stream/Queue values and Table domain annotations use the ordinary
 SQL binder. Symbolic Table parameters in compile-time MATCH remain refused with
 `UnsupportedComparison` by the pinned prepared-parameter owner; no witness value
-or unselected-arm check is fabricated. INTERVAL helpers/program values remain
-refused by the native schema owner.
+or unselected-arm check is fabricated. Ordered
+programs admit exact INTERVAL literals, helper arguments and results.
 
 JSON runtime values can pass through typed helpers and native JSON_INTEGER /
 JSON_VALUE calls. These native projections intentionally return SQL NULL for both
 missing members and JSON null. JSON_INTEGER accepts only exact signed i64 integer
 tokens; fractions, exponents, strings and containers refuse. JSON_VALUE returns
 string, number-lexeme or boolean text, and refuses containers. These operations do
-not establish row absence or preserve all source cell states. JSON literals from
-source parameters cannot be inserted into a program expression: the pinned
-program grammar has no JSON literal. Feed ordinary JSON through a resource input
-or native JSON_OBJECT instead. Current runtime authority still applies.
+not establish row absence or preserve all source cell states. Program JSON literals and symbolic operands use the same bounded JSON
+descriptor as resource inputs. Current runtime authority still applies.

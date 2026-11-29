@@ -172,7 +172,7 @@ programAdd: programUnary ((PLUS | MINUS) programUnary)*;
 // recursion. Ordered-expression precedence is checked by the ordinary binder.
 programUnary: NOT programUnary | MINUS programUnary | programPrimary;
 programPrimary: (LPAREN programExpression RPAREN | valueHole | NULL_ | TRUE | FALSE | INTEGER | STRING
-    | (UUID | TIMESTAMP | TIMESTAMPTZ | X) STRING
+    | (DATE | JSON | UUID | TIMESTAMP | TIMESTAMPTZ | X) STRING | numericSourceType STRING
     | CASE WHEN programExpression THEN programExpression ELSE programExpression END
     | CAST LPAREN programExpression AS TEXT RPAREN
     | ROW programArguments | programAtomName (DOT programName programArguments | programArguments)?) (DOT programName)*;

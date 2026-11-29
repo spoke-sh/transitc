@@ -206,11 +206,13 @@ fn checkExpected(self: *Self, expected: Expected, name: []const u8, actual: Valu
                 .boolean => .boolean,
                 .uuid => .uuid,
                 .timestamptz => .timestamp,
-                .date, .numeric, .interval => return error.ProgramTypeMismatch,
+                .date => .date,
+                .numeric => .decimal,
+                .interval => .interval,
                 .binary => .binary,
                 .json => .json,
             };
-            if (physical_.kind != .null and physical_.kind != want_kind) {
+            if (physical_.kind != .null and (physical_.kind != want_kind or (want_kind == .decimal and !std.meta.eql(physical_.decimal, want_scalar.numeric)))) {
                 self.context.* = .{ .offset = offset, .name = name, .expected = want_scalar.label(self.graph), .actual = @tagName(physical_.kind) };
                 return error.ProgramTypeMismatch;
             }
@@ -288,7 +290,12 @@ fn expression(self: *Self, input: *const a.Expression) anyerror!Value {
     self.context.* = .{ .offset = input.span.start };
     try self.tick();
     var value: Value = switch (input.value) {
-        .null, .boolean, .integer, .text, .bytes, .uuid, .timestamp => .{},
+        .null, .boolean, .integer, .text, .bytes, .uuid, .timestamp, .decimal, .date, .json, .interval => .{},
+        .decimal_op => |item| blk: {
+            try self.ordinary(try self.expression(item.left), item.left.span.start);
+            if (item.right) |right| try self.ordinary(try self.expression(right), right.span.start);
+            break :blk .{};
+        },
         .name => |name| blk: {
             // Match the shared binder's lexical-before-column precedence.
             for (self.symbols.items) |symbol| if (std.mem.eql(u8, symbol.name, name)) break :blk symbol.value;
