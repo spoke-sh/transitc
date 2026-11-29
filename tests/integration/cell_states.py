@@ -25,13 +25,20 @@ def main():
               dest / 'artifact/application.sql']
     report = dict(complete=False, provenance=capture.provenance(ROOT),
                   compiler=capture.identity(compiler), inputs=[])
+    cache = ROOT / '.cache/zig/native-cell-source'
+    env = os.environ.copy()
+    package_args = []
+    if packages := env.get('TRANSIT_TEST_ZIG_PACKAGES'):
+        # A compiler-local package directory would override Zig's --system path.
+        env.pop('ZIG_LOCAL_PKG_DIR', None)
+        package_args = ['--system', packages]
     for sql in inputs:
         case = dict(sql=capture.identity(sql), passed=False)
         report['inputs'].append(case)
         capture.write_json(dest / 'evidence.json', report)
         subprocess.run(['zig', 'build', '--build-file', str(native / 'build.zig'),
-                        '--cache-dir', str(parent / 'zig-cache'), 'test-application-cell-source',
-                        '-Doptimize=ReleaseSafe', '--', str(sql)], check=True)
+                        '--cache-dir', str(cache), *package_args, 'test-application-cell-source',
+                        '-Doptimize=ReleaseSafe', '--', str(sql)], env=env, check=True)
         case['passed'] = True
     report['complete'] = True
     capture.write_json(dest / 'evidence.json', report)

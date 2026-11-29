@@ -112,6 +112,7 @@
             TRANSIT_UPSTREAM_SOURCE = "${transit-baseline}";
             TRANSIT_TEST_RUNTIME = "${testRuntime}/bin/transit";
             TRANSIT_TEST_SOURCE = "${transit}";
+            TRANSIT_TEST_ZIG_PACKAGES = "${testRuntime.zigDependencies}";
             TRANSIT_SQL_GRAMMAR_DIR = "${transit-baseline}/contracts/sql";
             buildInputs = pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.stdenv.cc.libc ];
           };
