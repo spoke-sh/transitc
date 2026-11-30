@@ -1,0 +1,32 @@
+{
+  "run": "https://github.com/spoke-sh/transitc/actions/runs/46203843751",
+  "compiler_revision": "409852fd0d77ad625a71f5d89cde925f62152c8d",
+  "tested_merge": "77d4f0850a00ca5df8d51379f15294830477a41d",
+  "native_revision": "429c24cdbf090d67a7ce2f7c4c52c8ea362538e9",
+  "archives": [
+    {
+      "target": "aarch64-linux-musl",
+      "archive_sha256": "c5890107a62722e822af79d9bc04fba4b7041cf7b06baeb5fa1dc516d242c7a6",
+      "binary_sha256": "42d4beea8fc6282894a0507711abe85f42d0dfea9e2662c984a95a2010789ed7",
+      "attestation_verified": true
+    },
+    {
+      "target": "aarch64-macos",
+      "archive_sha256": "0a6e4a41d1d86b555ba3f1cad05119d90e86de9edf64258e7f753b631f068ec3",
+      "binary_sha256": "4074a53fde90965b3091901d542076754e936d476dfe41a3ff6828bc52fb05b0",
+      "attestation_verified": true
+    },
+    {
+      "target": "x86_64-linux-musl",
+      "archive_sha256": "d3e168f14f1eba105bb94ea79495a278135ee1b3e117b8500d95ab4df5fd6bae",
+      "binary_sha256": "b2acc4e9979bb820fbd73eb395f04275af4ee063424f8b11a8196697472ab922",
+      "attestation_verified": true
+    },
+    {
+      "target": "x86_64-macos",
+      "archive_sha256": "7505af26cf5a874917e58ac547da01ab2ed8fc66364c1019cd1fc9bba952c681",
+      "binary_sha256": "80bb096de3498d27f638a51310e64ede90ed78791db364aab821b5126f6ad417",
+      "attestation_verified": true
+    }
+  ]
+}

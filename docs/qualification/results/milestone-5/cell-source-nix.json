@@ -1,0 +1,29 @@
+{
+  "native_revision": "429c24cdbf090d67a7ce2f7c4c52c8ea362538e9",
+  "failed_job": "https://github.com/spoke-sh/transitc/actions/runs/46203843751/job/141161928949",
+  "hosted_attempt": {
+    "complete": false,
+    "compiler_sha256": "84ac12cf3f639d4e75d577a8afa1cb364395904f775bcf7517167e9ec31771cf",
+    "inputs": [
+      {
+        "sql_sha256": "fb4fcb6da6fc9bd4edd2d8fe8f847b86f17ef68294ceb882532b1171dc542ff0",
+        "passed": false
+      }
+    ]
+  },
+  "local_corrected_test": "368602c",
+  "local_read_only_nix_source": {
+    "complete": true,
+    "compiler_sha256": "dee1fa89e080c548df568bb82dedb8ce29befa9d52867e8be813cf8f12b31494",
+    "inputs": [
+      {
+        "sql_sha256": "fb4fcb6da6fc9bd4edd2d8fe8f847b86f17ef68294ceb882532b1171dc542ff0",
+        "passed": true
+      },
+      {
+        "sql_sha256": "9d77d72c4bafc8fa00b66c836ee283ba23448c761483d8c33e68edec00b48bf1",
+        "passed": true
+      }
+    ]
+  }
+}

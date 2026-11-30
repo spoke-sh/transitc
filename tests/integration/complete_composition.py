@@ -77,7 +77,7 @@ def main():
     from interfaces.cli.migrate_lifecycle import disable_sql_credential
     results = []
     for statements, prefixes in [(sql, ['alpha', 'beta']), (independent, ['oracle'])]:
-        fixture = Fixture(runtime, parent=database_parent(os.environ.get('TMPDIR', '/var/tmp')))
+        fixture = Fixture(runtime, parent=database_parent())
         fixture.use_private_runtime()
         passed = False
         try:

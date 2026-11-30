@@ -16,10 +16,17 @@ individual development candidates. Merge qualification is open.
 | Ordinary SQL views | [#487](https://github.com/spoke-sh/transit/pull/487) | [#13](https://github.com/spoke-sh/transitc/pull/13) |
 | Five-state execution and integrated qualification | [#488](https://github.com/spoke-sh/transit/pull/488) | [#14](https://github.com/spoke-sh/transitc/pull/14) |
 
-All six native changes merged. The final native merge commit
+All six original native changes merged. Their final merge commit
 `acb10e6f247fbe7416fb48a32f02b8bd1a235b32` and the compiler's original native pin
 `552748f9bdf9377d008a918b3343a48f3322e93f` have the same Git tree,
 `6f8533d9d4a748379a84cba44a83aeb14d6a1895`.
+
+Compiler PRs #8 through #14 merged to main at
+`9b864625e9bdb4a3d89c7eff0af60933293c714d`, with the same tree as the
+tested compiler head `409852f`. Transit merged the maintained-result
+correction at `84d7d98db9f45b9f7beaa2f75c8939d7ffe61e7f`, with the
+same tree as the pinned `429c24c`. The following compiler test changes
+address the read-only native source and the installed database path.
 
 ### Maintained results and view grammar
 
@@ -39,6 +46,23 @@ passed archive, embedded binary and GitHub build-provenance verification. The
 record identifies the tested merge revision and native pin for each target.
 [Signed archives](results/milestone-5/signed-archives-b05200f.json) ·
 [Original native checks by revision](results/milestone-5/native-committed-checks.json)
+
+On the corrected native pin, the hosted console passed all 70 comparisons.
+Fresh readiness took 1.453 seconds against a 6.661-second limit. The hosted
+relational checks passed. The earlier captured-cell and scalar revisions each
+passed all 32 hosted storage tasks, including the Station transaction caller.
+[Corrected console](https://github.com/spoke-sh/transit/actions/runs/46203794200/job/141162379428) ·
+[Original storage reports](results/milestone-5/hosted-storage.json)
+
+All four signed compiler archives at `409852f` verified against the same
+native pin. Its hosted integration run stopped before the first five-state
+SQL program when Zig tried to fetch packages into the read-only Nix source
+tree. The corrected test uses the packages exported by the pinned Transit
+derivation. Both the independent and generated SQL then passed on that
+read-only source, including with an unrelated compiler package directory in
+the environment. [Failed CI](https://github.com/spoke-sh/transitc/actions/runs/46203843751/job/141161928949) ·
+[Archive verification](results/milestone-5/signed-archives-409852f.json) ·
+[Five-state results](results/milestone-5/cell-source-nix.json)
 
 ## Revisions and results
 
@@ -247,8 +271,8 @@ Use the compiler and native source revisions for the profile being exercised.
 `TRANSIT_TEST_SOURCE` selects its matching upstream fixture library.
 `TRANSITC_TEST_DATABASE_ROOT` selects the existing parent directory for the
 installed composition databases. Each installation creates a fresh private
-directory there. By default these tests use `/var/tmp`; the combined application
-uses `TMPDIR` when supplied. Choose a short path for native Unix sockets.
+directory there. All installed phases default to `/var/tmp`. Choose a short path for native
+Unix sockets when selecting another database directory.
 On Linux, `TRANSITC_TEST_DATABASE_ROOT=/dev/shm` gives every installation a
 fresh directory on tmpfs. The composition report records an explicit selection.
 
@@ -258,5 +282,5 @@ nix develop --command just test::grammar test::types test::documentation
 ```
 
 The three isolated passes, full installed schedule and public dependency checks
-are complete on the recorded inputs. Native CI, final four-platform archive
-qualification and compiler merges remain open.
+are complete on the recorded inputs. Qualification of the compiler test fixes
+and the remaining native CI lanes is still in progress.

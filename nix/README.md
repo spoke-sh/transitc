@@ -23,7 +23,9 @@ nixpkgs and zig-overlay inputs follow this repository's pins. The shell exports
 `TRANSIT_UPSTREAM_BIN` as the absolute store executable and
 `TRANSIT_UPSTREAM_REVISION` as the input revision, so integration tests cannot
 silently select another `transit` from PATH. `TRANSIT_TEST_RUNTIME` selects the
-compatible compiled-case host; `TRANSIT_TEST_SOURCE` supplies upstream process/installation helpers. SQL grammar verification uses the frozen baseline.
+compatible compiled-case host. `TRANSIT_TEST_SOURCE` supplies its installation
+helpers. `TRANSIT_TEST_ZIG_PACKAGES` supplies the same host's pinned Zig packages
+for the native five-state test. SQL grammar verification uses the frozen baseline.
 
 `.#docs` omits Transit, Python, Zig, and the C toolchain. `.#toolchain` supplies
 only Zig, Just, Python and nixfmt (plus the native C environment); `.#docs-browser`
